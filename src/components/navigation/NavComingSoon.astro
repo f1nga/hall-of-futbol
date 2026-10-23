@@ -1,0 +1,23 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+
+interface Props {
+  /** `dot` for compact inline navigation, `badge` where there is room. */
+  variant?: 'dot' | 'badge';
+}
+
+const { variant = 'badge' } = Astro.props;
+---
+
+{variant === 'dot' ? (
+  <>
+    <span
+      class="size-1.5 rounded-full bg-gold-400/70 ring-2 ring-gold-400/15"
+      aria-hidden="true"
+      title="Coming soon"
+    />
+    <span class="sr-only">(coming soon)</span>
+  </>
+) : (
+  <Badge />
+)}

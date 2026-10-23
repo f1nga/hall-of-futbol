@@ -1,0 +1,21 @@
+name: UEFA Champions League
+shortName: Champions League
+category: club
+scope: continental
+confederation: UEFA
+type: cup
+tier: main
+gender: men
+since: 1955
+firstEdition: 1955–56
+firstAwardedYear: 1956
+status: active
+formerNames:
+  - name: European Champion Clubs’ Cup
+    shortName: European Cup
+    until: 1992
+description: Europe’s premier club competition and the summit of the continental club game.
+firstAwardedNote: Paris hosts the first final.
+publication: coming-soon
+featured: true
+order: 1

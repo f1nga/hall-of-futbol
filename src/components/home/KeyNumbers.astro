@@ -1,5 +1,9 @@
 ---
-import { keyNumbers } from '@/data/home';
+import { categories } from '@/data/categories';
+import { keyNumbersCopy } from '@/data/home';
+import { buildKeyNumbers, getHalls } from '@/lib/halls';
+
+const keyNumbers = buildKeyNumbers(await getHalls(), categories, keyNumbersCopy);
 ---
 
 <section
@@ -7,7 +11,7 @@ import { keyNumbers } from '@/data/home';
   class="relative border-y border-gold-400/10 bg-ink-900/50"
 >
   <h2 id="key-numbers-heading" class="sr-only">
-    Key facts
+    {keyNumbersCopy.heading}
   </h2>
   <dl class="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-4 lg:gap-0">
     {keyNumbers.map((item, index) => (

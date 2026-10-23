@@ -1,137 +1,54 @@
 /**
- * Typed content for the home page.
- *
- * Only stable founding facts belong here. Winners, records and anything that
- * changes season to season will come from a dedicated data layer later.
+ * Editorial copy for the home page. Names, years and counts are not written
+ * here: they come from the halls collection through the helpers in lib/halls.
  */
-import { getHall, halls, site, type HallId } from '@/config/site';
-
-export interface Cta {
-  label: string;
-  href: string;
-}
-
-export interface KeyNumber {
-  value: string;
-  label: string;
-  detail: string;
-}
-
-export interface Milestone {
-  year: number;
-  hallId: HallId;
-  title: string;
-  description: string;
-}
-
-export interface MilestoneGroup {
-  year: number;
-  milestones: Milestone[];
-}
-
-const ballonDor = getHall('ballon-dor');
-const worldCup = getHall('world-cup');
-const libertadores = getHall('libertadores');
-const goldenShoe = getHall('golden-boot');
+import { site } from '@/config/site';
+import { allHallsLink } from '@/data/navigation';
+import type {
+  ClosingCopy,
+  FeaturedHallsCopy,
+  HeroCopy,
+  KeyNumbersCopy,
+  TimelineCopy,
+} from '@/types/content';
 
 export const hero = {
   eyebrow: 'The football honours archive',
   headline: { lead: 'Every champion. Every legend.', accent: 'One hall.' },
   subtitle:
-    'A quiet, well-lit room for the game’s greatest honours: the Champions League, the Copa Libertadores and the World Cup, alongside the Ballon d’Or and the European Golden Shoe. No live scores, no noise. Just the roll of honour.',
+    'A quiet, well-lit room for the game’s greatest honours: the club competitions and national-team tournaments that crown champions, and the individual awards that crown legends. No live scores, no noise. Just the roll of honour.',
   primaryCta: { label: 'Enter the halls', href: '#halls' },
-  secondaryCta: { label: `Visit the ${ballonDor.name}`, href: ballonDor.href },
-} as const satisfies {
-  eyebrow: string;
-  headline: { lead: string; accent: string };
-  subtitle: string;
-  primaryCta: Cta;
-  secondaryCta: Cta;
-};
+  secondaryCta: { label: 'Browse all halls', href: allHallsLink.href },
+} as const satisfies HeroCopy;
 
-const competitions = halls.filter((h) => h.kind === 'competition').length;
-const awards = halls.filter((h) => h.kind === 'award').length;
-
-export const keyNumbers: readonly KeyNumber[] = [
-  {
-    value: `Since ${worldCup.since}`,
-    label: 'The first World Cup',
-    detail: 'Played in Uruguay',
+export const keyNumbersCopy = {
+  heading: 'Key facts',
+  oldest: {
+    value: 'Since {year}',
+    label: 'The first {name}',
+    detail: 'The oldest honour in the hall',
   },
-  {
-    value: String(halls.length),
-    label: 'Halls in the archive',
-    detail: `${competitions} competitions · ${awards} awards`,
-  },
-  {
-    value: String(ballonDor.since),
-    label: 'The first Ballon d’Or',
-    detail: 'Football’s individual crown',
-  },
-  {
-    value: String(libertadores.since),
-    label: 'The first Libertadores',
-    detail: 'South America’s club summit',
-  },
-];
+  total: { label: 'Halls in the archive' },
+  oldestInCategory: { label: 'The first {name}', detail: 'Oldest {category}' },
+} as const satisfies KeyNumbersCopy;
 
 export const hallsSection = {
   id: 'halls',
   eyebrow: 'The collection',
-  title: 'Five halls of honour',
+  title: 'Featured halls',
   description:
-    'Three competitions and two individual awards, each with its own room. Every hall will hold the complete roll of honour, edition by edition.',
-} as const;
+    'Club competitions, national-team tournaments and individual awards, each with its own room. Every hall will hold the complete roll of honour, edition by edition.',
+  viewAllLabel: 'View all {count} halls',
+} as const satisfies FeaturedHallsCopy;
 
 export const timelineSection = {
   id: 'timeline',
   eyebrow: 'Founding milestones',
   title: 'A century of glory',
   description: 'How the honours in this hall came to be, in the order they were first contested.',
-} as const;
-
-export const milestones: readonly Milestone[] = [
-  {
-    year: worldCup.since,
-    hallId: 'world-cup',
-    title: 'The first World Cup',
-    description: 'Thirteen nations travel to Uruguay for the inaugural tournament.',
-  },
-  {
-    year: 1956,
-    hallId: 'champions-league',
-    title: 'The first European Cup final',
-    description: 'Paris hosts the final of the first European Champion Clubs’ Cup.',
-  },
-  {
-    year: ballonDor.since,
-    hallId: 'ballon-dor',
-    title: 'The first Ballon d’Or',
-    description: 'France Football names its first European Footballer of the Year.',
-  },
-  {
-    year: libertadores.since,
-    hallId: 'libertadores',
-    title: 'The first Copa Libertadores',
-    description: 'South America’s champion clubs meet in a continental competition.',
-  },
-  {
-    year: goldenShoe.since,
-    hallId: 'golden-boot',
-    title: 'The first European Golden Shoe',
-    description: 'A prize for the most prolific scorer in Europe’s domestic leagues.',
-  },
-];
-
-/** Milestones grouped by year, in chronological order. */
-export const milestoneGroups: readonly MilestoneGroup[] = [...milestones]
-  .sort((a, b) => a.year - b.year)
-  .reduce<MilestoneGroup[]>((groups, milestone) => {
-    const last = groups.at(-1);
-    if (last?.year === milestone.year) last.milestones.push(milestone);
-    else groups.push({ year: milestone.year, milestones: [milestone] });
-    return groups;
-  }, []);
+  milestoneTitle: 'The first {name}',
+  listLabel: 'Founding milestones, oldest first',
+} as const satisfies TimelineCopy;
 
 export const closing = {
   eyebrow: 'The doors are open',
@@ -141,14 +58,7 @@ export const closing = {
   comingTitle: 'What’s coming',
   coming: [
     'A complete roll of honour for every edition of each competition',
-    'Every Ballon d’Or and European Golden Shoe winner, year by year',
+    'Every individual award winner, year by year',
     'Finals, hosts and venues, sourced and verified',
   ],
-} as const satisfies {
-  eyebrow: string;
-  title: string;
-  body: string;
-  cta: Cta;
-  comingTitle: string;
-  coming: readonly string[];
-};
+} as const satisfies ClosingCopy;

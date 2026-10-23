@@ -4,26 +4,31 @@
 
 **Every champion. Every legend. One hall.**
 
-Hall of Fútbol is an informational reference archive of football's greatest honours: the winners of every edition of the **UEFA Champions League**, the **Copa Libertadores** and the **FIFA World Cup**, plus the **Ballon d'Or** and the **European Golden Shoe**. It is a hall of fame for the sport. There are no live scores, match results or player statistics.
+Hall of Fútbol is an informational reference archive of football's greatest honours: club competitions (domestic, continental and worldwide), national-team tournaments and individual awards. It is a hall of fame for the sport. There are no live scores, match results or player statistics.
 
-> Independent fan project. Not affiliated with FIFA, UEFA, CONMEBOL or any award organiser.
+The archive starts with five halls (UEFA Champions League, Copa Libertadores, FIFA World Cup, Ballon d'Or and European Golden Shoe) and is built to grow to dozens without code changes.
 
-## Status
+> Independent fan project. Not affiliated with FIFA, any confederation, league, club or award organiser.
 
-| Route               | Page                  | Status      |
-| ------------------- | --------------------- | ----------- |
-| `/`                 | Home                  | ✅ Live     |
-| `/champions-league` | UEFA Champions League | Coming soon |
-| `/libertadores`     | Copa Libertadores     | Coming soon |
-| `/world-cup`        | FIFA World Cup        | Coming soon |
-| `/ballon-dor`       | Ballon d'Or           | Coming soon |
-| `/golden-boot`      | European Golden Shoe  | Coming soon |
+## URLs
 
-Links to pages that don't exist yet resolve to the on-brand 404 page.
+Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region.
+
+| Path                                               | Example                                          | Status      |
+| -------------------------------------------------- | ------------------------------------------------ | ----------- |
+| `/`                                                | Home                                             | ✅ Live     |
+| `/halls`                                           | Index of every hall                              | Coming soon |
+| `/club`, `/national-teams`, `/awards`              | Category indexes                                 | Coming soon |
+| `/club/{confederation}/{slug}`                     | `/club/uefa/champions-league`                    | Coming soon |
+| `/club/{country}/{slug}`                           | `/club/spain/la-liga` (no domestic halls yet)    | n/a         |
+| `/national-teams/{slug}`                           | `/national-teams/world-cup`                      | Coming soon |
+| `/awards/{slug}`, `/awards/{confederation}/{slug}` | `/awards/ballon-dor`, `/awards/uefa/golden-shoe` | Coming soon |
+
+Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. Links to pages that don't exist yet resolve to the on-brand 404 page.
 
 ## Stack
 
-- [Astro](https://astro.build) 7 with static output, and no UI framework
+- [Astro](https://astro.build) 7 with static output, content collections and no UI framework
 - TypeScript in strict mode (plus `noUncheckedIndexedAccess`)
 - [Tailwind CSS](https://tailwindcss.com) 4 via `@tailwindcss/vite`, with design tokens in `@theme`
 - Self-hosted variable fonts from [Fontsource](https://fontsource.org): **Fraunces** (display) and **Inter** (UI/body)
@@ -64,72 +69,64 @@ pnpm dev           # http://localhost:4321
 SITE_URL=https://example.com pnpm build
 ```
 
+## Adding a hall
+
+Create one file in `src/content/halls/`, named after the hall's id (for example `copa-america.yaml`). Nothing else changes: navigation, counts, key numbers, the home grid (if `featured`) and the timeline all derive from the collection.
+
+```yaml
+name: Copa América
+shortName: Copa América
+category: national-team # club | national-team | individual-award
+scope: continental # domestic | continental | worldwide
+confederation: CONMEBOL # required for continental halls
+type: tournament # league | cup | super-cup | league-cup | tournament | award
+gender: men
+since: 1916 # year the first season or edition started
+firstEdition: '1916' # display form, e.g. "1955–56"
+firstAwardedYear: 1916 # year of the first final or award
+status: active # active | defunct (defunct needs endYear)
+description: One line for the hall card.
+publication: coming-soon # coming-soon | live
+featured: false
+order: 2 # position within its category
+```
+
+Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental hall without a confederation.
+
+**Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet.
+
 ## Project structure
 
 ```text
-.
-├── .github/workflows/ci.yml   # check, lint, format:check and build on every push/PR
-├── public/
-│   ├── favicon.svg
-│   └── og-image.png           # 1200×630 social preview
-└── src/
-    ├── components/
-    │   ├── home/              # sections used only on the home page
-    │   │   ├── Hero.astro, HeroVisual.astro
-    │   │   ├── KeyNumbers.astro
-    │   │   ├── HallsGrid.astro, HallCard.astro
-    │   │   ├── Timeline.astro
-    │   │   └── ClosingCta.astro
-    │   ├── layout/            # Header, MobileNav, Footer, Wordmark, SkipLink
-    │   └── ui/                # Button, Badge, Container, SectionHeading, Icon, LogoMark
-    ├── config/
-    │   └── site.ts            # site identity, the five halls (routes, names, "since"), nav, disclaimer
-    ├── data/
-    │   ├── home.ts            # typed home-page copy, key numbers and milestones
-    │   └── not-found.ts       # 404 copy
-    ├── layouts/
-    │   └── BaseLayout.astro   # <html>, <head>, SEO/OG/Twitter meta, font preloads, header/footer slots
-    ├── pages/
-    │   ├── index.astro
-    │   ├── 404.astro
-    │   └── robots.txt.ts
-    └── styles/
-        └── global.css         # Tailwind import, design tokens (@theme), base styles, utilities
+src/
+├── components/
+│   ├── halls/        # HallCard, HallGrid (reusable)
+│   ├── home/         # home-only sections (Hero, KeyNumbers, FeaturedHalls, Timeline, ClosingCta)
+│   ├── layout/       # Footer, Wordmark, SkipLink
+│   ├── navigation/   # Header, MobileNav, NavComingSoon
+│   └── ui/           # generic pieces (Button, Badge, Icon, SectionHeading, …)
+├── config/site.ts    # site identity and disclaimer only
+├── content/
+│   ├── halls/        # one YAML file per hall
+│   └── schemas/      # Zod schemas for the collections
+├── content.config.ts # collection definitions
+├── data/             # data only: categories, navigation, page copy
+├── layouts/          # BaseLayout (head, SEO meta, header/footer)
+├── lib/              # pure, typed helpers by domain (halls/, navigation/, format/, layout/)
+├── pages/            # mirrors the URL structure
+├── styles/global.css # Tailwind import and design tokens
+└── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
 ```
 
-Path aliases (see `tsconfig.json`): `@/components/*`, `@/layouts/*`, `@/config/*`, `@/data/*`, `@/styles/*`, `@/assets/*`.
+Path aliases (see `tsconfig.json`): `@/components/*`, `@/config/*`, `@/content/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/styles/*`, `@/types/*`, `@/assets/*`.
 
 ## Conventions
 
-### Content and data
+The short version lives in [`CLAUDE.md`](CLAUDE.md). Key points:
 
-- **One source of truth.** Each hall's name, short name, route, kind, founding year (`since`), first edition and description live in `src/config/site.ts`. Navigation, the halls grid, the key numbers and the timeline all derive from it.
-- **Content stays out of markup.** Copy, numbers and years belong in `src/config/` or `src/data/`, not hard-coded in components.
-- **Accuracy first.** Only stable, verifiable founding facts are used for now. No "latest winner" or record figures until there's a proper data layer. If a fact can't be verified, leave it out.
-
-### Design system
-
-The concept is _a museum trophy room at night_: near-black navy, warm gold accents, off-white text and a muted pitch green used sparingly.
-
-- All colours, fonts, type scale, spacing and effects are tokens in the `@theme` block of `src/styles/global.css` (`ink-*`, `gold-*`, `ivory-*`, `mist-*`, `pitch-*`, `font-display`, `text-display-*`, `shadow-glow`, …). Components only use these utilities.
-- Shared decorative utilities: `container-page`, `eyebrow`, `text-gradient-gold`, `bg-spotlight`, `bg-stars`, `rule-gold`.
-- Icons and illustrations are original inline SVGs. **Never** use official logos, competition emblems, trophy photos or player images.
-- Dark theme only (for now).
-
-### Components
-
-- Small, focused `.astro` components with a typed `Props` interface.
-- `ui/` holds generic building blocks, `layout/` holds site chrome and `home/` holds home-only sections.
-- No client-side framework. The only JavaScript is the mobile menu toggle.
-
-### Accessibility and performance
-
-- Semantic landmarks, one `<h1>` per page, logical heading order, a skip link and visible `:focus-visible` rings.
-- Text colours meet WCAG AA on the dark background. Decorative SVGs are `aria-hidden`.
-- Animations are subtle and disabled under `prefers-reduced-motion`.
-- Fonts are self-hosted, and the Latin subsets used above the fold are preloaded.
-
-### Git
-
-- [Conventional Commits](https://www.conventionalcommits.org): `feat(home): …`, `fix(layout): …`, `chore: …`, `docs: …`, `ci: …`.
-- Small, logical commits. CI must be green before merging.
+- **Nothing assumes a fixed number of halls or categories.** Counts, labels and lists are derived from the collection.
+- **Content stays out of markup.** Copy lives in `src/data/`, halls in `src/content/`, and transformations (sorting, grouping, counting) in `src/lib/`. Every exported data object `satisfies` a named type from `src/types/`.
+- **Design tokens** (colours, fonts, type scale, spacing, effects) live in the `@theme` block of `src/styles/global.css`. The concept is _a museum trophy room at night_.
+- **Original artwork only.** Never use official logos, competition emblems, trophy photos or player images.
+- **Accessibility:** semantic landmarks, one `<h1>` per page, visible focus states, AA contrast, `prefers-reduced-motion` respected, no horizontal scroll at 360px.
+- **Git:** small [Conventional Commits](https://www.conventionalcommits.org), one concern each, every commit builds. CI must be green before merging.

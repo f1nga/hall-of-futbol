@@ -1,55 +1,47 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Project
-
-Hall of Fútbol is a static Astro 7 site: a reference archive of football honours (UEFA Champions League, Copa Libertadores, FIFA World Cup, Ballon d'Or, European Golden Shoe). It has no backend, no database, no UI framework and no live data. The site language is English. Only the home page and the 404 page exist so far. The five hall routes are linked from the home page but not yet implemented, so they resolve to the 404 page.
+Hall of Fútbol: a static Astro site, a reference archive of football honours (club competitions, national-team competitions and individual awards). No backend, no database, no UI framework. Site language: English. The archive will grow to dozens of competitions, so everything is built to scale.
 
 ## Commands
 
-Package manager is **pnpm** (version pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
+pnpm (pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
 
-```bash
-pnpm dev            # dev server on :4321 (AGENTS.md: agents should prefer `pnpm astro dev --background`,
-                    # managed with `astro dev stop|status|logs`)
-pnpm build          # static build into dist/
-pnpm check          # astro check (type-checks .astro and .ts)
-pnpm lint           # eslint, --max-warnings 0
-pnpm format:check   # prettier --check (CI fails on unformatted files, including .md/.yml)
-pnpm format         # prettier --write
-```
+    pnpm dev            # dev server :4321 (agents: prefer `pnpm astro dev --background`, see AGENTS.md)
+    pnpm build
+    pnpm check          # astro check
+    pnpm lint           # eslint, --max-warnings 0
+    pnpm format         # prettier --write (also sorts Tailwind classes)
+    pnpm format:check
 
-There is no test suite. The definition of done is `check`, `lint`, `format:check` and `build` all passing with **zero errors and zero warnings**. That is exactly what `.github/workflows/ci.yml` runs on every push and PR. Run `pnpm format` after editing any file, since Prettier (with the astro and tailwind plugins, which also sort class names) owns formatting.
+Done means `check`, `lint`, `format:check` and `build` pass with zero errors and zero warnings (the same as CI). Run `pnpm format` after editing files.
+`SITE_URL` sets the canonical origin at build time; without it a placeholder is used.
 
-`SITE_URL` overrides the canonical origin at build time (`astro.config.mjs`). Without it, the placeholder `site.url` from `src/config/site.ts` is used.
+## Architecture principles
 
-## Architecture
+- The code mirrors the site: each area of the site has its own component folder, and `src/pages/` mirrors the URL structure.
+- Organize by domain (`components/halls/`, `components/navigation/`…). Only truly generic pieces go in `components/ui/`. The same applies to `lib/` and `types/`.
+- Small files with one responsibility. If a file mixes concerns or grows beyond ~150 lines, split it.
+- One content file per entity (competition, and later edition, player, club). Never one huge data file.
+- Adding a competition or a section means adding files, not editing many existing ones. Nothing may assume a fixed number of halls or categories.
+- Before creating a file, follow the pattern of similar existing ones. If none fits, propose one.
 
-**Single source of truth for halls: `src/config/site.ts`.** The `halls` array (`as const satisfies readonly Hall[]`) defines each hall's id, name, shortName, `href`, kind (`competition` | `award`), `since`, `firstEdition`, description, `icon` and `status`. Everything else is derived from it:
+## Conventions
 
-- `mainNav` / `footerNav` → Header, MobileNav, Footer
-- HallsGrid / HallCard
-- the key numbers and timeline in `src/data/home.ts`, via `getHall(id)`
+- Types in `src/types/`. Data files contain only data. Transformations (grouping, sorting, counting) are pure helpers in `src/lib/`.
+- Every exported data object `satisfies` a named type. No inline anonymous types.
+- Content (copy, names, years) never lives in markup or is duplicated in copy; derive it from data.
+- Design tokens and custom utilities live in the `@theme` block of `src/styles/global.css`. Never use raw hex values or ad-hoc sizes.
+- Use path aliases (`@/…`), never relative imports across folders.
+- Zero client JS unless a feature genuinely needs it.
 
-"Coming soon" badges are driven by `status: 'coming-soon'`. When a hall page ships, flip its status rather than editing components. `HallId` and `IconName` unions live here too.
+## Rules
 
-**Content stays out of markup.** All copy, numbers and years live in `src/config/` or `src/data/` (typed with `satisfies`), and components only render them. `data/home.ts` computes values like counts and "since" years from the config instead of hard-coding them, and groups milestones by year for the timeline.
+- **Never invent football data** (winners, records, stats, dates). If a fact isn't verified, leave it out.
+- **No official logos, emblems, trophy photos or player images.** Only original SVGs.
+- **Accessibility:** one `<h1>` per page, logical headings, visible focus states, AA contrast, no horizontal scroll at 360px, respect `prefers-reduced-motion`.
+- **Git:** small Conventional Commits with scope, one concern per commit, every commit builds.
 
-**Design tokens: `src/styles/global.css`.** The Tailwind v4 `@theme` block defines the colour scales (`ink`, `gold`, `ivory`, `mist`, `pitch`), the fonts (`font-display` = Fraunces, `font-sans` = Inter, both self-hosted via Fontsource), the `text-display-*` scale, `--spacing-header`, `--spacing-section`, the glow shadows and the animations. Custom utilities are defined with `@utility`: `container-page`, `eyebrow`, `text-gradient-gold`, `bg-spotlight`, `bg-stars`, `rule-gold`. Use these tokens and utilities instead of raw hex values or ad-hoc sizes. The one exception is `public/favicon.svg`, which cannot read CSS variables. The site is dark theme only. The reduced-motion override is global.
+## Gotchas
 
-**Layout:** `src/layouts/BaseLayout.astro` owns `<head>`: title pattern, description, canonical (from `Astro.site`), Open Graph and Twitter tags (default image `public/og-image.png`), and preloads of the Latin font files via `?url` imports. It renders the SkipLink, `<main id="main-content">` and named `header`/`footer` slots that default to Header/Footer. Pages pass `title`, `description` and `noindex`.
-
-**Components:** `components/ui/` holds generic pieces with typed `Props`, `components/layout/` holds site chrome and `components/home/` holds home-only sections. Use path aliases (`@/components/*`, `@/config/*`, `@/data/*`, `@/layouts/*`, `@/styles/*`, `@/assets/*`), not relative imports. Icons are an in-house path map in `ui/Icon.astro`. Add new glyphs there and extend `IconName`.
-
-**JavaScript:** the only client script is the mobile menu in `layout/MobileNav.astro`. It toggles `aria-expanded` and a `data-open` attribute, and closes on Escape, on link click and when the desktop breakpoint is reached. Keep the site zero-JS otherwise.
-
-**Generated files:** `src/pages/robots.txt.ts` builds `robots.txt` from `Astro.site`, and `@astrojs/sitemap` creates the sitemap.
-
-## Project rules
-
-- **Data accuracy:** only stable, verifiable founding facts. No "latest winner" or record-holder numbers until a real data layer exists. If a fact can't be verified, leave it out rather than guess.
-- **No trademarked or copyrighted imagery:** no official logos, competition emblems, trophy photos or player images. Only original inline SVGs.
-- **Accessibility:** one `<h1>` per page, logical heading order, landmarks with `aria-labelledby`, visible `:focus-visible` rings, gold-on-dark text at AA contrast, decorative SVGs `aria-hidden`, no horizontal scroll at 360px.
-- **Commits:** Conventional Commits (`feat(home): …`, `fix(layout): …`, `chore: …`, `ci: …`, `docs: …`), small and logical.
-- **TypeScript pin:** TypeScript is pinned to `~6.0`, because `@astrojs/check` and `typescript-eslint` do not support TypeScript 7 yet. Don't bump it until they do. `eslint-plugin-jsx-a11y` is intentionally absent because it doesn't support ESLint 10.
+- TypeScript is pinned to `~6.0`: `@astrojs/check` and `typescript-eslint` don't support TS 7 yet. Don't bump it.
+- `eslint-plugin-jsx-a11y` is intentionally absent: no ESLint 10 support yet.
