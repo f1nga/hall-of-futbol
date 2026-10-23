@@ -17,7 +17,7 @@ Hall of Fútbol is an informational reference archive of football's greatest hon
 | `/libertadores`     | Copa Libertadores     | Coming soon |
 | `/world-cup`        | FIFA World Cup        | Coming soon |
 | `/ballon-dor`       | Ballon d'Or           | Coming soon |
-| `/golden-boot`      | European Golden Shoe  | Coming soon |
+| `/golden-shoe`      | European Golden Shoe  | Coming soon |
 
 Links to pages that don't exist yet resolve to the on-brand 404 page.
 

@@ -9,7 +9,7 @@
 export type IconName = 'trophy' | 'cup' | 'globe' | 'ball' | 'boot' | 'star' | 'laurel';
 
 export type HallId =
-  'champions-league' | 'libertadores' | 'world-cup' | 'ballon-dor' | 'golden-boot';
+  'champions-league' | 'libertadores' | 'world-cup' | 'ballon-dor' | 'golden-shoe';
 
 export type HallKind = 'competition' | 'award';
 
@@ -98,10 +98,10 @@ export const halls = [
     status: 'coming-soon',
   },
   {
-    id: 'golden-boot',
+    id: 'golden-shoe',
     name: 'European Golden Shoe',
     shortName: 'Golden Shoe',
-    href: '/golden-boot',
+    href: '/golden-shoe',
     kind: 'award',
     since: 1968,
     firstEdition: '1967–68',

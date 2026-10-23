@@ -32,7 +32,7 @@ export interface MilestoneGroup {
 const ballonDor = getHall('ballon-dor');
 const worldCup = getHall('world-cup');
 const libertadores = getHall('libertadores');
-const goldenShoe = getHall('golden-boot');
+const goldenShoe = getHall('golden-shoe');
 
 export const hero = {
   eyebrow: 'The football honours archive',
@@ -117,7 +117,7 @@ export const milestones: readonly Milestone[] = [
   },
   {
     year: goldenShoe.since,
-    hallId: 'golden-boot',
+    hallId: 'golden-shoe',
     title: 'The first European Golden Shoe',
     description: 'A prize for the most prolific scorer in Europe’s domestic leagues.',
   },
