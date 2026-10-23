@@ -1,0 +1,51 @@
+---
+import MobileNav from '@/components/layout/MobileNav.astro';
+import Wordmark from '@/components/layout/Wordmark.astro';
+import { mainNav } from '@/config/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-gold-400/10 bg-ink-950/75 backdrop-blur-md backdrop-saturate-150">
+  <div class="container-page flex h-(--spacing-header) items-center justify-between gap-6">
+    <Wordmark />
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((item) => {
+          const isCurrent = currentPath === item.href;
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class:list={[
+                  'group/nav relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors duration-300',
+                  isCurrent ? 'text-gold-200' : 'text-mist-300 hover:text-ivory-50',
+                ]}
+              >
+                {item.label}
+                {item.comingSoon && (
+                  <>
+                    <span
+                      class="size-1.5 rounded-full bg-gold-400/70 ring-2 ring-gold-400/15"
+                      aria-hidden="true"
+                      title="Coming soon"
+                    />
+                    <span class="sr-only">(coming soon)</span>
+                  </>
+                )}
+                <span
+                  class="absolute inset-x-3.5 -bottom-px h-px origin-left scale-x-0 bg-(image:--gradient-gold-line) transition-transform duration-500 ease-out-soft group-hover/nav:scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <MobileNav items={mainNav} currentPath={currentPath} />
+  </div>
+</header>

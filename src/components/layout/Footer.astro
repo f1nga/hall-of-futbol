@@ -1,0 +1,60 @@
+---
+import Wordmark from '@/components/layout/Wordmark.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { disclaimer, footerNav, site } from '@/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative mt-auto border-t border-gold-400/10 bg-ink-900/60">
+  <div class="rule-gold absolute inset-x-0 top-0 opacity-50" aria-hidden="true"></div>
+
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10">
+    <div class="max-w-sm">
+      <Wordmark gradientId="logo-gold-footer" />
+      <p class="mt-5 text-sm leading-relaxed text-mist-400">
+        {site.tagline} A reference archive of football’s greatest honours.
+      </p>
+    </div>
+
+    <nav aria-labelledby="footer-halls-heading">
+      <h2 id="footer-halls-heading" class="eyebrow">
+        The halls
+      </h2>
+      <ul class="mt-5 space-y-3">
+        {footerNav.halls.map((item) => (
+          <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <a href={item.href} class="text-sm text-mist-300 transition-colors hover:text-gold-200">
+              {item.label}
+            </a>
+            {item.comingSoon && <Badge />}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-site-heading">
+      <h2 id="footer-site-heading" class="eyebrow">
+        Explore
+      </h2>
+      <ul class="mt-5 space-y-3">
+        {footerNav.site.map((item) => (
+          <li>
+            <a href={item.href} class="text-sm text-mist-300 transition-colors hover:text-gold-200">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-ink-700/60">
+    <div class="container-page flex flex-col gap-4 py-8 text-xs leading-relaxed text-mist-500 md:flex-row md:items-start md:justify-between md:gap-10">
+      <p class="max-w-2xl">{disclaimer}</p>
+      <p class="shrink-0">
+        &copy; {year} {site.name}
+      </p>
+    </div>
+  </div>
+</footer>

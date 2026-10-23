@@ -1,0 +1,112 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import type { NavItem } from '@/config/site';
+
+interface Props {
+  items: readonly NavItem[];
+  currentPath: string;
+}
+
+const { items, currentPath } = Astro.props;
+---
+
+<div class="lg:hidden" data-mobile-nav>
+  <button
+    type="button"
+    class="relative inline-flex size-11 items-center justify-center rounded-full border border-gold-400/25 text-ivory-100 transition-colors hover:border-gold-300/60 hover:text-gold-200"
+    aria-expanded="false"
+    aria-controls="mobile-nav-panel"
+    data-mobile-nav-toggle
+  >
+    <span class="sr-only" data-mobile-nav-label>
+      Open menu
+    </span>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      class="size-5"
+      aria-hidden="true"
+    >
+      <path
+        class="origin-center transition-transform duration-300"
+        d="M4 8h16"
+        data-line="top"
+      ></path>
+      <path
+        class="origin-center transition-transform duration-300"
+        d="M4 16h16"
+        data-line="bottom"
+      ></path>
+    </svg>
+  </button>
+
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Main"
+    class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-var(--spacing-header))] overflow-y-auto border-b border-gold-400/15 bg-ink-950 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.8)] data-open:block"
+  >
+    <ul class="container-page flex flex-col py-4">
+      {items.map((item) => (
+        <li class="border-b border-ink-700/60 last:border-b-0">
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+            class="flex items-center justify-between gap-4 py-4 font-display text-xl text-ivory-50 transition-colors hover:text-gold-200"
+          >
+            {item.label}
+            {item.comingSoon && <Badge>Coming soon</Badge>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  [data-mobile-nav-toggle][aria-expanded='true'] [data-line='top'] {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  [data-mobile-nav-toggle][aria-expanded='true'] [data-line='bottom'] {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
+  const label = root?.querySelector<HTMLElement>('[data-mobile-nav-label]');
+  const panel = document.getElementById('mobile-nav-panel');
+
+  if (root && toggle && label && panel) {
+    const desktop = window.matchMedia('(min-width: 64rem)');
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      panel.toggleAttribute('data-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
