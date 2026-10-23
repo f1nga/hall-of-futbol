@@ -1,1 +1,192 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/inter';
+
+/*
+ * Design tokens — "a museum trophy room at night".
+ * Every colour, font and recurring measurement lives here so components
+ * only ever reference semantic utilities (bg-ink-950, text-gold-400, …).
+ */
+@theme {
+  /* Night: the room itself */
+  --color-ink-950: #06080e;
+  --color-ink-900: #0a0e18;
+  --color-ink-850: #0e1320;
+  --color-ink-800: #131a2b;
+  --color-ink-700: #1d2539;
+  --color-ink-600: #2a3450;
+
+  /* Gold: the trophies */
+  --color-gold-100: #f8edcf;
+  --color-gold-200: #f1dea8;
+  --color-gold-300: #e7c97f;
+  --color-gold-400: #d8b061;
+  --color-gold-500: #c19447;
+  --color-gold-600: #9a7335;
+  --color-gold-700: #6e5227;
+
+  /* Ivory & mist: text */
+  --color-ivory-50: #fbf8f2;
+  --color-ivory-100: #f3eee4;
+  --color-mist-300: #c3c6cf;
+  --color-mist-400: #a1a6b4;
+  --color-mist-500: #7c8294;
+
+  /* Pitch: the secondary tone, used sparingly */
+  --color-pitch-300: #8cc5a6;
+  --color-pitch-500: #3f8a66;
+  --color-pitch-700: #1f4a37;
+  --color-pitch-900: #0f251c;
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-display-xl: clamp(2.75rem, 1.6rem + 5.6vw, 6.25rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.01em;
+
+  --tracking-eyebrow: 0.22em;
+
+  /* Layout */
+  --container-page: 76rem;
+  --spacing-header: 4.5rem;
+  --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
+
+  /* Effects */
+  --shadow-glow: 0 0 0 1px rgb(216 176 97 / 0.35), 0 18px 60px -18px rgb(216 176 97 / 0.35);
+  --shadow-glow-sm: 0 0 24px -6px rgb(216 176 97 / 0.55);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 7s var(--ease-out-soft) infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Decorative gradients, reused across components */
+:root {
+  --gradient-gold: linear-gradient(
+    135deg,
+    var(--color-gold-200) 0%,
+    var(--color-gold-400) 45%,
+    var(--color-gold-600) 100%
+  );
+  --gradient-gold-line: linear-gradient(90deg, transparent, rgb(216 176 97 / 0.6) 50%, transparent);
+  --gradient-spotlight: radial-gradient(
+    ellipse 60% 55% at 50% -10%,
+    rgb(216 176 97 / 0.13),
+    transparent 70%
+  );
+  --pattern-stars:
+    radial-gradient(1px 1px at 20px 30px, rgb(243 238 228 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 140px 90px, rgb(243 238 228 / 0.25), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90px 160px, rgb(231 201 127 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 200px 210px, rgb(243 238 228 / 0.2), transparent 60%);
+  --pattern-stars-size: 240px 240px;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-ivory-100 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold-400 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-gold-300;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-(--container-page) px-4 sm:px-6 lg:px-8;
+}
+
+@utility text-gradient-gold {
+  background-image: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  @apply font-sans text-xs font-semibold tracking-eyebrow text-gold-400 uppercase;
+}
+
+@utility bg-spotlight {
+  background-image: var(--gradient-spotlight);
+}
+
+@utility bg-stars {
+  background-image: var(--pattern-stars);
+  background-size: var(--pattern-stars-size);
+}
+
+@utility rule-gold {
+  height: 1px;
+  background-image: var(--gradient-gold-line);
+}
