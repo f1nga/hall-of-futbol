@@ -1,10 +1,9 @@
 /**
- * Typed content for the home page.
- *
- * Only stable founding facts belong here. Winners, records and anything that
- * changes season to season will come from a dedicated data layer later.
+ * Editorial copy for the home page. Names, years and counts are not written
+ * here: they come from the halls collection through the helpers in lib/halls.
  */
-import { getHall, site } from '@/config/site';
+import { site } from '@/config/site';
+import { allHallsLink } from '@/data/navigation';
 import type {
   ClosingCopy,
   FeaturedHallsCopy,
@@ -13,15 +12,13 @@ import type {
   TimelineCopy,
 } from '@/types/content';
 
-const ballonDor = getHall('ballon-dor');
-
 export const hero = {
   eyebrow: 'The football honours archive',
   headline: { lead: 'Every champion. Every legend.', accent: 'One hall.' },
   subtitle:
-    'A quiet, well-lit room for the game’s greatest honours: the Champions League, the Copa Libertadores and the World Cup, alongside the Ballon d’Or and the European Golden Shoe. No live scores, no noise. Just the roll of honour.',
+    'A quiet, well-lit room for the game’s greatest honours: the club competitions and national-team tournaments that crown champions, and the individual awards that crown legends. No live scores, no noise. Just the roll of honour.',
   primaryCta: { label: 'Enter the halls', href: '#halls' },
-  secondaryCta: { label: `Visit the ${ballonDor.name}`, href: ballonDor.href },
+  secondaryCta: { label: 'Browse all halls', href: allHallsLink.href },
 } as const satisfies HeroCopy;
 
 export const keyNumbersCopy = {
@@ -61,7 +58,7 @@ export const closing = {
   comingTitle: 'What’s coming',
   coming: [
     'A complete roll of honour for every edition of each competition',
-    'Every Ballon d’Or and European Golden Shoe winner, year by year',
+    'Every individual award winner, year by year',
     'Finals, hosts and venues, sourced and verified',
   ],
 } as const satisfies ClosingCopy;

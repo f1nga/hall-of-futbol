@@ -78,29 +78,3 @@ export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
   href: `/${string}`;
   icon: IconName;
 }
-
-/**
- * Shape of the hand-written hall list in `config/site.ts`. Removed once every
- * consumer reads the halls content collection.
- */
-export type LegacyHallId =
-  'champions-league' | 'libertadores' | 'world-cup' | 'ballon-dor' | 'golden-shoe';
-
-export type LegacyHallKind = 'competition' | 'award';
-
-export interface LegacyHall {
-  id: LegacyHallId;
-  /** Full, formal name. */
-  name: string;
-  /** Compact name for navigation. */
-  shortName: string;
-  href: `/${string}`;
-  kind: LegacyHallKind;
-  /** Year of the first edition (for seasons, the year it kicked off). */
-  since: number;
-  /** Human-readable first edition, e.g. a season like "1955–56". */
-  firstEdition: string;
-  description: string;
-  icon: IconName;
-  status: Publication;
-}
