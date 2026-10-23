@@ -1,3 +1,5 @@
+import type { CollectionEntry } from 'astro:content';
+
 import type { IconName } from '@/types/icon';
 
 /*
@@ -59,19 +61,41 @@ export type HallStatus = (typeof HALL_STATUSES)[number];
 export const PUBLICATIONS = ['coming-soon', 'live'] as const;
 export type Publication = (typeof PUBLICATIONS)[number];
 
-export type HallId =
+/** A raw entry of the `halls` content collection (one YAML file). */
+export type HallEntry = CollectionEntry<'halls'>;
+
+/** Derived from the collection: the entry's file name. */
+export type HallId = HallEntry['id'];
+
+export type HallData = HallEntry['data'];
+
+export type FormerName = HallData['formerNames'][number];
+
+/** A hall ready to render: its data plus a resolved slug, href and icon. */
+export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
+  id: HallId;
+  slug: string;
+  href: `/${string}`;
+  icon: IconName;
+}
+
+/**
+ * Shape of the hand-written hall list in `config/site.ts`. Removed once every
+ * consumer reads the halls content collection.
+ */
+export type LegacyHallId =
   'champions-league' | 'libertadores' | 'world-cup' | 'ballon-dor' | 'golden-shoe';
 
-export type HallKind = 'competition' | 'award';
+export type LegacyHallKind = 'competition' | 'award';
 
-export interface Hall {
-  id: HallId;
+export interface LegacyHall {
+  id: LegacyHallId;
   /** Full, formal name. */
   name: string;
   /** Compact name for navigation. */
   shortName: string;
   href: `/${string}`;
-  kind: HallKind;
+  kind: LegacyHallKind;
   /** Year of the first edition (for seasons, the year it kicked off). */
   since: number;
   /** Human-readable first edition, e.g. a season like "1955–56". */

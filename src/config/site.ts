@@ -6,7 +6,7 @@
  * exactly once and consumed everywhere else.
  */
 
-import type { Hall, HallId } from '@/types/hall';
+import type { LegacyHall, LegacyHallId } from '@/types/hall';
 import type { NavItem, NavLink } from '@/types/navigation';
 
 export const site = {
@@ -86,9 +86,9 @@ export const halls = [
     icon: 'boot',
     status: 'coming-soon',
   },
-] as const satisfies readonly Hall[];
+] as const satisfies readonly LegacyHall[];
 
-export function getHall(id: HallId): Hall {
+export function getHall(id: LegacyHallId): LegacyHall {
   const hall = halls.find((h) => h.id === id);
   if (!hall) throw new Error(`Unknown hall: ${id}`);
   return hall;
