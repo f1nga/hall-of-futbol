@@ -4,21 +4,16 @@
  * Only stable founding facts belong here. Winners, records and anything that
  * changes season to season will come from a dedicated data layer later.
  */
-import { getHall, halls, site } from '@/config/site';
+import { getHall, site } from '@/config/site';
 import type {
   ClosingCopy,
   FeaturedHallsCopy,
   HeroCopy,
-  KeyNumber,
-  Milestone,
-  MilestoneGroup,
-  SectionCopy,
+  KeyNumbersCopy,
+  TimelineCopy,
 } from '@/types/content';
 
 const ballonDor = getHall('ballon-dor');
-const worldCup = getHall('world-cup');
-const libertadores = getHall('libertadores');
-const goldenShoe = getHall('golden-shoe');
 
 export const hero = {
   eyebrow: 'The football honours archive',
@@ -29,31 +24,16 @@ export const hero = {
   secondaryCta: { label: `Visit the ${ballonDor.name}`, href: ballonDor.href },
 } as const satisfies HeroCopy;
 
-const competitions = halls.filter((h) => h.kind === 'competition').length;
-const awards = halls.filter((h) => h.kind === 'award').length;
-
-export const keyNumbers = [
-  {
-    value: `Since ${worldCup.since}`,
-    label: 'The first World Cup',
-    detail: 'Played in Uruguay',
+export const keyNumbersCopy = {
+  heading: 'Key facts',
+  oldest: {
+    value: 'Since {year}',
+    label: 'The first {name}',
+    detail: 'The oldest honour in the hall',
   },
-  {
-    value: String(halls.length),
-    label: 'Halls in the archive',
-    detail: `${competitions} competitions · ${awards} awards`,
-  },
-  {
-    value: String(ballonDor.since),
-    label: 'The first Ballon d’Or',
-    detail: 'Football’s individual crown',
-  },
-  {
-    value: String(libertadores.since),
-    label: 'The first Libertadores',
-    detail: 'South America’s club summit',
-  },
-] as const satisfies readonly KeyNumber[];
+  total: { label: 'Halls in the archive' },
+  oldestInCategory: { label: 'The first {name}', detail: 'Oldest {category}' },
+} as const satisfies KeyNumbersCopy;
 
 export const hallsSection = {
   id: 'halls',
@@ -69,50 +49,9 @@ export const timelineSection = {
   eyebrow: 'Founding milestones',
   title: 'A century of glory',
   description: 'How the honours in this hall came to be, in the order they were first contested.',
-} as const satisfies SectionCopy;
-
-export const milestones = [
-  {
-    year: worldCup.since,
-    hallId: 'world-cup',
-    title: 'The first World Cup',
-    description: 'Thirteen nations travel to Uruguay for the inaugural tournament.',
-  },
-  {
-    year: 1956,
-    hallId: 'champions-league',
-    title: 'The first European Cup final',
-    description: 'Paris hosts the final of the first European Champion Clubs’ Cup.',
-  },
-  {
-    year: ballonDor.since,
-    hallId: 'ballon-dor',
-    title: 'The first Ballon d’Or',
-    description: 'France Football names its first European Footballer of the Year.',
-  },
-  {
-    year: libertadores.since,
-    hallId: 'libertadores',
-    title: 'The first Copa Libertadores',
-    description: 'South America’s champion clubs meet in a continental competition.',
-  },
-  {
-    year: goldenShoe.since,
-    hallId: 'golden-shoe',
-    title: 'The first European Golden Shoe',
-    description: 'A prize for the most prolific scorer in Europe’s domestic leagues.',
-  },
-] as const satisfies readonly Milestone[];
-
-/** Milestones grouped by year, in chronological order. */
-export const milestoneGroups: readonly MilestoneGroup[] = [...milestones]
-  .sort((a, b) => a.year - b.year)
-  .reduce<MilestoneGroup[]>((groups, milestone) => {
-    const last = groups.at(-1);
-    if (last?.year === milestone.year) last.milestones.push(milestone);
-    else groups.push({ year: milestone.year, milestones: [milestone] });
-    return groups;
-  }, []);
+  milestoneTitle: 'The first {name}',
+  listLabel: 'Founding milestones, oldest first',
+} as const satisfies TimelineCopy;
 
 export const closing = {
   eyebrow: 'The doors are open',

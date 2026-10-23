@@ -60,6 +60,8 @@
   --container-page: 76rem;
   --spacing-header: 4.5rem;
   --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
+  /* Narrowest a desktop timeline column may get before the rail scrolls */
+  --spacing-timeline-col: 13rem;
 
   /* Effects */
   --shadow-glow: 0 0 0 1px rgb(216 176 97 / 0.35), 0 18px 60px -18px rgb(216 176 97 / 0.35);

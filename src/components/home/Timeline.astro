@@ -1,8 +1,19 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import { getHall } from '@/config/site';
-import { milestoneGroups, timelineSection } from '@/data/home';
+import { timelineSection } from '@/data/home';
+import { featuredHalls, getHalls, timelineGroups } from '@/lib/halls';
+
+const groups = timelineGroups(featuredHalls(await getHalls()), timelineSection);
+const count = groups.length;
+
+// Desktop: one column per year. The list never gets narrower than `count`
+// minimum-width columns, so with many years it scrolls sideways instead of
+// squeezing the text.
+const layout = [
+  `--timeline-cols: repeat(${count}, minmax(0, 1fr))`,
+  `--timeline-min-width: calc(${count} * var(--spacing-timeline-col) + ${count - 1} * var(--spacing) * 8)`,
+].join('; ');
 ---
 
 <section
@@ -21,48 +32,50 @@ import { milestoneGroups, timelineSection } from '@/data/home';
       align="center"
     />
 
-    <ol
-      class:list={[
-        'relative mt-16 grid gap-12 pl-10 lg:mt-20 lg:grid-cols-(--timeline-cols) lg:gap-8 lg:pl-0',
-        // The rail: vertical on mobile, horizontal on desktop
-        "before:absolute before:top-2 before:bottom-2 before:left-[0.6875rem] before:w-px before:bg-linear-to-b before:from-gold-400/0 before:via-gold-400/50 before:to-gold-400/0 before:content-['']",
-        'lg:before:inset-x-0 lg:before:top-[0.6875rem] lg:before:bottom-auto lg:before:h-px lg:before:w-auto lg:before:bg-linear-to-r',
-      ]}
-      style={`--timeline-cols: repeat(${milestoneGroups.length}, minmax(0, 1fr))`}
+    <div
+      role="region"
+      aria-label={timelineSection.listLabel}
+      tabindex="0"
+      class="mt-14 snap-x overflow-x-auto py-2 lg:mt-18"
     >
-      {milestoneGroups.map((group) => (
-        <li class="relative">
-          <span
-            class="absolute top-0.5 -left-10 grid size-[1.375rem] place-items-center rounded-full border border-gold-400/50 bg-ink-950 lg:static"
-            aria-hidden="true"
-          >
-            <span class="size-2 rounded-full bg-gold-300 shadow-glow-sm" />
-          </span>
+      <ol
+        class:list={[
+          'relative grid gap-12 pl-10 lg:min-w-(--timeline-min-width) lg:grid-cols-(--timeline-cols) lg:gap-8 lg:pl-0',
+          // The rail: vertical on mobile, horizontal on desktop
+          "before:absolute before:top-2 before:bottom-2 before:left-[0.6875rem] before:w-px before:bg-linear-to-b before:from-gold-400/0 before:via-gold-400/50 before:to-gold-400/0 before:content-['']",
+          'lg:before:inset-x-0 lg:before:top-[0.6875rem] lg:before:bottom-auto lg:before:h-px lg:before:w-auto lg:before:bg-linear-to-r',
+        ]}
+        style={layout}
+      >
+        {groups.map((group) => (
+          <li class="relative snap-start">
+            <span
+              class="absolute top-0.5 -left-10 grid size-[1.375rem] place-items-center rounded-full border border-gold-400/50 bg-ink-950 lg:static"
+              aria-hidden="true"
+            >
+              <span class="size-2 rounded-full bg-gold-300 shadow-glow-sm" />
+            </span>
 
-          <p class="font-display text-5xl leading-none font-medium text-gradient-gold lg:mt-7">
-            <time datetime={String(group.year)}>{group.year}</time>
-          </p>
+            <p class="font-display text-5xl leading-none font-medium text-gradient-gold lg:mt-7">
+              <time datetime={String(group.year)}>{group.year}</time>
+            </p>
 
-          <ul class="mt-5 space-y-5">
-            {group.milestones.map((milestone) => {
-              const hall = getHall(milestone.hallId);
-              return (
+            <ul class="mt-5 space-y-5">
+              {group.entries.map((entry) => (
                 <li class="flex gap-3">
-                  <Icon name={hall.icon} class="mt-0.5 size-5 shrink-0 text-gold-400" />
+                  <Icon name={entry.hall.icon} class="mt-0.5 size-5 shrink-0 text-gold-400" />
                   <div>
                     <h3 class="font-display text-lg leading-snug font-medium text-ivory-50">
-                      {milestone.title}
+                      {entry.title}
                     </h3>
-                    <p class="mt-1.5 text-sm leading-relaxed text-mist-400">
-                      {milestone.description}
-                    </p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mist-400">{entry.note}</p>
                   </div>
                 </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
-    </ol>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>

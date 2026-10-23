@@ -2,8 +2,6 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
-import type { LegacyHallId } from '@/types/hall';
-
 export interface Cta {
   label: string;
   href: string;
@@ -35,14 +33,9 @@ export interface KeyNumber {
   detail: string;
 }
 
-export interface Milestone {
-  year: number;
-  hallId: LegacyHallId;
-  title: string;
-  description: string;
-}
-
 export interface KeyNumbersCopy {
+  /** Visually hidden heading of the strip. */
+  heading: string;
   /** The oldest honour overall; `{year}` and `{name}` placeholders. */
   oldest: { value: string; label: string; detail: string };
   total: { label: string };
@@ -53,11 +46,8 @@ export interface KeyNumbersCopy {
 export interface TimelineCopy extends SectionCopy {
   /** Title of each milestone; `{name}` placeholder. */
   milestoneTitle: string;
-}
-
-export interface MilestoneGroup {
-  year: number;
-  milestones: Milestone[];
+  /** Accessible name of the (horizontally scrollable) milestone list. */
+  listLabel: string;
 }
 
 export interface ClosingCopy {
