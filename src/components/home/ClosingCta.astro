@@ -1,0 +1,54 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { closing } from '@/data/home';
+---
+
+<section aria-labelledby="closing-heading" class="py-(--spacing-section)">
+  <div class="container-page">
+    <div class="relative isolate overflow-hidden rounded-3xl border border-gold-400/25 bg-ink-900 px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
+      <div class="absolute inset-0 -z-10 bg-spotlight" aria-hidden="true"></div>
+      <div class="rule-gold absolute inset-x-10 top-0" aria-hidden="true"></div>
+
+      <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+        <div>
+          <Icon name="laurel" class="size-12 text-gold-400" />
+          <p class="mt-6 eyebrow">{closing.eyebrow}</p>
+          <h2
+            id="closing-heading"
+            class="mt-4 font-display text-display-lg font-medium text-balance text-ivory-50"
+          >
+            {closing.title}
+          </h2>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-pretty text-mist-300 sm:text-lg">
+            {closing.body}
+          </p>
+          <Button href={closing.cta.href} size="lg" class="mt-9">
+            {closing.cta.label}
+          </Button>
+        </div>
+
+        <aside
+          aria-labelledby="coming-heading"
+          class="rounded-2xl border border-pitch-500/30 bg-pitch-900/40 p-6 sm:p-8"
+        >
+          <h3
+            id="coming-heading"
+            class="flex items-center gap-2 text-xs font-semibold tracking-eyebrow text-pitch-300 uppercase"
+          >
+            <span class="size-1.5 rounded-full bg-pitch-300" aria-hidden="true"></span>
+            {closing.comingTitle}
+          </h3>
+          <ul class="mt-6 space-y-4">
+            {closing.coming.map((item) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-ivory-100 sm:text-[0.9375rem]">
+                <Icon name="star" class="mt-0.5 size-4 shrink-0 text-gold-400" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

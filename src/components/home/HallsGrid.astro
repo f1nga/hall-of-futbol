@@ -1,0 +1,41 @@
+---
+import HallCard from '@/components/home/HallCard.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { halls } from '@/config/site';
+import { hallsSection } from '@/data/home';
+
+/**
+ * Five cards on a six-column grid: three across the first row and two wider
+ * cards on the second, so the layout stays balanced without an orphan.
+ */
+function spanFor(index: number, total: number): string {
+  const inLastRow = index >= total - 2;
+  const isLastOdd = index === total - 1 && total % 2 === 1;
+  return [isLastOdd ? 'sm:col-span-2' : '', inLastRow ? 'lg:col-span-3' : 'lg:col-span-2'].join(
+    ' ',
+  );
+}
+---
+
+<section
+  id={hallsSection.id}
+  aria-labelledby="halls-heading"
+  class="relative py-(--spacing-section)"
+>
+  <div class="container-page">
+    <SectionHeading
+      id="halls-heading"
+      eyebrow={hallsSection.eyebrow}
+      title={hallsSection.title}
+      description={hallsSection.description}
+    />
+
+    <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
+      {halls.map((hall, index) => (
+        <li class:list={['flex', spanFor(index, halls.length)]}>
+          <HallCard hall={hall} class="w-full" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

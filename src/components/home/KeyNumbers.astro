@@ -1,0 +1,29 @@
+---
+import { keyNumbers } from '@/data/home';
+---
+
+<section
+  aria-labelledby="key-numbers-heading"
+  class="relative border-y border-gold-400/10 bg-ink-900/50"
+>
+  <h2 id="key-numbers-heading" class="sr-only">
+    Key facts
+  </h2>
+  <dl class="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-4 lg:gap-0">
+    {keyNumbers.map((item, index) => (
+      <div
+        class:list={[
+          'flex flex-col lg:px-8',
+          index > 0 && 'lg:border-l lg:border-gold-400/15',
+          index === 0 && 'lg:pl-0',
+        ]}
+      >
+        <dt class="order-2 mt-3 text-sm font-medium text-ivory-100">{item.label}</dt>
+        <dd class="order-1 font-display text-3xl leading-none font-medium text-gradient-gold sm:text-4xl">
+          {item.value}
+        </dd>
+        <dd class="order-3 mt-1 text-sm text-mist-400">{item.detail}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
