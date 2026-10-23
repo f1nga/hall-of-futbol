@@ -4,30 +4,15 @@
  * Only stable founding facts belong here. Winners, records and anything that
  * changes season to season will come from a dedicated data layer later.
  */
-import { getHall, halls, site, type HallId } from '@/config/site';
-
-export interface Cta {
-  label: string;
-  href: string;
-}
-
-export interface KeyNumber {
-  value: string;
-  label: string;
-  detail: string;
-}
-
-export interface Milestone {
-  year: number;
-  hallId: HallId;
-  title: string;
-  description: string;
-}
-
-export interface MilestoneGroup {
-  year: number;
-  milestones: Milestone[];
-}
+import { getHall, halls, site } from '@/config/site';
+import type {
+  ClosingCopy,
+  HeroCopy,
+  KeyNumber,
+  Milestone,
+  MilestoneGroup,
+  SectionCopy,
+} from '@/types/content';
 
 const ballonDor = getHall('ballon-dor');
 const worldCup = getHall('world-cup');
@@ -41,18 +26,12 @@ export const hero = {
     'A quiet, well-lit room for the game’s greatest honours: the Champions League, the Copa Libertadores and the World Cup, alongside the Ballon d’Or and the European Golden Shoe. No live scores, no noise. Just the roll of honour.',
   primaryCta: { label: 'Enter the halls', href: '#halls' },
   secondaryCta: { label: `Visit the ${ballonDor.name}`, href: ballonDor.href },
-} as const satisfies {
-  eyebrow: string;
-  headline: { lead: string; accent: string };
-  subtitle: string;
-  primaryCta: Cta;
-  secondaryCta: Cta;
-};
+} as const satisfies HeroCopy;
 
 const competitions = halls.filter((h) => h.kind === 'competition').length;
 const awards = halls.filter((h) => h.kind === 'award').length;
 
-export const keyNumbers: readonly KeyNumber[] = [
+export const keyNumbers = [
   {
     value: `Since ${worldCup.since}`,
     label: 'The first World Cup',
@@ -73,7 +52,7 @@ export const keyNumbers: readonly KeyNumber[] = [
     label: 'The first Libertadores',
     detail: 'South America’s club summit',
   },
-];
+] as const satisfies readonly KeyNumber[];
 
 export const hallsSection = {
   id: 'halls',
@@ -88,9 +67,9 @@ export const timelineSection = {
   eyebrow: 'Founding milestones',
   title: 'A century of glory',
   description: 'How the honours in this hall came to be, in the order they were first contested.',
-} as const;
+} as const satisfies SectionCopy;
 
-export const milestones: readonly Milestone[] = [
+export const milestones = [
   {
     year: worldCup.since,
     hallId: 'world-cup',
@@ -121,7 +100,7 @@ export const milestones: readonly Milestone[] = [
     title: 'The first European Golden Shoe',
     description: 'A prize for the most prolific scorer in Europe’s domestic leagues.',
   },
-];
+] as const satisfies readonly Milestone[];
 
 /** Milestones grouped by year, in chronological order. */
 export const milestoneGroups: readonly MilestoneGroup[] = [...milestones]
@@ -144,11 +123,4 @@ export const closing = {
     'Every Ballon d’Or and European Golden Shoe winner, year by year',
     'Finals, hosts and venues, sourced and verified',
   ],
-} as const satisfies {
-  eyebrow: string;
-  title: string;
-  body: string;
-  cta: Cta;
-  comingTitle: string;
-  coming: readonly string[];
-};
+} as const satisfies ClosingCopy;

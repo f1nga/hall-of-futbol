@@ -6,31 +6,8 @@
  * exactly once and consumed everywhere else.
  */
 
-export type IconName = 'trophy' | 'cup' | 'globe' | 'ball' | 'boot' | 'star' | 'laurel';
-
-export type HallId =
-  'champions-league' | 'libertadores' | 'world-cup' | 'ballon-dor' | 'golden-shoe';
-
-export type HallKind = 'competition' | 'award';
-
-export type HallStatus = 'coming-soon' | 'live';
-
-export interface Hall {
-  id: HallId;
-  /** Full, formal name. */
-  name: string;
-  /** Compact name for navigation. */
-  shortName: string;
-  href: `/${string}`;
-  kind: HallKind;
-  /** Year of the first edition (for seasons, the year it kicked off). */
-  since: number;
-  /** Human-readable first edition, e.g. a season like "1955–56". */
-  firstEdition: string;
-  description: string;
-  icon: IconName;
-  status: HallStatus;
-}
+import type { Hall, HallId } from '@/types/hall';
+import type { NavItem, NavLink } from '@/types/navigation';
 
 export const site = {
   name: 'Hall of Fútbol',
@@ -117,12 +94,6 @@ export function getHall(id: HallId): Hall {
   return hall;
 }
 
-export interface NavItem {
-  label: string;
-  href: `/${string}`;
-  comingSoon: boolean;
-}
-
 export const mainNav: readonly NavItem[] = halls.map((hall) => ({
   label: hall.shortName,
   href: hall.href,
@@ -135,8 +106,8 @@ export const footerNav = {
     { label: 'Home', href: '/' },
     { label: 'The halls', href: '/#halls' },
     { label: 'Timeline', href: '/#timeline' },
-  ],
-} as const;
+  ] satisfies readonly NavLink[],
+};
 
 export const disclaimer =
   'Hall of Fútbol is an independent fan project. It is not affiliated with, endorsed by or connected to FIFA, UEFA, CONMEBOL or any award organiser. All competition and award names are the property of their respective owners.';
