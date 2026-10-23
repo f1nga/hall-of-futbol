@@ -1,0 +1,16 @@
+name: FIFA World Cup
+shortName: World Cup
+category: national-team
+scope: worldwide
+confederation: FIFA
+type: tournament
+gender: men
+since: 1930
+firstEdition: '1930'
+firstAwardedYear: 1930
+status: active
+description: The game’s ultimate prize between nations, first played in Uruguay.
+firstAwardedNote: Thirteen nations travel to Uruguay for the inaugural tournament.
+publication: coming-soon
+featured: true
+order: 1

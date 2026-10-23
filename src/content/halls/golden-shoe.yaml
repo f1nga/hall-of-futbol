@@ -1,0 +1,18 @@
+name: European Golden Shoe
+shortName: Golden Shoe
+category: individual-award
+scope: continental
+confederation: UEFA
+type: award
+focus: goalscoring
+gender: men
+since: 1967
+firstEdition: 1967–68
+firstAwardedYear: 1968
+status: active
+description: Awarded to the leading goalscorer across Europe’s domestic leagues.
+firstAwardedNote: A prize for the most prolific scorer in Europe’s domestic leagues.
+icon: boot
+publication: coming-soon
+featured: true
+order: 2

@@ -1,0 +1,17 @@
+name: Ballon d’Or
+shortName: Ballon d’Or
+category: individual-award
+scope: worldwide
+type: award
+focus: overall
+gender: men
+since: 1956
+firstEdition: '1956'
+firstAwardedYear: 1956
+status: active
+description: Football’s most celebrated individual honour, awarded to the player of the year.
+firstAwardedNote: France Football names its first European Footballer of the Year.
+icon: ball
+publication: coming-soon
+featured: true
+order: 1

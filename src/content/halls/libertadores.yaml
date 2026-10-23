@@ -1,0 +1,18 @@
+name: Copa Libertadores
+shortName: Libertadores
+category: club
+scope: continental
+confederation: CONMEBOL
+type: cup
+tier: main
+gender: men
+since: 1960
+firstEdition: '1960'
+firstAwardedYear: 1960
+status: active
+description: South America’s most coveted club trophy, contested by the continent’s best.
+firstAwardedNote: South America’s champion clubs meet in a continental competition.
+icon: cup
+publication: coming-soon
+featured: true
+order: 2

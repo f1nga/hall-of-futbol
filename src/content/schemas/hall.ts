@@ -1,0 +1,98 @@
+import { z } from 'astro/zod';
+
+import {
+  AWARD_FOCUSES,
+  CONFEDERATIONS,
+  GENDERS,
+  HALL_CATEGORIES,
+  HALL_SCOPES,
+  HALL_STATUSES,
+  HALL_TIERS,
+  HALL_TYPES,
+  PUBLICATIONS,
+} from '@/types/hall';
+import { ICON_NAMES } from '@/types/icon';
+
+const kebabCase = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use kebab-case');
+const year = z.number().int().min(1850).max(2100);
+
+const formerName = z.object({
+  name: z.string().min(1),
+  /** Compact form, e.g. "European Cup". */
+  shortName: z.string().min(1).optional(),
+  /** Last year (inclusive) in which the name was in use. */
+  until: year,
+});
+
+/**
+ * One hall = one competition or award. The entry id (file name) is unique
+ * across the collection; `slug` (defaults to the id) only has to be unique
+ * within its URL parent, e.g. /club/{country}/{slug}.
+ */
+export const hallSchema = z
+  .object({
+    slug: kebabCase.optional(),
+    name: z.string().min(1),
+    shortName: z.string().min(1),
+    category: z.enum(HALL_CATEGORIES),
+    scope: z.enum(HALL_SCOPES),
+    type: z.enum(HALL_TYPES),
+    tier: z.enum(HALL_TIERS).optional(),
+    focus: z.enum(AWARD_FOCUSES).optional(),
+    confederation: z.enum(CONFEDERATIONS).optional(),
+    /** Football association slug for domestic halls, e.g. "england". */
+    country: kebabCase.optional(),
+    gender: z.enum(GENDERS),
+    /** Year the first season or edition started. */
+    since: year,
+    /** Display form of the first edition, e.g. "1955–56". */
+    firstEdition: z.string().min(1),
+    /** Year of the first final or first award. */
+    firstAwardedYear: year,
+    status: z.enum(HALL_STATUSES),
+    endYear: year.optional(),
+    formerNames: z.array(formerName).default([]),
+    description: z.string().min(1),
+    /** Timeline text for the first final or award. */
+    firstAwardedNote: z.string().min(1).optional(),
+    /** Overrides the category icon. */
+    icon: z.enum(ICON_NAMES).optional(),
+    publication: z.enum(PUBLICATIONS),
+    featured: z.boolean(),
+    /** Position within its category. */
+    order: z.number().int(),
+  })
+  .superRefine((hall, ctx) => {
+    const fail = (path: string, message: string) =>
+      ctx.addIssue({ code: 'custom', path: [path], message });
+
+    if (hall.scope === 'continental') {
+      if (!hall.confederation || hall.confederation === 'FIFA')
+        fail('confederation', 'Continental halls need a continental confederation');
+      if (hall.country) fail('country', 'Only domestic halls have a country');
+    }
+    if (hall.scope === 'domestic' && !hall.country)
+      fail('country', 'Domestic halls need a country');
+    if (hall.scope === 'worldwide') {
+      if (hall.confederation && hall.confederation !== 'FIFA')
+        fail('confederation', 'Worldwide halls can only use FIFA');
+      if (hall.country) fail('country', 'Only domestic halls have a country');
+    }
+    if (hall.category === 'national-team' && hall.scope === 'domestic')
+      fail('scope', 'National-team halls cannot be domestic');
+
+    const isAward = hall.category === 'individual-award';
+    if (isAward !== (hall.type === 'award'))
+      fail('type', 'Individual awards, and only they, use type "award"');
+    if (hall.focus && !isAward) fail('focus', 'Only individual awards have a focus');
+    if (hall.tier && isAward) fail('tier', 'Individual awards have no tier');
+
+    if ((hall.status === 'defunct') !== (hall.endYear !== undefined))
+      fail('endYear', 'Defunct halls, and only they, have an end year');
+    if (hall.endYear !== undefined && hall.endYear < hall.since)
+      fail('endYear', 'End year is before "since"');
+    if (hall.firstAwardedYear < hall.since)
+      fail('firstAwardedYear', 'First awarded year is before "since"');
+    for (const former of hall.formerNames)
+      if (former.until < hall.since) fail('formerNames', `"${former.name}" ends before "since"`);
+  });
