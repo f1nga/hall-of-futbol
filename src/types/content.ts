@@ -16,6 +16,11 @@ export interface SectionCopy {
   description: string;
 }
 
+export interface FeaturedHallsCopy extends SectionCopy {
+  /** Link to the full index; `{count}` placeholder. */
+  viewAllLabel: string;
+}
+
 export interface HeroCopy {
   eyebrow: string;
   headline: { lead: string; accent: string };

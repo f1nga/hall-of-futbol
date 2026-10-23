@@ -1,15 +1,16 @@
 ---
 import Badge from '@/components/ui/Badge.astro';
 import Icon from '@/components/ui/Icon.astro';
-import type { LegacyHall } from '@/types/hall';
+import { categories } from '@/data/categories';
+import type { Hall } from '@/types/hall';
 
 interface Props {
-  hall: LegacyHall;
+  hall: Hall;
   class?: string;
 }
 
 const { hall, class: className } = Astro.props;
-const comingSoon = hall.status === 'coming-soon';
+const comingSoon = hall.publication === 'coming-soon';
 const showFirstEdition = hall.firstEdition !== String(hall.since);
 ---
 
@@ -33,7 +34,7 @@ const showFirstEdition = hall.firstEdition !== String(hall.since);
     {comingSoon && <Badge />}
   </div>
 
-  <p class="mt-8 eyebrow text-mist-400">{hall.kind === 'competition' ? 'Competition' : 'Award'}</p>
+  <p class="mt-8 eyebrow text-mist-400">{categories[hall.category].singular}</p>
   <h3 class="mt-2 font-display text-display-md font-medium text-ivory-50">
     <a
       href={hall.href}

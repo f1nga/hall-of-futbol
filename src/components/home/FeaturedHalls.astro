@@ -1,0 +1,52 @@
+---
+import HallGrid from '@/components/halls/HallGrid.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { hallsSection } from '@/data/home';
+import { allHallsLink } from '@/data/navigation';
+import { fillTemplate } from '@/lib/format/template';
+import { featuredHalls, getHalls } from '@/lib/halls';
+
+const halls = await getHalls();
+const featured = featuredHalls(halls);
+---
+
+<section
+  id={hallsSection.id}
+  aria-labelledby="halls-heading"
+  class="relative py-(--spacing-section)"
+>
+  <div class="container-page">
+    <SectionHeading
+      id="halls-heading"
+      eyebrow={hallsSection.eyebrow}
+      title={hallsSection.title}
+      description={hallsSection.description}
+    />
+
+    <HallGrid halls={featured} class="mt-14" />
+
+    <p class="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={allHallsLink.href}
+        class="group inline-flex items-center gap-2 text-sm font-medium text-gold-300 transition-colors hover:text-gold-100"
+      >
+        {fillTemplate(hallsSection.viewAllLabel, { count: halls.length })}
+        {allHallsLink.comingSoon && <span class="sr-only">(coming soon)</span>}
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        >
+          <path d="M4 10h12m0 0-5-5m5 5-5 5"></path>
+        </svg>
+      </a>
+      {allHallsLink.comingSoon && <Badge />}
+    </p>
+  </div>
+</section>

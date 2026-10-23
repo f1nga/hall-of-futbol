@@ -7,6 +7,7 @@
 import { getHall, halls, site } from '@/config/site';
 import type {
   ClosingCopy,
+  FeaturedHallsCopy,
   HeroCopy,
   KeyNumber,
   Milestone,
@@ -57,10 +58,11 @@ export const keyNumbers = [
 export const hallsSection = {
   id: 'halls',
   eyebrow: 'The collection',
-  title: 'Five halls of honour',
+  title: 'Featured halls',
   description:
-    'Three competitions and two individual awards, each with its own room. Every hall will hold the complete roll of honour, edition by edition.',
-} as const;
+    'Club competitions, national-team tournaments and individual awards, each with its own room. Every hall will hold the complete roll of honour, edition by edition.',
+  viewAllLabel: 'View all {count} halls',
+} as const satisfies FeaturedHallsCopy;
 
 export const timelineSection = {
   id: 'timeline',
