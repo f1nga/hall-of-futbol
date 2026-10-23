@@ -1,0 +1,24 @@
+---
+interface Props {
+  variant?: 'soon' | 'pitch';
+  class?: string;
+}
+
+const { variant = 'soon', class: className } = Astro.props;
+
+const variants = {
+  soon: 'border-gold-400/30 bg-gold-400/8 text-gold-300',
+  pitch: 'border-pitch-500/40 bg-pitch-900/60 text-pitch-300',
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium tracking-wide whitespace-nowrap',
+    variants[variant],
+    className,
+  ]}
+>
+  <span class="size-1 rounded-full bg-current opacity-80" aria-hidden="true"></span>
+  <slot>Coming soon</slot>
+</span>

@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  size?: 'md' | 'lg';
+}
+
+const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
+
+const base =
+  'group/button inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-300 ease-out-soft';
+
+const variants = {
+  primary:
+    'bg-(image:--gradient-gold) text-ink-950 shadow-glow-sm hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0',
+  secondary:
+    'border border-gold-400/35 bg-ink-900/40 text-ivory-100 hover:-translate-y-0.5 hover:border-gold-300/70 hover:bg-gold-400/10 hover:text-gold-100 active:translate-y-0',
+} as const;
+
+const sizes = {
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-6 py-3 text-[0.9375rem]',
+} as const;
+---
+
+<a href={href} class:list={[base, variants[variant], sizes[size], className]} {...rest}>
+  <slot />
+</a>
