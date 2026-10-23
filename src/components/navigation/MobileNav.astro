@@ -1,13 +1,15 @@
 ---
-import Badge from '@/components/ui/Badge.astro';
-import type { NavItem } from '@/types/navigation';
+import NavComingSoon from '@/components/navigation/NavComingSoon.astro';
+import { menuLabels } from '@/data/navigation';
+import type { MainNav } from '@/types/navigation';
 
 interface Props {
-  items: readonly NavItem[];
+  nav: MainNav;
   currentPath: string;
 }
 
-const { items, currentPath } = Astro.props;
+const { nav, currentPath } = Astro.props;
+const groups = [nav.categories, [nav.allHalls]];
 ---
 
 <div class="lg:hidden" data-mobile-nav>
@@ -17,9 +19,11 @@ const { items, currentPath } = Astro.props;
     aria-expanded="false"
     aria-controls="mobile-nav-panel"
     data-mobile-nav-toggle
+    data-label-open={menuLabels.open}
+    data-label-close={menuLabels.close}
   >
     <span class="sr-only" data-mobile-nav-label>
-      Open menu
+      {menuLabels.open}
     </span>
     <svg
       viewBox="0 0 24 24"
@@ -48,20 +52,24 @@ const { items, currentPath } = Astro.props;
     aria-label="Main"
     class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-var(--spacing-header))] overflow-y-auto border-b border-gold-400/15 bg-ink-950 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.8)] data-open:block"
   >
-    <ul class="container-page flex flex-col py-4">
-      {items.map((item) => (
-        <li class="border-b border-ink-700/60 last:border-b-0">
-          <a
-            href={item.href}
-            aria-current={currentPath === item.href ? 'page' : undefined}
-            class="flex items-center justify-between gap-4 py-4 font-display text-xl text-ivory-50 transition-colors hover:text-gold-200"
-          >
-            {item.label}
-            {item.comingSoon && <Badge>Coming soon</Badge>}
-          </a>
-        </li>
+    <div class="container-page py-4">
+      {groups.map((items, index) => (
+        <ul class:list={['flex flex-col', index > 0 && 'mt-2 border-t border-gold-400/20 pt-2']}>
+          {items.map((item) => (
+            <li class="border-b border-ink-700/60 last:border-b-0">
+              <a
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+                class="flex items-center justify-between gap-4 py-4 font-display text-xl text-ivory-50 transition-colors hover:text-gold-200"
+              >
+                {item.label}
+                {item.comingSoon && <NavComingSoon />}
+              </a>
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   </nav>
 </div>
 
@@ -86,7 +94,7 @@ const { items, currentPath } = Astro.props;
 
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Close menu' : 'Open menu';
+      label.textContent = (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '';
       panel.toggleAttribute('data-open', open);
     };
 

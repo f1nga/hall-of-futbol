@@ -59,6 +59,12 @@ export interface ClosingCopy {
   coming: readonly string[];
 }
 
+export interface FooterCopy {
+  blurb: string;
+  hallsHeading: string;
+  exploreHeading: string;
+}
+
 export interface NotFoundCopy {
   eyebrow: string;
   title: string;

@@ -1,8 +1,13 @@
 ---
-import MobileNav from '@/components/navigation/MobileNav.astro';
 import Wordmark from '@/components/layout/Wordmark.astro';
-import { mainNav } from '@/config/site';
+import MobileNav from '@/components/navigation/MobileNav.astro';
+import NavComingSoon from '@/components/navigation/NavComingSoon.astro';
+import { categories } from '@/data/categories';
+import { allHallsLink } from '@/data/navigation';
+import { buildMainNav } from '@/lib/navigation/main-nav';
 
+const nav = buildMainNav(categories, allHallsLink);
+const items = [...nav.categories, nav.allHalls];
 const currentPath = Astro.url.pathname;
 ---
 
@@ -12,7 +17,7 @@ const currentPath = Astro.url.pathname;
 
     <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-1">
-        {mainNav.map((item) => {
+        {items.map((item) => {
           const isCurrent = currentPath === item.href;
           return (
             <li>
@@ -25,16 +30,7 @@ const currentPath = Astro.url.pathname;
                 ]}
               >
                 {item.label}
-                {item.comingSoon && (
-                  <>
-                    <span
-                      class="size-1.5 rounded-full bg-gold-400/70 ring-2 ring-gold-400/15"
-                      aria-hidden="true"
-                      title="Coming soon"
-                    />
-                    <span class="sr-only">(coming soon)</span>
-                  </>
-                )}
+                {item.comingSoon && <NavComingSoon variant="dot" />}
                 <span
                   class="absolute inset-x-3.5 -bottom-px h-px origin-left scale-x-0 bg-(image:--gradient-gold-line) transition-transform duration-500 ease-out-soft group-hover/nav:scale-x-100"
                   aria-hidden="true"
@@ -46,6 +42,6 @@ const currentPath = Astro.url.pathname;
       </ul>
     </nav>
 
-    <MobileNav items={mainNav} currentPath={currentPath} />
+    <MobileNav nav={nav} currentPath={currentPath} />
   </div>
 </header>

@@ -1,7 +1,14 @@
 ---
 import Wordmark from '@/components/layout/Wordmark.astro';
-import Badge from '@/components/ui/Badge.astro';
-import { disclaimer, footerNav, site } from '@/config/site';
+import NavComingSoon from '@/components/navigation/NavComingSoon.astro';
+import { disclaimer, site } from '@/config/site';
+import { categories } from '@/data/categories';
+import { footerCopy } from '@/data/footer';
+import { allHallsLink, exploreLinks } from '@/data/navigation';
+import { buildMainNav } from '@/lib/navigation/main-nav';
+
+const nav = buildMainNav(categories, allHallsLink);
+const hallLinks = [...nav.categories, nav.allHalls];
 
 const year = new Date().getFullYear();
 ---
@@ -13,21 +20,21 @@ const year = new Date().getFullYear();
     <div class="max-w-sm">
       <Wordmark gradientId="logo-gold-footer" />
       <p class="mt-5 text-sm leading-relaxed text-mist-400">
-        {site.tagline} A reference archive of football’s greatest honours.
+        {site.tagline} {footerCopy.blurb}
       </p>
     </div>
 
     <nav aria-labelledby="footer-halls-heading">
       <h2 id="footer-halls-heading" class="eyebrow">
-        The halls
+        {footerCopy.hallsHeading}
       </h2>
       <ul class="mt-5 space-y-3">
-        {footerNav.halls.map((item) => (
+        {hallLinks.map((item) => (
           <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
             <a href={item.href} class="text-sm text-mist-300 transition-colors hover:text-gold-200">
               {item.label}
             </a>
-            {item.comingSoon && <Badge />}
+            {item.comingSoon && <NavComingSoon />}
           </li>
         ))}
       </ul>
@@ -35,10 +42,10 @@ const year = new Date().getFullYear();
 
     <nav aria-labelledby="footer-site-heading">
       <h2 id="footer-site-heading" class="eyebrow">
-        Explore
+        {footerCopy.exploreHeading}
       </h2>
       <ul class="mt-5 space-y-3">
-        {footerNav.site.map((item) => (
+        {exploreLinks.map((item) => (
           <li>
             <a href={item.href} class="text-sm text-mist-300 transition-colors hover:text-gold-200">
               {item.label}

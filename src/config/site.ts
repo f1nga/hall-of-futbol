@@ -7,7 +7,6 @@
  */
 
 import type { LegacyHall, LegacyHallId } from '@/types/hall';
-import type { NavItem, NavLink } from '@/types/navigation';
 
 export const site = {
   name: 'Hall of Fútbol',
@@ -93,21 +92,6 @@ export function getHall(id: LegacyHallId): LegacyHall {
   if (!hall) throw new Error(`Unknown hall: ${id}`);
   return hall;
 }
-
-export const mainNav: readonly NavItem[] = halls.map((hall) => ({
-  label: hall.shortName,
-  href: hall.href,
-  comingSoon: hall.status === 'coming-soon',
-}));
-
-export const footerNav = {
-  halls: mainNav,
-  site: [
-    { label: 'Home', href: '/' },
-    { label: 'The halls', href: '/#halls' },
-    { label: 'Timeline', href: '/#timeline' },
-  ] satisfies readonly NavLink[],
-};
 
 export const disclaimer =
   'Hall of Fútbol is an independent fan project. It is not affiliated with, endorsed by or connected to FIFA, UEFA, CONMEBOL or any award organiser. All competition and award names are the property of their respective owners.';
