@@ -13,7 +13,7 @@ pnpm (pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
     pnpm format         # prettier --write (also sorts Tailwind classes)
     pnpm format:check
 
-Done means `check`, `lint`, `format:check` and `build` pass with zero errors and zero warnings (the same as CI). Run `pnpm format` after editing files.
+While working, run `pnpm format` and `pnpm check` before each commit. Run the full suite (`check`, `lint`, `format:check`, `build`) once at the end, before pushing; it must pass with zero errors and warnings (same as CI). Don't take browser screenshots.
 `SITE_URL` sets the canonical origin at build time; without it a placeholder is used.
 
 ## Architecture principles
