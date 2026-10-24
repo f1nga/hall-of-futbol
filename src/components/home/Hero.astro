@@ -5,8 +5,12 @@ import { hero } from '@/data/home';
 ---
 
 <section aria-labelledby="hero-heading" class="relative isolate overflow-hidden">
-  <!-- Atmosphere: spotlight and a faint star field -->
-  <div class="absolute inset-0 -z-10 bg-spotlight" aria-hidden="true"></div>
+  <!-- Atmosphere: floodlit night sky, a faint star field and mowed turf below -->
+  <div class="absolute inset-0 -z-10 bg-floodlit-night" aria-hidden="true"></div>
+  <div
+    class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-mowed opacity-70 mask-t-from-10% mask-t-to-100%"
+    aria-hidden="true"
+  ></div>
   <div
     class="absolute inset-0 -z-10 bg-stars opacity-60 mask-b-from-40% mask-b-to-100%"
     aria-hidden="true"

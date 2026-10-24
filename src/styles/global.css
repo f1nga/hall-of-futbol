@@ -4,7 +4,7 @@
 @import '@fontsource-variable/inter';
 
 /*
- * Design tokens — "a museum trophy room at night".
+ * Design tokens — "a stadium at night": navy sky, floodlit gold, mowed turf.
  * Every colour, font and recurring measurement lives here so components
  * only ever reference semantic utilities (bg-ink-950, text-gold-400, …).
  */
@@ -33,11 +33,13 @@
   --color-mist-400: #a1a6b4;
   --color-mist-500: #7c8294;
 
-  /* Pitch: the secondary tone, used sparingly */
+  /* Pitch: the secondary tone. 925 and 950 are the two mowed-stripe greens */
   --color-pitch-300: #8cc5a6;
   --color-pitch-500: #3f8a66;
   --color-pitch-700: #1f4a37;
   --color-pitch-900: #0f251c;
+  --color-pitch-925: #0b1d15;
+  --color-pitch-950: #07140e;
 
   /* Typography */
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
@@ -62,6 +64,8 @@
   --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
   /* Narrowest a desktop timeline column may get before the rail scrolls */
   --spacing-timeline-col: 12rem;
+  /* Width of one mowed stripe */
+  --spacing-mow: 4.5rem;
 
   /* Effects */
   --shadow-glow: 0 0 0 1px rgb(216 176 97 / 0.35), 0 18px 60px -18px rgb(216 176 97 / 0.35);
@@ -125,6 +129,15 @@
     radial-gradient(1.5px 1.5px at 90px 160px, rgb(231 201 127 / 0.35), transparent 60%),
     radial-gradient(1px 1px at 200px 210px, rgb(243 238 228 / 0.2), transparent 60%);
   --pattern-stars-size: 240px 240px;
+  --pattern-mowed: repeating-linear-gradient(
+    90deg,
+    var(--color-pitch-925) 0 var(--spacing-mow),
+    var(--color-pitch-950) var(--spacing-mow) calc(var(--spacing-mow) * 2)
+  );
+  --gradient-floodlit-night:
+    radial-gradient(ellipse 45% 40% at 8% -5%, rgb(241 222 168 / 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 92% -5%, rgb(241 222 168 / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--color-ink-950) 0%, var(--color-ink-900) 100%);
 
   color-scheme: dark;
 }
@@ -186,6 +199,16 @@
 @utility bg-stars {
   background-image: var(--pattern-stars);
   background-size: var(--pattern-stars-size);
+}
+
+/* Mowed-grass stripes: a hero ground layer or a faint section texture */
+@utility bg-mowed {
+  background-image: var(--pattern-mowed);
+}
+
+/* Night sky lit by two floodlight banks at the top corners */
+@utility bg-floodlit-night {
+  background-image: var(--gradient-floodlit-night);
 }
 
 @utility rule-gold {
