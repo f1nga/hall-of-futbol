@@ -1,0 +1,20 @@
+name: FA Cup
+shortName: FA Cup
+category: club
+scope: domestic
+country: england
+type: cup
+gender: men
+since: 1871
+firstEdition: '1871–72'
+firstAwardedYear: 1872
+status: active
+description: The Football Association Challenge Cup, England’s national cup.
+icon: cup
+sources:
+  - https://www.thefa.com/news/2016/nov/02/history-of-the-fa-cup
+  - https://www.rsssf.org/tablese/engcuphist.html
+  - https://en.wikipedia.org/wiki/FA_Cup
+publication: coming-soon
+featured: false
+order: 2

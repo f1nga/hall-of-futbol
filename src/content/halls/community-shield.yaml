@@ -1,0 +1,23 @@
+name: FA Community Shield
+shortName: Community Shield
+category: club
+scope: domestic
+country: england
+type: super-cup
+gender: men
+since: 1908
+firstEdition: '1908'
+firstAwardedYear: 1908
+status: active
+formerNames:
+  - name: FA Charity Shield
+    shortName: Charity Shield
+    until: 2001
+description: England’s super cup, played as the Charity Shield until 2001.
+icon: laurel
+sources:
+  - https://rsssf.org/tablese/engsupcuphist.html
+  - https://en.wikipedia.org/wiki/FA_Community_Shield
+publication: coming-soon
+featured: false
+order: 3
