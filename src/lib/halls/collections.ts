@@ -27,15 +27,6 @@ export function groupByCategory(halls: readonly Hall[], categories: CategoryMap)
     .filter((group) => group.halls.length > 0);
 }
 
-export function countByCategory(halls: readonly Hall[]): Record<HallCategory, number> {
-  const counts = Object.fromEntries(HALL_CATEGORIES.map((c) => [c, 0])) as Record<
-    HallCategory,
-    number
-  >;
-  for (const hall of halls) counts[hall.category] += 1;
-  return counts;
-}
-
 /** Oldest first by the year of the first final or award; ties keep their order. */
 export function byFirstAwarded(halls: readonly Hall[]): Hall[] {
   return [...halls].sort((a, b) => a.firstAwardedYear - b.firstAwardedYear);

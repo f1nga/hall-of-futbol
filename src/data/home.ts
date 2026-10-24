@@ -4,13 +4,7 @@
  */
 import { site } from '@/config/site';
 import { allHallsLink } from '@/data/navigation';
-import type {
-  ClosingCopy,
-  FeaturedHallsCopy,
-  HeroCopy,
-  KeyNumbersCopy,
-  TimelineCopy,
-} from '@/types/content';
+import type { ClosingCopy, FeaturedHallsCopy, HeroCopy, TimelineCopy } from '@/types/content';
 
 export const hero = {
   eyebrow: 'The football honours archive',
@@ -20,17 +14,6 @@ export const hero = {
   primaryCta: { label: 'Enter the halls', href: '#halls' },
   secondaryCta: { label: 'Browse all halls', href: allHallsLink.href },
 } as const satisfies HeroCopy;
-
-export const keyNumbersCopy = {
-  heading: 'Key facts',
-  oldest: {
-    prefix: 'Since',
-    label: 'The first {name}',
-    detail: 'The oldest honour in the hall',
-  },
-  total: { label: 'Halls in the archive' },
-  oldestInCategory: { label: 'The first {name}', detail: 'Oldest {category}' },
-} as const satisfies KeyNumbersCopy;
 
 export const hallsSection = {
   id: 'halls',
