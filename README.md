@@ -101,7 +101,7 @@ Optional fields: `slug` (defaults to the file name and only needs to be unique w
 src/
 ├── components/
 │   ├── halls/        # HallCard, HallGrid (reusable)
-│   ├── home/         # home-only sections (Hero, KeyNumbers, FeaturedHalls, Timeline, ClosingCta)
+│   ├── home/         # home-only sections (Hero + stadium/, scoreboard/, FeaturedHalls, Timeline, ClosingCta)
 │   ├── layout/       # Footer, Wordmark, SkipLink
 │   ├── navigation/   # Header, MobileNav, NavComingSoon
 │   └── ui/           # generic pieces (Button, Badge, Icon, SectionHeading, …)
