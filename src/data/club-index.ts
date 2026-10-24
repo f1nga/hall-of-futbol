@@ -14,5 +14,5 @@ export const clubIndexCopy = {
     continental: 'Continental competitions',
     domestic: 'Domestic competitions',
   },
-  comingSoonNote: 'More competitions from this region are coming soon.',
+  comingSoonNote: 'More competitions from this region are on their way into the hall.',
 } as const satisfies ClubIndexCopy;
