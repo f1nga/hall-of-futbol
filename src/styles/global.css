@@ -129,6 +129,10 @@
     radial-gradient(1.5px 1.5px at 90px 160px, rgb(231 201 127 / 0.35), transparent 60%),
     radial-gradient(1px 1px at 200px 210px, rgb(243 238 228 / 0.2), transparent 60%);
   --pattern-stars-size: 240px 240px;
+  /* Faint engraved cross-hatching of a printed ticket */
+  --pattern-ticket:
+    repeating-linear-gradient(45deg, rgb(216 176 97 / 0.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgb(216 176 97 / 0.035) 0 1px, transparent 1px 7px);
   --pattern-mowed: repeating-linear-gradient(
     90deg,
     var(--color-pitch-925) 0 var(--spacing-mow),
@@ -209,6 +213,10 @@
 /* Night sky lit by two floodlight banks at the top corners */
 @utility bg-floodlit-night {
   background-image: var(--gradient-floodlit-night);
+}
+
+@utility bg-ticket {
+  background-image: var(--pattern-ticket);
 }
 
 @utility rule-gold {

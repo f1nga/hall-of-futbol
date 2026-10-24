@@ -19,6 +19,18 @@ export interface FeaturedHallsCopy extends SectionCopy {
   viewAllLabel: string;
 }
 
+/** Labels printed on a hall's match ticket. */
+export interface HallTicketCopy {
+  /** Decorative print at the top of the ticket. */
+  admit: string;
+  /** The hall's category. */
+  stand: string;
+  /** The hall's first edition. */
+  kickOff: string;
+  /** Visual call to action; the hall name is the accessible link text. */
+  enter: string;
+}
+
 export interface HeroCopy {
   eyebrow: string;
   headline: { lead: string; accent: string };
