@@ -1,0 +1,20 @@
+name: Coppa Italia
+shortName: Coppa Italia
+category: club
+scope: domestic
+country: italy
+type: cup
+gender: men
+since: 1922
+firstEdition: '1922'
+firstAwardedYear: 1922
+status: active
+description: Italy’s national cup, first contested in 1922.
+icon: cup
+sources:
+  - https://en.legaseriea.it/coppa-italia/news/history-and-cup-records
+  - https://www.rsssf.org/tablesi/italcuphist.html
+  - https://it.wikipedia.org/wiki/Coppa_Italia_(calcio)
+publication: coming-soon
+featured: false
+order: 2

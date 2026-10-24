@@ -1,0 +1,20 @@
+name: Supercoppa Italiana
+shortName: Supercoppa
+category: club
+scope: domestic
+country: italy
+type: super-cup
+gender: men
+since: 1988
+firstEdition: '1988'
+firstAwardedYear: 1989
+status: active
+description: Italy’s super cup, bringing together the league and cup winners.
+icon: laurel
+sources:
+  - https://www.acmilan.com/it/club/palmares/supercoppa-italiana-1988
+  - https://en.wikipedia.org/wiki/1988_Supercoppa_Italiana
+  - https://www.rsssf.org/tablesi/italsupcuphist.html
+publication: coming-soon
+featured: false
+order: 3
