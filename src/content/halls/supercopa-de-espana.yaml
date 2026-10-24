@@ -1,0 +1,19 @@
+name: Supercopa de España
+shortName: Supercopa
+category: club
+scope: domestic
+country: spain
+type: super-cup
+gender: men
+since: 1982
+firstEdition: '1982'
+firstAwardedYear: 1982
+status: active
+description: Spain’s super cup, bringing together the league and cup winners.
+icon: laurel
+sources:
+  - https://www.rsssf.org/tabless/spansupcuphist.html
+  - https://en.wikipedia.org/wiki/Supercopa_de_Espa%C3%B1a
+publication: coming-soon
+featured: false
+order: 3
