@@ -1,0 +1,23 @@
+name: Bundesliga
+shortName: Bundesliga
+category: club
+scope: domestic
+country: germany
+type: league
+gender: men
+since: 1902
+firstEdition: '1902–03'
+firstAwardedYear: 1903
+status: active
+formerNames:
+  - name: German championship
+    until: 1963
+description: The German national championship, decided by play-offs until the Bundesliga began in 1963–64.
+sources:
+  - https://www.dfb.de/historie
+  - https://datencenter.dfb.de/en/competitions/german-championship/seasons/1903-1904/teams/vfb-leipzig-76964
+  - https://www.rsssf.org/tablesd/duitchamp.html
+  - https://en.wikipedia.org/wiki/German_football_champions
+publication: coming-soon
+featured: false
+order: 1

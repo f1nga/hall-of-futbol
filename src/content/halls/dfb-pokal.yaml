@@ -1,0 +1,23 @@
+name: DFB-Pokal
+shortName: DFB-Pokal
+category: club
+scope: domestic
+country: germany
+type: cup
+gender: men
+since: 1935
+firstEdition: '1935'
+firstAwardedYear: 1935
+status: active
+formerNames:
+  - name: Tschammer-Pokal
+    until: 1943
+description: Germany’s national cup, open to clubs from the professional and amateur game.
+icon: cup
+sources:
+  - https://www.dfb.de/news/heute-vor-90-jahren-nuernberg-gewinnt-das-erste-pokalfinale
+  - https://www.rsssf.org/tablesd/duitcuphist.html
+  - https://en.wikipedia.org/wiki/DFB-Pokal
+publication: coming-soon
+featured: false
+order: 2
