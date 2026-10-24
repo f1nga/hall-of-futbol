@@ -2,6 +2,8 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
+import type { HallScope } from '@/types/hall';
+
 export interface Cta {
   label: string;
   href: string;
@@ -31,6 +33,18 @@ export interface HallTicketCopy {
   finalWhistle: string;
   /** Visual call to action; the hall name is the accessible link text. */
   enter: string;
+}
+
+/** The club competitions index; its title is the category label. */
+export interface ClubIndexCopy {
+  eyebrow: string;
+  description: string;
+  /** Accessible name of the jump links to each region. */
+  jumpNavLabel: string;
+  /** Heading of each list of halls, by the halls' scope. */
+  scopeHeadings: Readonly<Record<HallScope, string>>;
+  /** Shown in regions whose listing is not complete yet. */
+  comingSoonNote: string;
 }
 
 export interface HeroCopy {

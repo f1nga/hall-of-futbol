@@ -1,0 +1,49 @@
+---
+/** The index's title and intro, with jump links to every region on the page. */
+import { clubIndexCopy } from '@/data/club-index';
+import type { ConfederationGroup } from '@/types/confederation';
+
+interface Props {
+  title: string;
+  groups: readonly ConfederationGroup[];
+}
+
+const { title, groups } = Astro.props;
+---
+
+<header class="relative isolate overflow-hidden border-b border-gold-400/10">
+  <div class="absolute inset-0 -z-10 bg-floodlit-night" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-stars opacity-50 mask-b-from-30% mask-b-to-100%"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-page pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <p class="eyebrow flex items-center gap-3">
+      <span class="h-px w-8 bg-gold-400/60" aria-hidden="true"></span>
+      {clubIndexCopy.eyebrow}
+    </p>
+    <h1 class="mt-5 font-display text-display-lg font-medium text-balance text-ivory-50">
+      {title}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-mist-300 sm:text-lg">
+      {clubIndexCopy.description}
+    </p>
+
+    <nav aria-label={clubIndexCopy.jumpNavLabel} class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {groups.map((group) => (
+          <li>
+            <a
+              href={`#${group.confederation.toLowerCase()}`}
+              class="inline-flex items-center gap-2 rounded-full border border-gold-400/25 px-4 py-2 text-sm text-ivory-100 transition-colors hover:border-gold-300/60 hover:text-gold-200"
+            >
+              {group.meta.label}
+              <span class="text-xs tracking-wide text-gold-400/80">{group.confederation}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
