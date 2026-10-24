@@ -25,6 +25,13 @@ Done means `check`, `lint`, `format:check` and `build` pass with zero errors and
 - Adding a competition or a section means adding files, not editing many existing ones. Nothing may assume a fixed number of halls or categories.
 - Before creating a file, follow the pattern of similar existing ones. If none fits, propose one.
 
+## Halls
+
+- Each hall (competition or award) is one YAML file in `src/content/halls/`, validated by the Zod schema in `src/content.config.ts`. Adding a hall = adding one file. If the schema rejects it, fix the data, don't loosen the schema.
+- URLs: `/{category}/{region?}/{slug}`. Region is the confederation for continental halls, the country for domestic ones, and absent for worldwide ones. A build check fails on duplicate hrefs.
+- `publication: coming-soon | live` controls the badges and links. Publishing a hall page means flipping it to `live`, not editing components.
+- `getHalls()` in `src/lib/halls/` is the only place that reads the collection. Components and pages use it, never `astro:content` directly.
+
 ## Conventions
 
 - Types in `src/types/`. Data files contain only data. Transformations (grouping, sorting, counting) are pure helpers in `src/lib/`.

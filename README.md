@@ -101,7 +101,7 @@ Optional fields: `slug` (defaults to the file name and only needs to be unique w
 src/
 ├── components/
 │   ├── halls/        # HallCard, HallGrid (reusable)
-│   ├── home/         # home-only sections (Hero, KeyNumbers, FeaturedHalls, Timeline, ClosingCta)
+│   ├── home/         # home-only sections (Hero + stadium/, scoreboard/, FeaturedHalls, Timeline, ClosingCta)
 │   ├── layout/       # Footer, Wordmark, SkipLink
 │   ├── navigation/   # Header, MobileNav, NavComingSoon
 │   └── ui/           # generic pieces (Button, Badge, Icon, SectionHeading, …)
@@ -126,7 +126,7 @@ The short version lives in [`CLAUDE.md`](CLAUDE.md). Key points:
 
 - **Nothing assumes a fixed number of halls or categories.** Counts, labels and lists are derived from the collection.
 - **Content stays out of markup.** Copy lives in `src/data/`, halls in `src/content/`, and transformations (sorting, grouping, counting) in `src/lib/`. Every exported data object `satisfies` a named type from `src/types/`.
-- **Design tokens** (colours, fonts, type scale, spacing, effects) live in the `@theme` block of `src/styles/global.css`. The concept is _a museum trophy room at night_.
+- **Design tokens** (colours, fonts, type scale, spacing, effects) live in the `@theme` block of `src/styles/global.css`. The concept is _a stadium at night_: navy sky, floodlit gold and mowed pitch-green turf.
 - **Original artwork only.** Never use official logos, competition emblems, trophy photos or player images.
 - **Accessibility:** semantic landmarks, one `<h1>` per page, visible focus states, AA contrast, `prefers-reduced-motion` respected, no horizontal scroll at 360px.
 - **Git:** small [Conventional Commits](https://www.conventionalcommits.org), one concern each, every commit builds. CI must be green before merging.

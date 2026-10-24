@@ -1,0 +1,15 @@
+---
+/** The pitch in perspective, mowed in alternating stripes of two dark greens. */
+import { pitch } from '@/data/pitch';
+import { stadium } from '@/data/stadium';
+import { mowedBands } from '@/lib/stadium/markings';
+
+const bands = mowedBands(pitch, stadium.camera, 12, 40);
+const shades = ['var(--color-pitch-900)', 'var(--color-pitch-950)'] as const;
+---
+
+<g>
+  {bands.map((band) => (
+    <path d={band.d} fill={shades[band.shade]} />
+  ))}
+</g>

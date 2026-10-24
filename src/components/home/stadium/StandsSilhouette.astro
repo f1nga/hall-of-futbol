@@ -1,0 +1,40 @@
+---
+/** The stand behind the far goal: a dark roofline with a scattering of lit seats. */
+import { pitch } from '@/data/pitch';
+import { stadium } from '@/data/stadium';
+import { project } from '@/lib/stadium/perspective';
+
+const { width } = stadium.viewBox;
+// The stand meets the ground just behind the far goal line
+const base = project({ x: 0, z: pitch.length / 2 + 4 }, stadium.camera).y;
+const top = base - 64;
+
+// Rows of seats, a few of them lit in a fixed, irregular pattern
+const seats = Array.from({ length: 4 }, (_, row) =>
+  Array.from({ length: 34 }, (_, col) => ({ row, col })),
+)
+  .flat()
+  .filter(({ row, col }) => (col * 7 + row * 5) % 9 < 2)
+  .map(({ row, col }) => ({
+    x: 14 + col * ((width - 28) / 33) + (row % 2) * 6,
+    y: top + 22 + row * 9,
+  }));
+---
+
+<g>
+  <path
+    d={`M0 ${base}V${top + 14}L${width * 0.12} ${top}H${width * 0.88}L${width} ${top + 14}V${base}Z`}
+    fill="var(--color-ink-850)"
+  ></path>
+  <path
+    d={`M${width * 0.1} ${top - 2}H${width * 0.9}`}
+    stroke="var(--color-gold-400)"
+    stroke-opacity="0.35"
+    stroke-width="1.2"
+  ></path>
+  <g fill="var(--color-gold-200)" fill-opacity="0.45">
+    {seats.map((s) => (
+      <circle cx={s.x} cy={s.y} r="0.9" />
+    ))}
+  </g>
+</g>

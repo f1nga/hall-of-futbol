@@ -1,0 +1,31 @@
+---
+/**
+ * A value spelled out on split-flap tiles, one per character. Decorative:
+ * the parent provides the value as text for assistive technology.
+ */
+interface Props {
+  value: string;
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const half = 'flap-half col-start-1 row-start-1 grid size-full place-items-center rounded-md';
+---
+
+<span class:list={['inline-flex gap-1', className]} aria-hidden="true">
+  {[...value].map((char, index) => (
+    <span
+      class="relative inline-grid h-flap-h w-flap rounded-md bg-ink-950 ring-1 ring-gold-400/15 ring-inset perspective-midrange"
+      style={`--flap-index: ${index}`}
+    >
+      <span class:list={[half, 'flap-top bg-ink-800 [clip-path:inset(0_0_50%_0)]']}>{char}</span>
+      <span
+        class:list={[half, 'flap-bottom origin-center bg-ink-850 [clip-path:inset(50%_0_0_0)]']}
+      >
+        {char}
+      </span>
+      <!-- The hinge between the two leaves -->
+      <span class="absolute inset-x-0 top-1/2 h-px bg-ink-950" />
+    </span>
+  ))}
+</span>

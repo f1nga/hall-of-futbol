@@ -1,0 +1,19 @@
+---
+/** Chalk lines: touchlines, halfway line, centre circle, penalty and goal areas. */
+import { pitch } from '@/data/pitch';
+import { stadium } from '@/data/stadium';
+import { pitchMarkings } from '@/lib/stadium/markings';
+
+const { lines, spots } = pitchMarkings(pitch, stadium.camera);
+---
+
+<g stroke="var(--color-ivory-100)" stroke-opacity="0.62" stroke-width="1.6" stroke-linejoin="round">
+  {lines.map((d) => (
+    <path d={d} />
+  ))}
+</g>
+<g fill="var(--color-ivory-100)" fill-opacity="0.7">
+  {spots.map((d) => (
+    <path d={d} />
+  ))}
+</g>

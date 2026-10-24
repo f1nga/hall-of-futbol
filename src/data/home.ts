@@ -16,7 +16,7 @@ export const hero = {
   eyebrow: 'The football honours archive',
   headline: { lead: 'Every champion. Every legend.', accent: 'One hall.' },
   subtitle:
-    'A quiet, well-lit room for the game’s greatest honours: the club competitions and national-team tournaments that crown champions, and the individual awards that crown legends. No live scores, no noise. Just the roll of honour.',
+    'Every final, every trophy lift, every player of the year. The game’s roll of honour, from the first kick-off to the last final whistle.',
   primaryCta: { label: 'Enter the halls', href: '#halls' },
   secondaryCta: { label: 'Browse all halls', href: allHallsLink.href },
 } as const satisfies HeroCopy;
@@ -24,7 +24,7 @@ export const hero = {
 export const keyNumbersCopy = {
   heading: 'Key facts',
   oldest: {
-    value: 'Since {year}',
+    prefix: 'Since',
     label: 'The first {name}',
     detail: 'The oldest honour in the hall',
   },

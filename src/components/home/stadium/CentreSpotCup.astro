@@ -1,0 +1,55 @@
+---
+/** An original, generic cup standing on the centre spot, with its glow and contact shadow. */
+import { stadium } from '@/data/stadium';
+
+const { centre } = stadium.camera;
+// The cup is drawn with its foot resting on y = 333 around x = 200
+const placement = `translate(${centre.x} ${centre.y}) scale(0.62) translate(-200 -333)`;
+---
+
+<g>
+  <ellipse cx={centre.x} cy={centre.y - 70} rx="90" ry="100" fill="url(#st-pool)"></ellipse>
+  <ellipse
+    cx={centre.x}
+    cy={centre.y + 1}
+    rx="30"
+    ry="5"
+    fill="var(--color-ink-950)"
+    opacity="0.65"
+  ></ellipse>
+  <g transform={placement}>
+    <!-- Handles -->
+    <g stroke="url(#st-gold)" stroke-width="9" stroke-linecap="round" fill="none">
+      <path d="M156 162c-34-2-44 44-2 66"></path>
+      <path d="M244 162c34-2 44 44 2 66"></path>
+    </g>
+    <!-- Bowl -->
+    <path d="M146 138h108v30c0 48-24 82-54 88-30-6-54-40-54-88v-30Z" fill="url(#st-gold)"></path>
+    <path d="M146 138h108v30c0 48-24 82-54 88-30-6-54-40-54-88v-30Z" fill="url(#st-shade)"></path>
+    <path d="M142 134h116v9H142z" fill="var(--color-gold-300)"></path>
+    <path
+      d="M162 152c0 40 10 66 28 84"
+      stroke="var(--color-ivory-50)"
+      stroke-opacity="0.55"
+      stroke-width="3"
+      stroke-linecap="round"
+    ></path>
+    <!-- Star engraving -->
+    <path
+      d="m200 168 5.3 10.8 11.9 1.7-8.6 8.4 2 11.8-10.6-5.6-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7L200 168Z"
+      fill="var(--color-gold-700)"
+      opacity="0.55"
+    ></path>
+    <!-- Stem, knot and foot -->
+    <path d="M192 255h16l5 42h-26l5-42Z" fill="url(#st-gold)"></path>
+    <ellipse cx="200" cy="276" rx="13" ry="5" fill="var(--color-gold-300)"></ellipse>
+    <path d="M170 297h60l9 36h-78l9-36Z" fill="url(#st-gold)"></path>
+    <path d="M170 297h60l9 36h-78l9-36Z" fill="url(#st-shade)"></path>
+    <path
+      d="M164 318h72"
+      stroke="var(--color-gold-700)"
+      stroke-opacity="0.6"
+      stroke-width="2"
+    ></path>
+  </g>
+</g>

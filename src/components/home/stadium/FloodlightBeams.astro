@@ -1,0 +1,36 @@
+---
+/**
+ * Light cones from both towers. Each tower lights the far side of the cup,
+ * so the beams cross above the centre spot and pool on the turf.
+ */
+import { stadium } from '@/data/stadium';
+import { beamPath, mirror } from '@/lib/stadium/beam';
+import { groundArc, project, projectPath } from '@/lib/stadium/perspective';
+
+const { camera, lamp, beamTargets, viewBox } = stadium;
+
+const beams = [-1, 1].flatMap((side) =>
+  beamTargets.map((target) => {
+    const ground = { x: side * target.x, z: target.z };
+    const from = side === 1 ? lamp : mirror(lamp, viewBox.width);
+    return {
+      cone: beamPath(from, project(ground, camera), 8, 64),
+      pool: projectPath(groundArc(ground, 11, 0, 360, 32), camera, true),
+    };
+  }),
+);
+---
+
+<g style="mix-blend-mode: screen">
+  {beams.map((beam) => (
+    <path d={beam.pool} fill="url(#st-pool)" />
+  ))}
+  {beams.map((beam, i) => (
+    <path
+      d={beam.cone}
+      fill="url(#st-beam)"
+      class="animate-shimmer"
+      style={`animation-delay: ${i * 1.7}s`}
+    />
+  ))}
+</g>

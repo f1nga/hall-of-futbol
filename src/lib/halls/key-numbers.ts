@@ -1,4 +1,3 @@
-import { pluralize } from '@/lib/format/pluralize';
 import { fillTemplate } from '@/lib/format/template';
 import { byFirstAwarded, countByCategory, orderedCategories } from '@/lib/halls/collections';
 import { shortNameAt } from '@/lib/halls/normalise';
@@ -23,11 +22,7 @@ export function buildKeyNumbers(
   const counts = countByCategory(halls);
   const breakdown = order
     .filter((category) => counts[category] > 0)
-    .map((category) => {
-      const count = counts[category];
-      return `${count} ${pluralize(count, categories[category].countNoun)}`;
-    })
-    .join(' · ');
+    .map((category) => ({ count: counts[category], label: categories[category].label }));
 
   const firstOf = (hall: Hall) => shortNameAt(hall, hall.firstAwardedYear);
 
@@ -49,11 +44,12 @@ export function buildKeyNumbers(
 
   return [
     {
-      value: fillTemplate(copy.oldest.value, { year: oldest.firstAwardedYear }),
+      prefix: copy.oldest.prefix,
+      value: String(oldest.firstAwardedYear),
       label: fillTemplate(copy.oldest.label, { name: firstOf(oldest) }),
       detail: copy.oldest.detail,
     },
-    { value: String(halls.length), label: copy.total.label, detail: breakdown },
+    { value: String(halls.length), label: copy.total.label, breakdown },
     ...perCategory,
   ];
 }
