@@ -40,6 +40,9 @@ export interface HeroCopy {
 }
 
 export interface KeyNumber {
+  /** Small plate shown before the flaps, e.g. "Since". */
+  prefix?: string;
+  /** The characters shown on the split flaps, e.g. "1930". */
   value: string;
   label: string;
   detail: string;
@@ -48,8 +51,8 @@ export interface KeyNumber {
 export interface KeyNumbersCopy {
   /** Visually hidden heading of the strip. */
   heading: string;
-  /** The oldest honour overall; `{year}` and `{name}` placeholders. */
-  oldest: { value: string; label: string; detail: string };
+  /** The oldest honour overall; `{name}` placeholder. */
+  oldest: { prefix: string; label: string; detail: string };
   total: { label: string };
   /** The oldest honour of each other category; `{name}` and `{category}`. */
   oldestInCategory: { label: string; detail: string };

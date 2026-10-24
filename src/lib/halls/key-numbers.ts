@@ -49,7 +49,8 @@ export function buildKeyNumbers(
 
   return [
     {
-      value: fillTemplate(copy.oldest.value, { year: oldest.firstAwardedYear }),
+      prefix: copy.oldest.prefix,
+      value: String(oldest.firstAwardedYear),
       label: fillTemplate(copy.oldest.label, { name: firstOf(oldest) }),
       detail: copy.oldest.detail,
     },

@@ -24,7 +24,7 @@ export const hero = {
 export const keyNumbersCopy = {
   heading: 'Key facts',
   oldest: {
-    value: 'Since {year}',
+    prefix: 'Since',
     label: 'The first {name}',
     detail: 'The oldest honour in the hall',
   },

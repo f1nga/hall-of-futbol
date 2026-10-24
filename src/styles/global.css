@@ -66,6 +66,11 @@
   --spacing-timeline-col: 12rem;
   /* Width of one mowed stripe */
   --spacing-mow: 4.5rem;
+  /* Split-flap tiles, sized in em so they follow the digits' font size */
+  --spacing-flap: 0.72em;
+  --spacing-flap-h: 1.18em;
+  /* Narrowest a scoreboard panel may get before the board wraps to a new row */
+  --spacing-scoreboard-col: 14rem;
 
   /* Effects */
   --shadow-glow: 0 0 0 1px rgb(216 176 97 / 0.35), 0 18px 60px -18px rgb(216 176 97 / 0.35);
@@ -76,6 +81,8 @@
   --animate-shimmer: shimmer 7s var(--ease-out-soft) infinite;
   --animate-float: float 9s ease-in-out infinite;
   --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+  --animate-flap-top: flap-top 0.18s ease-in both;
+  --animate-flap-bottom: flap-bottom 0.32s var(--ease-out-soft) both;
 
   @keyframes shimmer {
     0%,
@@ -94,6 +101,24 @@
     }
     50% {
       transform: translateY(-8px);
+    }
+  }
+
+  @keyframes flap-top {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes flap-bottom {
+    from {
+      transform: rotateX(90deg);
+    }
+    to {
+      transform: rotateX(0);
     }
   }
 
@@ -178,6 +203,26 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/*
+ * Split-flap digits. Inert (static) unless a script opts the board in with
+ * data-flip="ready" and switches it to "run" once it scrolls into view.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-flip='ready'] .flap-half {
+    opacity: 0;
+  }
+
+  [data-flip='run'] .flap-top {
+    animation: var(--animate-flap-top);
+    animation-delay: calc(var(--flap-index) * 90ms);
+  }
+
+  [data-flip='run'] .flap-bottom {
+    animation: var(--animate-flap-bottom);
+    animation-delay: calc(var(--flap-index) * 90ms + 0.15s);
   }
 }
 

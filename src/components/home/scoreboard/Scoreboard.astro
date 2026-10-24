@@ -1,0 +1,61 @@
+---
+/**
+ * The key numbers as a stadium scoreboard. Panels wrap to any count, and the
+ * flaps flip once when the board scrolls into view (motion permitting).
+ */
+import ScoreboardPanel from '@/components/home/scoreboard/ScoreboardPanel.astro';
+import { categories } from '@/data/categories';
+import { keyNumbersCopy } from '@/data/home';
+import { buildKeyNumbers, getHalls } from '@/lib/halls';
+
+const keyNumbers = buildKeyNumbers(await getHalls(), categories, keyNumbersCopy);
+---
+
+<section
+  aria-labelledby="key-numbers-heading"
+  class="relative border-y border-gold-400/10 bg-ink-950"
+>
+  <h2 id="key-numbers-heading" class="sr-only">
+    {keyNumbersCopy.heading}
+  </h2>
+  <div class="container-page py-10 sm:py-12">
+    <!-- The housing: a gold bezel with corner rivets -->
+    <div
+      class="relative rounded-2xl border-2 border-gold-400/25 bg-ink-850 p-3 shadow-glow sm:p-4"
+      data-scoreboard
+    >
+      {['top-1.5 left-1.5', 'top-1.5 right-1.5', 'bottom-1.5 left-1.5', 'bottom-1.5 right-1.5'].map(
+        (corner) => (
+          <span
+            class:list={['absolute size-1 rounded-full bg-gold-400/40', corner]}
+            aria-hidden="true"
+          />
+        ),
+      )}
+      <!-- Panels wrap at any count; a short last row grows to fill the board -->
+      <dl class="flex flex-wrap gap-3">
+        {keyNumbers.map((item) => (
+          <ScoreboardPanel item={item} />
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Flip the flaps once, when the board comes into view. Without this script,
+  // or with reduced motion, the digits simply render static.
+  const board = document.querySelector<HTMLElement>('[data-scoreboard]');
+  if (board && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    board.dataset.flip = 'ready';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        board.dataset.flip = 'run';
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(board);
+  }
+</script>
