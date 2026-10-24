@@ -1,0 +1,20 @@
+name: Coupe de France
+shortName: Coupe de France
+category: club
+scope: domestic
+country: france
+type: cup
+gender: men
+since: 1917
+firstEdition: '1917–18'
+firstAwardedYear: 1918
+status: active
+description: France’s national cup, open to amateur and professional clubs alike.
+icon: cup
+sources:
+  - https://rsssf.org/tablesf/francuphistfull.html
+  - https://fr.wikipedia.org/wiki/Coupe_de_France_de_football
+  - https://en.wikipedia.org/wiki/Coupe_de_France
+publication: coming-soon
+featured: false
+order: 2
