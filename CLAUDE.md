@@ -44,6 +44,8 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 ## Rules
 
 - **Never invent football data** (winners, records, stats, dates). If a fact isn't verified, leave it out.
+- **What counts follows the governing body.** Editions, titles and start years follow the official records of the competition's governing body (UEFA, RFEF, The FA, FIGC, DFB, FFF/LFP…). Never fold predecessors or disputed editions into `since` or `formerNames`; a predecessor can become its own hall.
+- **Names and history need two sources.** Former names, their dates and historical context need two independent reputable sources that agree (e.g. Wikipedia and RSSSF). List both in the hall's `sources`. If sources conflict, ask instead of choosing.
 - **No official logos, emblems, trophy photos or player images.** Only original SVGs.
 - **Accessibility:** one `<h1>` per page, logical headings, visible focus states, AA contrast, no horizontal scroll at 360px, respect `prefers-reduced-motion`.
 - **Git:** small Conventional Commits with scope, one concern per commit, every commit builds.
