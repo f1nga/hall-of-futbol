@@ -40,7 +40,7 @@ export const hallSchema = z
     tier: z.enum(HALL_TIERS).optional(),
     focus: z.enum(AWARD_FOCUSES).optional(),
     confederation: z.enum(CONFEDERATIONS).optional(),
-    /** Football association slug for domestic halls, e.g. "england". */
+    /** Country file id for domestic halls, e.g. "england". */
     country: kebabCase.optional(),
     gender: z.enum(GENDERS),
     /** Year the first season or edition started. */
@@ -73,8 +73,11 @@ export const hallSchema = z
         fail('confederation', 'Continental halls need a continental confederation');
       if (hall.country) fail('country', 'Only domestic halls have a country');
     }
-    if (hall.scope === 'domestic' && !hall.country)
-      fail('country', 'Domestic halls need a country');
+    if (hall.scope === 'domestic') {
+      if (!hall.country) fail('country', 'Domestic halls need a country');
+      if (hall.confederation)
+        fail('confederation', 'Domestic halls take their confederation from their country');
+    }
     if (hall.scope === 'worldwide') {
       if (hall.confederation && hall.confederation !== 'FIFA')
         fail('confederation', 'Worldwide halls can only use FIFA');
