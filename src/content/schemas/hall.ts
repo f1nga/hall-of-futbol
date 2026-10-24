@@ -57,6 +57,8 @@ export const hallSchema = z
     firstAwardedNote: z.string().min(1).optional(),
     /** Overrides the category icon. */
     icon: z.enum(ICON_NAMES).optional(),
+    /** Where the facts above were verified: the governing body first, then a cross-check. */
+    sources: z.array(z.url()).min(1),
     publication: z.enum(PUBLICATIONS),
     featured: z.boolean(),
     /** Position within its category. */

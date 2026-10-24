@@ -12,6 +12,9 @@ status: active
 description: Football’s most celebrated individual honour, awarded to the player of the year.
 firstAwardedNote: France Football names its first European Footballer of the Year.
 icon: ball
+sources:
+  - https://www.rsssf.org/miscellaneous/europa-poy.html
+  - https://en.wikipedia.org/wiki/Ballon_d%27Or
 publication: coming-soon
 featured: true
 order: 1

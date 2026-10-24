@@ -13,6 +13,9 @@ status: active
 description: South America’s most coveted club trophy, contested by the continent’s best.
 firstAwardedNote: South America’s champion clubs meet in a continental competition.
 icon: cup
+sources:
+  - https://www.rsssf.org/sacups/copalib.html
+  - https://en.wikipedia.org/wiki/Copa_Libertadores
 publication: coming-soon
 featured: true
 order: 2
