@@ -13,6 +13,9 @@ status: active
 description: Awarded to the leading goalscorer across Europe’s domestic leagues.
 firstAwardedNote: A prize for the most prolific scorer in Europe’s domestic leagues.
 icon: boot
+sources:
+  - https://rsssf.org/miscellaneous/gboot.html
+  - https://en.wikipedia.org/wiki/European_Golden_Shoe
 publication: coming-soon
 featured: true
 order: 2

@@ -1,0 +1,22 @@
+name: Ligue 1
+shortName: Ligue 1
+category: club
+scope: domestic
+country: france
+type: league
+gender: men
+since: 1932
+firstEdition: '1932–33'
+firstAwardedYear: 1933
+status: active
+formerNames:
+  - name: Division 1
+    until: 2002
+description: The French national championship, professional since its first season in 1932–33.
+sources:
+  - https://www.rsssf.org/tablesf/franchamp.html
+  - https://en.wikipedia.org/wiki/Ligue_1
+  - https://fr.wikipedia.org/wiki/Championnat_de_France_de_football
+publication: coming-soon
+featured: false
+order: 1

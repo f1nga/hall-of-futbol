@@ -1,0 +1,24 @@
+name: UEFA Europa League
+shortName: Europa League
+category: club
+scope: continental
+confederation: UEFA
+type: cup
+tier: secondary
+gender: men
+since: 1971
+firstEdition: '1971–72'
+firstAwardedYear: 1972
+status: active
+formerNames:
+  - name: UEFA Cup
+    until: 2009
+description: Europe’s second club competition, contested as the UEFA Cup until 2009.
+sources:
+  - https://www.uefa.com/uefaeuropaleague/news/0268-121578920573-b970b8f59925-1000--from-uefa-cup-to-uefa-europa-league/
+  - https://www.uefa.com/news-media/news/01d1-0f8ef23c90b9-fdc5b01d5c6f-1000--uefa-cup-to-become-uefa-europa-league
+  - https://rsssf.org/tablese/ec3b.html
+  - https://en.wikipedia.org/wiki/UEFA_Europa_League
+publication: coming-soon
+featured: false
+order: 3

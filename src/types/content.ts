@@ -2,6 +2,8 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
+import type { HallScope } from '@/types/hall';
+
 export interface Cta {
   label: string;
   href: string;
@@ -27,8 +29,22 @@ export interface HallTicketCopy {
   stand: string;
   /** The hall's first edition. */
   kickOff: string;
+  /** The last final of a defunct hall. */
+  finalWhistle: string;
   /** Visual call to action; the hall name is the accessible link text. */
   enter: string;
+}
+
+/** The club competitions index; its title is the category label. */
+export interface ClubIndexCopy {
+  eyebrow: string;
+  description: string;
+  /** Accessible name of the jump links to each region. */
+  jumpNavLabel: string;
+  /** Heading of each list of halls, by the halls' scope. */
+  scopeHeadings: Readonly<Record<HallScope, string>>;
+  /** Shown in regions whose listing is not complete yet. */
+  comingSoonNote: string;
 }
 
 export interface HeroCopy {
@@ -37,33 +53,6 @@ export interface HeroCopy {
   subtitle: string;
   primaryCta: Cta;
   secondaryCta: Cta;
-}
-
-export interface KeyNumber {
-  /** Small plate shown before the flaps, e.g. "Since". */
-  prefix?: string;
-  /** The characters shown on the split flaps, e.g. "1930". */
-  value: string;
-  label: string;
-  detail?: string;
-  /** Halls per category, as rows under the total. */
-  breakdown?: readonly KeyNumberBreakdownItem[];
-}
-
-export interface KeyNumberBreakdownItem {
-  count: number;
-  /** The category's label, e.g. "Club competitions". */
-  label: string;
-}
-
-export interface KeyNumbersCopy {
-  /** Visually hidden heading of the strip. */
-  heading: string;
-  /** The oldest honour overall; `{name}` placeholder. */
-  oldest: { prefix: string; label: string; detail: string };
-  total: { label: string };
-  /** The oldest honour of each other category; `{name}` and `{category}`. */
-  oldestInCategory: { label: string; detail: string };
 }
 
 export interface TimelineCopy extends SectionCopy {

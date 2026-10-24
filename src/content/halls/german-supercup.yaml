@@ -1,0 +1,26 @@
+slug: supercup
+name: Franz Beckenbauer Supercup
+shortName: Supercup
+category: club
+scope: domestic
+country: germany
+type: super-cup
+gender: men
+since: 1987
+firstEdition: '1987'
+firstAwardedYear: 1987
+status: active
+formerNames:
+  - name: DFB-Supercup
+    until: 1996
+  - name: DFL-Supercup
+    until: 2024
+description: Germany’s super cup, named after Franz Beckenbauer since 2025.
+icon: laurel
+sources:
+  - https://www.dfb.de/news/supercup-wird-nach-franz-beckenbauer-benannt
+  - https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786
+  - https://en.wikipedia.org/wiki/DFL-Supercup
+publication: coming-soon
+featured: false
+order: 3

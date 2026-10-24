@@ -1,0 +1,23 @@
+name: UEFA Conference League
+shortName: Conference League
+category: club
+scope: continental
+confederation: UEFA
+type: cup
+tier: secondary
+gender: men
+since: 2021
+firstEdition: '2021–22'
+firstAwardedYear: 2022
+status: active
+formerNames:
+  - name: UEFA Europa Conference League
+    shortName: Europa Conference League
+    until: 2024
+description: UEFA’s third club competition, opening the continental stage to more of Europe’s clubs.
+sources:
+  - https://www.uefa.com/uefaconferenceleague/news/0282-185d6b03cbe4-4763e115dd7f-1000--competition-to-be-renamed-uefa-conference-league-next-season/
+  - https://en.wikipedia.org/wiki/UEFA_Conference_League
+publication: coming-soon
+featured: false
+order: 4

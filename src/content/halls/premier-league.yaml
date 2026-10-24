@@ -1,0 +1,28 @@
+name: Premier League
+shortName: Premier League
+category: club
+scope: domestic
+country: england
+type: league
+gender: men
+since: 1888
+firstEdition: '1888–89'
+firstAwardedYear: 1889
+status: active
+formerNames:
+  - name: Football League
+    until: 1892
+  - name: Football League First Division
+    shortName: First Division
+    until: 1992
+  - name: FA Premier League
+    until: 2007
+description: The English national championship, first contested as the Football League.
+sources:
+  - https://www.premierleague.com/news/59001
+  - https://en.wikipedia.org/wiki/Football_League_First_Division
+  - https://en.wikipedia.org/wiki/2006%E2%80%9307_FA_Premier_League
+  - https://www.11v11.com/football-league/
+publication: coming-soon
+featured: false
+order: 1

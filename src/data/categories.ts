@@ -8,7 +8,7 @@ export const categories = {
     segment: 'club',
     icon: 'trophy',
     order: 1,
-    publication: 'coming-soon',
+    publication: 'live',
   },
   'national-team': {
     label: 'National teams',

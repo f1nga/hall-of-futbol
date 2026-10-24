@@ -1,0 +1,23 @@
+name: Trophée des Champions
+shortName: Trophée des Champions
+category: club
+scope: domestic
+country: france
+type: super-cup
+gender: men
+since: 1955
+firstEdition: '1955'
+firstAwardedYear: 1955
+status: active
+formerNames:
+  - name: Challenge des Champions
+    until: 1973
+description: France’s super cup, bringing together the league and cup winners.
+icon: laurel
+sources:
+  - https://ligue1.com/articles/l1_article_1554-trophee-des-champions-a-history-lesson
+  - https://rsssf.org/tablesf/fransupcuphist.html
+  - https://fr.wikipedia.org/wiki/Troph%C3%A9e_des_champions_(football)
+publication: coming-soon
+featured: false
+order: 3

@@ -11,6 +11,10 @@ firstAwardedYear: 1930
 status: active
 description: The game’s ultimate prize between nations, first played in Uruguay.
 firstAwardedNote: Thirteen nations travel to Uruguay for the inaugural tournament.
+sources:
+  - https://editorial.fifamuseum.com/en/read/uruguay-1930-the-first-fifa-world-cup/
+  - https://www.rsssf.org/tablesw/worldcup.html
+  - https://en.wikipedia.org/wiki/FIFA_World_Cup
 publication: coming-soon
 featured: true
 order: 1

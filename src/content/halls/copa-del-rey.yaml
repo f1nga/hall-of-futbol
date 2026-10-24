@@ -1,0 +1,23 @@
+name: Copa del Rey
+shortName: Copa del Rey
+category: club
+scope: domestic
+country: spain
+type: cup
+gender: men
+since: 1903
+firstEdition: '1903'
+firstAwardedYear: 1903
+status: active
+formerNames:
+  - name: Copa del Generalísimo
+    until: 1976
+description: Spain’s national cup, the country’s oldest club competition.
+icon: cup
+sources:
+  - https://www.laliga.com/noticias/palmares-copa-del-rey
+  - https://www.rsssf.org/tabless/spancuphist.html
+  - https://en.wikipedia.org/wiki/Copa_del_Rey
+publication: coming-soon
+featured: false
+order: 2

@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 
 import { categories } from '@/data/categories';
+import { assertKnownCountries, getCountries } from '@/lib/countries';
 import { sortHalls } from '@/lib/halls/collections';
 import { assertUniqueHrefs } from '@/lib/halls/href';
 import { toHall } from '@/lib/halls/normalise';
@@ -14,5 +15,6 @@ export async function getHalls(): Promise<readonly Hall[]> {
     categories,
   );
   assertUniqueHrefs(halls);
+  assertKnownCountries(halls, await getCountries());
   return halls;
 }

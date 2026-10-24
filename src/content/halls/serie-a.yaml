@@ -1,0 +1,22 @@
+name: Serie A
+shortName: Serie A
+category: club
+scope: domestic
+country: italy
+type: league
+gender: men
+since: 1898
+firstEdition: '1898'
+firstAwardedYear: 1898
+status: active
+formerNames:
+  - name: Divisione Nazionale
+    until: 1929
+description: The Italian national championship, played as a single league since 1929–30.
+sources:
+  - https://www.rsssf.org/tablesi/italchamp.html
+  - https://en.wikipedia.org/wiki/List_of_Italian_football_champions
+  - https://it.wikipedia.org/wiki/Albo_d%27oro_del_campionato_italiano_di_calcio
+publication: coming-soon
+featured: false
+order: 1

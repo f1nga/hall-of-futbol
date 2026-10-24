@@ -1,0 +1,21 @@
+slug: super-cup
+name: UEFA Super Cup
+shortName: Super Cup
+category: club
+scope: continental
+confederation: UEFA
+type: super-cup
+gender: men
+since: 1973
+firstEdition: '1973'
+firstAwardedYear: 1974
+status: active
+description: The holders of Europe’s two leading club competitions meet for one more trophy.
+icon: laurel
+sources:
+  - https://www.uefa.com/news-media/news/026c-12f4fbf5c900-0141f81a615f-1000--uefa-super-cup-the-competition-that-found-its-place/
+  - https://rsssf.org/tabless/sup.html
+  - https://en.wikipedia.org/wiki/UEFA_Super_Cup
+publication: coming-soon
+featured: false
+order: 5
