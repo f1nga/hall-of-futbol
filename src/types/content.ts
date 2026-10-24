@@ -45,7 +45,15 @@ export interface KeyNumber {
   /** The characters shown on the split flaps, e.g. "1930". */
   value: string;
   label: string;
-  detail: string;
+  detail?: string;
+  /** Halls per category, as rows under the total. */
+  breakdown?: readonly KeyNumberBreakdownItem[];
+}
+
+export interface KeyNumberBreakdownItem {
+  count: number;
+  /** The category's label, e.g. "Club competitions". */
+  label: string;
 }
 
 export interface KeyNumbersCopy {
