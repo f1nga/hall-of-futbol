@@ -1,0 +1,22 @@
+name: UEFA Cup Winners’ Cup
+shortName: Cup Winners’ Cup
+category: club
+scope: continental
+confederation: UEFA
+type: cup
+gender: men
+since: 1960
+firstEdition: '1960–61'
+firstAwardedYear: 1961
+status: defunct
+endYear: 1999
+description: Europe’s competition for national cup winners, played until 1999.
+icon: cup
+sources:
+  - https://uefa.com/uefaeuropaconferenceleague/news/0281-18229e922c32-92fc7e8bba20-1000--fiorentina-vs-west-ham-final-facts
+  - https://www.uefa.com/news-media/news/0217-0e9b869ae761-59cebe3d9562-1000--keeping-pace-with-the-times
+  - https://rsssf.org/tablese/ec2.html
+  - https://en.wikipedia.org/wiki/UEFA_Cup_Winners%27_Cup
+publication: coming-soon
+featured: false
+order: 6
