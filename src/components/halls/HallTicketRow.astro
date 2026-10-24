@@ -1,0 +1,73 @@
+---
+/**
+ * A hall as a compact match ticket for long lists: the body names the hall,
+ * the perforated stub carries its kick-off. The stub folds under the body on
+ * narrow screens and sits beside it from `sm`. The whole ticket is one link.
+ */
+import Badge from '@/components/ui/Badge.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { hallTicketCopy } from '@/data/hall-ticket';
+import { hallTypeLabels } from '@/data/hall-types';
+import type { Hall } from '@/types/hall';
+
+interface Props {
+  hall: Hall;
+  class?: string;
+}
+
+const { hall, class: className } = Astro.props;
+const comingSoon = hall.publication === 'coming-soon';
+---
+
+<article
+  class:list={[
+    'group relative isolate flex flex-col overflow-hidden rounded-xl border border-gold-400/20 bg-linear-to-b from-ink-850 to-ink-900 transition duration-500 ease-out-soft sm:flex-row',
+    'hover:border-gold-400/45 hover:shadow-glow focus-within:border-gold-400/45 focus-within:shadow-glow',
+    className,
+  ]}
+>
+  <div class="absolute inset-0 -z-10 bg-ticket" aria-hidden="true"></div>
+
+  <div class="flex min-w-0 flex-1 items-center gap-4 p-4 sm:px-5">
+    <span class="grid size-11 shrink-0 place-items-center rounded-full border border-dashed border-gold-400/40 bg-ink-950/60 text-gold-300 transition duration-500 group-hover:border-gold-300/70 group-hover:text-gold-200">
+      <Icon name={hall.icon} class="size-5" />
+    </span>
+    <div class="min-w-0">
+      <a
+        href={hall.href}
+        class="font-display text-lg leading-snug font-medium text-ivory-50 after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-gold-300"
+      >
+        {hall.name}
+        {comingSoon && <span class="sr-only">(coming soon)</span>}
+      </a>
+      <p class="mt-0.5 text-sm text-mist-400">
+        {hallTypeLabels[hall.type]}
+        {hall.endYear !== undefined && (
+          <>
+            <span aria-hidden="true"> · </span>
+            {hallTicketCopy.finalWhistle} {hall.endYear}
+          </>
+        )}
+      </p>
+    </div>
+  </div>
+
+  <!-- Stub: the perforation is its dashed edge; half of each notch is clipped by the ticket's edge -->
+  <div
+    class:list={[
+      'relative flex shrink-0 items-center justify-between gap-3 border-t-2 border-dashed border-gold-400/25 px-4 py-3',
+      'sm:w-36 sm:flex-col sm:items-start sm:justify-center sm:gap-1.5 sm:border-t-0 sm:border-l-2 sm:px-5',
+      "before:absolute before:top-0 before:left-0 before:size-4 before:-translate-1/2 before:rounded-full before:border before:border-gold-400/15 before:bg-ink-950 before:content-['']",
+      "after:absolute after:top-0 after:right-0 after:size-4 after:translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:border after:border-gold-400/15 after:bg-ink-950 after:content-['']",
+      'sm:after:top-auto sm:after:right-auto sm:after:bottom-0 sm:after:left-0 sm:after:-translate-x-1/2 sm:after:translate-y-1/2',
+    ]}
+  >
+    <p>
+      <span class="eyebrow block text-mist-400">{hallTicketCopy.kickOff}</span>
+      <span class="font-display text-base leading-tight font-medium text-gold-300">
+        {hall.firstEdition}
+      </span>
+    </p>
+    {comingSoon && <Badge />}
+  </div>
+</article>

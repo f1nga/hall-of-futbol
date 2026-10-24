@@ -24,6 +24,9 @@ export const HALL_TYPES = [
 ] as const;
 export type HallType = (typeof HALL_TYPES)[number];
 
+/** Display name of each hall type, e.g. "Super cup". */
+export type HallTypeLabels = Readonly<Record<HallType, string>>;
+
 /** Standing of a competition among its peers, e.g. Champions League vs Europa League. */
 export const HALL_TIERS = ['main', 'secondary'] as const;
 export type HallTier = (typeof HALL_TIERS)[number];

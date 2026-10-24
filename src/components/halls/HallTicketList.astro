@@ -1,0 +1,21 @@
+---
+import HallTicketRow from '@/components/halls/HallTicketRow.astro';
+import type { Hall } from '@/types/hall';
+
+interface Props {
+  halls: readonly Hall[];
+  /** Two columns from `md`, or always one. */
+  columns?: 1 | 2;
+  class?: string;
+}
+
+const { halls, columns = 1, class: className } = Astro.props;
+---
+
+<ul class:list={['grid gap-3', columns === 2 && 'md:grid-cols-2 md:gap-4', className]}>
+  {halls.map((hall) => (
+    <li class="flex">
+      <HallTicketRow hall={hall} class="w-full" />
+    </li>
+  ))}
+</ul>

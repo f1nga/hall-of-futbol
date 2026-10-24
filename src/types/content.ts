@@ -27,6 +27,8 @@ export interface HallTicketCopy {
   stand: string;
   /** The hall's first edition. */
   kickOff: string;
+  /** The last final of a defunct hall. */
+  finalWhistle: string;
   /** Visual call to action; the hall name is the accessible link text. */
   enter: string;
 }
