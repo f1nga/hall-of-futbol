@@ -6,7 +6,7 @@
 
 Hall of Fútbol is an informational reference archive of football's greatest honours: club competitions (domestic, continental and worldwide), national-team tournaments and individual awards. It is a hall of fame for the sport. There are no live scores, match results or player statistics.
 
-The archive starts with five halls (UEFA Champions League, Copa Libertadores, FIFA World Cup, Ballon d'Or and European Golden Shoe) and is built to grow to dozens without code changes.
+The archive holds 24 halls: Europe's club competitions (UEFA's continental cups plus the league, cup and super cup of England, France, Germany, Italy and Spain), the Copa Libertadores, the FIFA World Cup, the Ballon d'Or and the European Golden Shoe. It is built to grow to dozens more without code changes.
 
 > Independent fan project. Not affiliated with FIFA, any confederation, league, club or award organiser.
 
@@ -18,9 +18,10 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | -------------------------------------------------- | ------------------------------------------------ | ----------- |
 | `/`                                                | Home                                             | ✅ Live     |
 | `/halls`                                           | Index of every hall                              | Coming soon |
-| `/club`, `/national-teams`, `/awards`              | Category indexes                                 | Coming soon |
+| `/club`                                            | Club competitions by confederation and country   | ✅ Live     |
+| `/national-teams`, `/awards`                       | Category indexes                                 | Coming soon |
 | `/club/{confederation}/{slug}`                     | `/club/uefa/champions-league`                    | Coming soon |
-| `/club/{country}/{slug}`                           | `/club/spain/la-liga` (no domestic halls yet)    | n/a         |
+| `/club/{country}/{slug}`                           | `/club/spain/la-liga`                            | Coming soon |
 | `/national-teams/{slug}`                           | `/national-teams/world-cup`                      | Coming soon |
 | `/awards/{slug}`, `/awards/{confederation}/{slug}` | `/awards/ballon-dor`, `/awards/uefa/golden-shoe` | Coming soon |
 
@@ -71,7 +72,7 @@ SITE_URL=https://example.com pnpm build
 
 ## Adding a hall
 
-Create one file in `src/content/halls/`, named after the hall's id (for example `copa-america.yaml`). Nothing else changes: navigation, counts, key numbers, the home grid (if `featured`) and the timeline all derive from the collection.
+Create one file in `src/content/halls/`, named after the hall's id (for example `copa-america.yaml`). Nothing else changes: navigation, counts, the club index, the home grid (if `featured`) and the timeline all derive from the collection.
 
 ```yaml
 name: Copa América
@@ -86,33 +87,42 @@ firstEdition: '1916' # display form, e.g. "1955–56"
 firstAwardedYear: 1916 # year of the first final or award
 status: active # active | defunct (defunct needs endYear)
 description: One line for the hall card.
+sources: # where every fact was verified: governing body first, then a cross-check
+  - https://www.conmebol.com/copa-america/
+  - https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica
 publication: coming-soon # coming-soon | live
 featured: false
 order: 2 # position within its category
 ```
 
-Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental hall without a confederation.
+Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental hall without a confederation.
 
-**Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet.
+**Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet. What counts (editions, start years) follows the governing body's official records; former names and their dates need two independent reputable sources, both listed in `sources`. See `CLAUDE.md`.
+
+### Countries and confederations
+
+Each country is one file in `src/content/countries/` (`name` and `confederation`); its file name is the URL segment of its domestic halls. Confederation labels, order and publication live in `src/data/confederations.ts`. A confederation marked `coming-soon` shows a "more competitions" note on the index.
 
 ## Project structure
 
 ```text
 src/
 ├── components/
-│   ├── halls/        # HallCard, HallGrid (reusable)
+│   ├── club/         # club index sections (header, confederation, country)
+│   ├── halls/        # HallCard, HallGrid, HallTicketRow, HallTicketList (reusable)
 │   ├── home/         # home-only sections (Hero + stadium/, FeaturedHalls, Timeline, ClosingCta)
 │   ├── layout/       # Footer, Wordmark, SkipLink
 │   ├── navigation/   # Header, MobileNav, NavComingSoon
 │   └── ui/           # generic pieces (Button, Badge, Icon, SectionHeading, …)
 ├── config/site.ts    # site identity and disclaimer only
 ├── content/
+│   ├── countries/    # one YAML file per country
 │   ├── halls/        # one YAML file per hall
 │   └── schemas/      # Zod schemas for the collections
 ├── content.config.ts # collection definitions
-├── data/             # data only: categories, navigation, page copy
+├── data/             # data only: categories, confederations, navigation, page copy
 ├── layouts/          # BaseLayout (head, SEO meta, header/footer)
-├── lib/              # pure, typed helpers by domain (halls/, navigation/, format/, layout/)
+├── lib/              # pure, typed helpers by domain (halls/, countries/, navigation/, format/, layout/)
 ├── pages/            # mirrors the URL structure
 ├── styles/global.css # Tailwind import and design tokens
 └── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
