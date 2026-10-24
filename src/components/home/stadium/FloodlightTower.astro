@@ -1,0 +1,58 @@
+---
+/**
+ * A lattice floodlight mast with its lamp bank. Drawn for the left of the
+ * scene and mirrored for the right.
+ */
+import { stadium } from '@/data/stadium';
+
+interface Props {
+  side: 'left' | 'right';
+}
+
+const { side } = Astro.props;
+const { lamp, viewBox } = stadium;
+const transform = side === 'right' ? `translate(${viewBox.width} 0) scale(-1 1)` : undefined;
+
+// The mast tapers from a wide foot to the lamp head
+const head = { x: lamp.x - 4, y: lamp.y + 14 };
+const foot = { y: 208, left: head.x - 14, right: head.x + 6 };
+const braces = Array.from({ length: 9 }, (_, i) => {
+  const t0 = i / 9;
+  const t1 = (i + 1) / 9;
+  const at = (t: number, edge: number) => ({
+    x: edge + (head.x - edge) * t,
+    y: foot.y + (head.y - foot.y) * t,
+  });
+  const a = at(t0, i % 2 ? foot.left : foot.right);
+  const b = at(t1, i % 2 ? foot.right : foot.left);
+  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+});
+
+// Lamp bank: a 4 × 3 grid tilted towards the pitch
+const lamps = Array.from({ length: 12 }, (_, i) => ({
+  x: (i % 4) * 7 - 10.5,
+  y: Math.floor(i / 4) * 6 - 6,
+}));
+---
+
+<g transform={transform}>
+  <g stroke="var(--color-ink-600)" stroke-width="1.4" stroke-linecap="round">
+    <path
+      d={`M${foot.left} ${foot.y}L${head.x} ${head.y}M${foot.right} ${foot.y}L${head.x} ${head.y}`}
+    ></path>
+    <g stroke-width="0.8">
+      {braces.map((d) => (
+        <path d={d} />
+      ))}
+    </g>
+  </g>
+  <circle cx={lamp.x} cy={lamp.y} r="38" fill="url(#st-lamp)" opacity="0.55"></circle>
+  <g transform={`translate(${lamp.x} ${lamp.y}) rotate(14)`}>
+    <rect x="-16" y="-11" width="32" height="22" rx="2" fill="var(--color-ink-800)"></rect>
+    <g fill="var(--color-gold-100)">
+      {lamps.map((l) => (
+        <rect x={l.x - 2.5} y={l.y - 2} width="5" height="4" rx="1" />
+      ))}
+    </g>
+  </g>
+</g>

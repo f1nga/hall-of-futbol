@@ -1,0 +1,44 @@
+---
+/**
+ * Decorative hero artwork: a night stadium seen from behind one goal, with
+ * floodlight towers whose beams cross over an original, generic cup on the
+ * centre spot. Purely ornamental, so it is hidden from assistive technology.
+ */
+import CentreSpotCup from '@/components/home/stadium/CentreSpotCup.astro';
+import FloodlightBeams from '@/components/home/stadium/FloodlightBeams.astro';
+import FloodlightTower from '@/components/home/stadium/FloodlightTower.astro';
+import PitchMarkings from '@/components/home/stadium/PitchMarkings.astro';
+import StadiumDefs from '@/components/home/stadium/StadiumDefs.astro';
+import StandsSilhouette from '@/components/home/stadium/StandsSilhouette.astro';
+import Turf from '@/components/home/stadium/Turf.astro';
+import { stadium } from '@/data/stadium';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { width, height } = stadium.viewBox;
+---
+
+<div class:list={['relative', className]} aria-hidden="true">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={`0 0 ${width} ${height}`}
+    fill="none"
+    class="h-auto w-full"
+    focusable="false"
+  >
+    <StadiumDefs />
+    <!-- The ground fades out at the edges; the lights and the cup stand above it -->
+    <g mask="url(#st-fade)">
+      <StandsSilhouette />
+      <Turf />
+      <PitchMarkings />
+    </g>
+    <FloodlightTower side="left" />
+    <FloodlightTower side="right" />
+    <FloodlightBeams />
+    <CentreSpotCup />
+  </svg>
+</div>
