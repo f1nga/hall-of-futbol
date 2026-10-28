@@ -10,7 +10,7 @@ export const hallPageCopy = {
   history: 'First contested in {firstEdition}.',
   statsLabel: 'Key figures',
   stats: {
-    finals: 'Finals',
+    editions: 'Editions',
     champions: 'Different champions',
     mostTitles: 'Most titles',
     mostTitlesCount: '{count} titles',

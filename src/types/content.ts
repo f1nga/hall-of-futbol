@@ -59,8 +59,8 @@ export interface HallPageCopy {
   /** Accessible name of the key figures. */
   statsLabel: string;
   stats: {
-    /** Counts the editions decided by a final. */
-    finals: string;
+    /** Counts every edition played, with or without a final. */
+    editions: string;
     champions: string;
     mostTitles: string;
     /** Under the record holder; `{count}` placeholder. */
