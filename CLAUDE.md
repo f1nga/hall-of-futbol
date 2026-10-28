@@ -38,7 +38,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 
 - `clubs` is one collection shared by every competition: one file per club in `src/content/clubs/`, never duplicated per hall.
 - Editions live in `src/content/editions/<hall>/<season>.yaml` and reference their hall and finalists by id. Seasons are "1955–56" when they span two years (file `1955-56.yaml`, final the next year) or "1960" within one (file `1960.yaml`, final that year).
-- `score` is from the winner's side: one match "2–1 a.e.t." or "1–1 a.e.t. (4–3 pen.)"; two legs in order "1–0, 1–1"; a deciding match after a semicolon, "2–1, 2–3; playoff 3–0". `venue` is the city of a single-match final or of the decider only; the schema rejects it on plain two-legged finals.
+- `score` is from the winner's side: one match "2–1 a.e.t." or "1–1 a.e.t. (4–3 pen.)"; two legs in order "1–0, 1–1"; a deciding match after a semicolon, "2–1, 2–3; playoff 3–0". `venue` is the city of a single-match final, of the decider, or of a leg played on neutral ground (flagged explicitly with `neutralVenue: true`, e.g. Madrid in 2018); the schema rejects it on any other two-legged final.
 - Club ids must not clash across countries: disambiguate with the country (`nacional-uruguay`, `nacional-paraguay`).
 - One getter per collection (`getHalls`, `getCountries`, `getClubs`, `getEditions`), each the only reader of its collection and the place for its integrity asserts (unique hrefs, known countries, known clubs).
 - `ClubCrest`, `ChampionCard`, `ChampionGrid` and `MostTitles` are reusable for any hall whose champions are listed by year; don't build hall-specific copies.
