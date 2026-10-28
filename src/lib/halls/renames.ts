@@ -1,4 +1,4 @@
-import type { Hall, HallRename } from '@/types/hall';
+import type { FormerName, Hall, HallRename } from '@/types/hall';
 
 /** Every change of name, oldest first, from the hall's former names. */
 export function hallRenames(hall: Pick<Hall, 'name' | 'formerNames'>): HallRename[] {
@@ -11,4 +11,16 @@ export function hallRenames(hall: Pick<Hall, 'name' | 'formerNames'>): HallRenam
       firstYear: name.until + 1,
     };
   });
+}
+
+/**
+ * Year the first edition under a new name started: the year after the old
+ * name's last final, less one when seasons span two years (European Cup →
+ * Champions League in 1992; Copa de Campeones de América → Libertadores in 1965).
+ */
+export function renamedIn(
+  hall: Pick<Hall, 'since' | 'firstAwardedYear'>,
+  former: Pick<FormerName, 'until'>,
+): number {
+  return former.until + 1 - (hall.firstAwardedYear - hall.since);
 }
