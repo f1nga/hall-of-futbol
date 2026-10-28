@@ -12,7 +12,7 @@ The archive holds 24 halls: Europe's club competitions (UEFA's continental cups 
 
 ## URLs
 
-Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region.
+Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region, and neither do continental club competitions: their confederation is a field, not a segment.
 
 | Path                                               | Example                                          | Status      |
 | -------------------------------------------------- | ------------------------------------------------ | ----------- |
@@ -20,7 +20,7 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | `/halls`                                           | Index of every hall                              | Coming soon |
 | `/club`                                            | Club competitions by confederation and country   | ✅ Live     |
 | `/national-teams`, `/awards`                       | Category indexes                                 | Coming soon |
-| `/club/{confederation}/{slug}`                     | `/club/uefa/champions-league`                    | ✅ Live     |
+| `/club/{slug}`                                     | `/club/champions-league`                         | ✅ Live     |
 | `/club/{country}/{slug}`                           | `/club/spain/la-liga`                            | Coming soon |
 | `/national-teams/{slug}`                           | `/national-teams/world-cup`                      | Coming soon |
 | `/awards/{slug}`, `/awards/{confederation}/{slug}` | `/awards/ballon-dor`, `/awards/uefa/golden-shoe` | Coming soon |
