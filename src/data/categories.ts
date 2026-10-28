@@ -8,7 +8,6 @@ export const categories = {
     segment: 'club',
     icon: 'trophy',
     order: 1,
-    publication: 'live',
   },
   'national-team': {
     label: 'National teams',
@@ -17,7 +16,6 @@ export const categories = {
     segment: 'national-teams',
     icon: 'globe',
     order: 2,
-    publication: 'coming-soon',
   },
   'individual-award': {
     label: 'Individual awards',
@@ -26,6 +24,5 @@ export const categories = {
     segment: 'awards',
     icon: 'star',
     order: 3,
-    publication: 'coming-soon',
   },
 } as const satisfies CategoryMap;

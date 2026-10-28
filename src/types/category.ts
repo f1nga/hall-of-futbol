@@ -1,6 +1,6 @@
 import type { ConfederationMap, ConfederationMeta } from '@/types/confederation';
 import type { Country } from '@/types/country';
-import type { Confederation, Hall, HallCategory, HallScope, Publication } from '@/types/hall';
+import type { Confederation, Hall, HallCategory, HallScope } from '@/types/hall';
 import type { IconName } from '@/types/icon';
 
 export interface CategoryMeta {
@@ -16,8 +16,6 @@ export interface CategoryMeta {
   icon: IconName;
   /** Position in navigation and listings. */
   order: number;
-  /** Whether the category's index page is published yet. */
-  publication: Publication;
 }
 
 export type CategoryMap = Readonly<Record<HallCategory, CategoryMeta>>;

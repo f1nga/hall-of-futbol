@@ -14,18 +14,18 @@ The archive holds 24 halls: Europe's club competitions (UEFA's continental cups 
 
 Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region, and neither do continental club competitions (their confederation is a field, not a segment) or awards (they have no confederation).
 
-| Path                         | Example                                        | Status      |
-| ---------------------------- | ---------------------------------------------- | ----------- |
-| `/`                          | Home                                           | ✅ Live     |
-| `/halls`                     | Index of every hall                            | Coming soon |
-| `/club`                      | Club competitions by confederation and country | ✅ Live     |
-| `/national-teams`, `/awards` | Category indexes                               | Coming soon |
-| `/club/{slug}`               | `/club/champions-league`                       | ✅ Live     |
-| `/club/{country}/{slug}`     | `/club/spain/la-liga`                          | Coming soon |
-| `/national-teams/{slug}`     | `/national-teams/world-cup`                    | ✅ Live     |
-| `/awards/{slug}`             | `/awards/ballon-dor`, `/awards/golden-shoe`    | Coming soon |
+| Path                       | Example                                            | Status      |
+| -------------------------- | -------------------------------------------------- | ----------- |
+| `/`                        | Home                                               | ✅ Live     |
+| `/halls`                   | Index of every hall                                | Coming soon |
+| `/club`, `/national-teams` | Category indexes: worldwide, continental, domestic | ✅ Live     |
+| `/awards`                  | Category index                                     | Coming soon |
+| `/club/{slug}`             | `/club/champions-league`                           | ✅ Live     |
+| `/club/{country}/{slug}`   | `/club/spain/la-liga`                              | Coming soon |
+| `/national-teams/{slug}`   | `/national-teams/world-cup`                        | ✅ Live     |
+| `/awards/{slug}`           | `/awards/ballon-dor`, `/awards/golden-shoe`        | Coming soon |
 
-Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. Links to pages that don't exist yet resolve to the on-brand 404 page.
+Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. A category gets its index (`src/pages/[category]/index.astro`), and loses its "Coming soon" badge in the navigation, once it has a live hall. Links to pages that don't exist yet resolve to the on-brand 404 page.
 
 ## Stack
 
@@ -73,7 +73,7 @@ SITE_URL=https://example.com pnpm build
 
 ## Adding a hall
 
-Create one file in `src/content/halls/`, named after the hall's id (for example `copa-america.yaml`). Nothing else changes: navigation, counts, the club index, the home grid (if `featured`) and the timeline all derive from the collection.
+Create one file in `src/content/halls/`, named after the hall's id (for example `copa-america.yaml`). Nothing else changes: navigation, counts, the category indexes, the home grid (if `featured`) and the timeline all derive from the collection.
 
 ```yaml
 name: Copa América
@@ -120,7 +120,7 @@ Every hall with `publication: live` gets a page at its href (`src/pages/[categor
 src/
 ├── components/
 │   ├── champions/    # ChampionCard, ChampionGrid, MostTitles (hall pages)
-│   ├── club/         # club index sections (header, confederation, country)
+│   ├── category/     # category index sections (header, scope, region)
 │   ├── hall/         # hall page header and key figures
 │   ├── halls/        # HallCard, HallGrid, HallTicketRow, HallTicketList (reusable)
 │   ├── home/         # home-only sections (Hero + stadium/, FeaturedHalls, Timeline, ClosingCta)
