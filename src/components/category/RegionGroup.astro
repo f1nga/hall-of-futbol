@@ -1,0 +1,53 @@
+---
+/**
+ * One region's halls within a scope: a confederation or a country under
+ * its name, or a plain list. Confederations still being filled in carry a
+ * coming-soon note.
+ */
+import HallTicketList from '@/components/halls/HallTicketList.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { categoryIndexCopy } from '@/data/category-index';
+import type { RegionGroup } from '@/types/category';
+
+interface Props {
+  region: RegionGroup;
+  columns?: 1 | 2;
+}
+
+const { region, columns = 1 } = Astro.props;
+const heading =
+  region.kind === 'country'
+    ? { id: `country-${region.country.slug}`, title: region.country.name, code: undefined }
+    : region.kind === 'confederation'
+      ? {
+          id: `confederation-${region.confederation.toLowerCase()}`,
+          title: region.meta.label,
+          code: region.confederation,
+        }
+      : undefined;
+const comingSoon = region.kind === 'confederation' && region.meta.publication === 'coming-soon';
+// A region with no name is a plain list, not a landmark
+const Wrapper = heading ? 'section' : 'div';
+---
+
+<Wrapper aria-labelledby={heading?.id}>
+  {heading && (
+    <h3
+      id={heading.id}
+      class="flex items-center gap-3 font-display text-xl font-medium text-ivory-50"
+    >
+      {heading.title}
+      {heading.code && (
+        <span class="font-sans text-xs tracking-wide text-gold-400/80">{heading.code}</span>
+      )}
+      <span class="h-px flex-1 bg-gold-400/15" aria-hidden="true" />
+    </h3>
+  )}
+  <HallTicketList halls={region.halls} columns={columns} class={heading && 'mt-4'} />
+  {comingSoon && (
+    <p class="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-gold-400/25 px-5 py-4 text-sm text-mist-300">
+      <Badge />
+      {categoryIndexCopy.comingSoonNote}
+    </p>
+  )}
+</Wrapper>

@@ -27,6 +27,13 @@ export function groupByCategory(halls: readonly Hall[], categories: CategoryMap)
     .filter((group) => group.halls.length > 0);
 }
 
+/** Categories (in display order) with at least one live hall, so they get an index. */
+export function liveCategories(halls: readonly Hall[], categories: CategoryMap): HallCategory[] {
+  return orderedCategories(categories).filter((category) =>
+    halls.some((hall) => hall.category === category && hall.publication === 'live'),
+  );
+}
+
 /** Oldest first by the year of the first final or award; ties keep their order. */
 export function byFirstAwarded(halls: readonly Hall[]): Hall[] {
   return [...halls].sort((a, b) => a.firstAwardedYear - b.firstAwardedYear);

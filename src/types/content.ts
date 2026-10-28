@@ -2,7 +2,7 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
-import type { HallScope } from '@/types/hall';
+import type { HallCategory, HallScope } from '@/types/hall';
 
 export interface Cta {
   label: string;
@@ -91,14 +91,23 @@ export interface HallPageCopy {
 }
 
 /** The club competitions index; its title is the category label. */
-export interface ClubIndexCopy {
+export interface CategoryIntroCopy {
   eyebrow: string;
   description: string;
-  /** Accessible name of the jump links to each region. */
+}
+
+/** Every category index; each page's title is its category label. */
+export interface CategoryIndexCopy {
+  intros: Readonly<Record<HallCategory, CategoryIntroCopy>>;
+  /** Accessible name of the jump links to each section. */
   jumpNavLabel: string;
-  /** Heading of each list of halls, by the halls' scope. */
-  scopeHeadings: Readonly<Record<HallScope, string>>;
-  /** Shown in regions whose listing is not complete yet. */
+  /** Sections in display order, one per scope. */
+  scopeOrder: readonly HallScope[];
+  /** Title of each section. */
+  scopeTitles: Readonly<Record<HallScope, string>>;
+  /** Above a section's title; `{count}` placeholder. */
+  hallCount: { one: string; other: string };
+  /** Shown under confederations whose listing is not complete yet. */
   comingSoonNote: string;
 }
 

@@ -1,0 +1,44 @@
+---
+/**
+ * A category's index, generated for every category with at least one live
+ * hall. A category that needs its own design gets
+ * `src/pages/<segment>/index.astro`, which takes priority over this route.
+ */
+import CategoryIndexHeader from '@/components/category/CategoryIndexHeader.astro';
+import ScopeSection from '@/components/category/ScopeSection.astro';
+import { categories } from '@/data/categories';
+import { categoryIndexCopy } from '@/data/category-index';
+import { confederations } from '@/data/confederations';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCountries } from '@/lib/countries';
+import { getHalls, groupByScope, liveCategories } from '@/lib/halls';
+import type { Hall, HallCategory } from '@/types/hall';
+
+export async function getStaticPaths() {
+  const halls = await getHalls();
+  return liveCategories(halls, categories).map((category) => ({
+    params: { category: categories[category].segment },
+    props: { category, halls: halls.filter((hall) => hall.category === category) },
+  }));
+}
+
+interface Props {
+  category: HallCategory;
+  halls: readonly Hall[];
+}
+
+const { category, halls } = Astro.props;
+const meta = categories[category];
+const intro = categoryIndexCopy.intros[category];
+const groups = groupByScope(halls, categoryIndexCopy.scopeOrder, {
+  countries: await getCountries(),
+  confederations,
+});
+---
+
+<BaseLayout title={meta.label} description={intro.description}>
+  <CategoryIndexHeader title={meta.label} intro={intro} groups={groups} />
+  {groups.map((group) => (
+    <ScopeSection group={group} />
+  ))}
+</BaseLayout>

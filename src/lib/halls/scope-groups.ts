@@ -1,0 +1,75 @@
+import type { CategoryRegionInputs, RegionGroup, ScopeGroup } from '@/types/category';
+import type { ConfederationMap } from '@/types/confederation';
+import type { Country } from '@/types/country';
+import {
+  CONFEDERATIONS,
+  type Confederation,
+  HALL_TYPES,
+  type Hall,
+  type HallScope,
+} from '@/types/hall';
+
+/** Confederations in display order. */
+export function orderedConfederations(confederations: ConfederationMap): Confederation[] {
+  return [...CONFEDERATIONS].sort((a, b) => confederations[a].order - confederations[b].order);
+}
+
+const byOrder = (a: Hall, b: Hall) => a.order - b.order || a.name.localeCompare(b.name, 'en');
+
+/** League, cup, super cup, league cup: the order of `HALL_TYPES`. */
+const byType = (a: Hall, b: Hall) =>
+  HALL_TYPES.indexOf(a.type) - HALL_TYPES.indexOf(b.type) || byOrder(a, b);
+
+/**
+ * A scope's halls by region, the same data that builds their URLs:
+ * continental halls by confederation, domestic halls by country (by
+ * confederation, then name), worldwide halls in one list. A continental
+ * hall without a confederation (an award) goes in a list of its own first.
+ */
+function regionsOf(scope: HallScope, halls: readonly Hall[], inputs: CategoryRegionInputs) {
+  const { countries, confederations } = inputs;
+  const order = orderedConfederations(confederations);
+  let regions: RegionGroup[];
+  switch (scope) {
+    case 'worldwide':
+      regions = [{ kind: 'none', halls: [...halls].sort(byOrder) }];
+      break;
+    case 'continental':
+      regions = [
+        { kind: 'none', halls: halls.filter((hall) => !hall.confederation).sort(byOrder) },
+        ...order.map((confederation) => ({
+          kind: 'confederation' as const,
+          confederation,
+          meta: confederations[confederation],
+          halls: halls.filter((hall) => hall.confederation === confederation).sort(byOrder),
+        })),
+      ];
+      break;
+    case 'domestic': {
+      const rank = (country: Country) => order.indexOf(country.confederation);
+      regions = [...countries]
+        .sort((a, b) => rank(a) - rank(b))
+        .map((country) => ({
+          kind: 'country' as const,
+          country,
+          halls: halls.filter((hall) => hall.country === country.slug).sort(byType),
+        }));
+      break;
+    }
+  }
+  return regions.filter((region) => region.halls.length > 0);
+}
+
+/** A category's halls in one section per scope, in the given order; empty ones are left out. */
+export function groupByScope(
+  halls: readonly Hall[],
+  scopeOrder: readonly HallScope[],
+  inputs: CategoryRegionInputs,
+): ScopeGroup[] {
+  return scopeOrder
+    .map((scope) => {
+      const own = halls.filter((hall) => hall.scope === scope);
+      return { scope, count: own.length, regions: regionsOf(scope, own, inputs) };
+    })
+    .filter((group) => group.regions.length > 0);
+}
