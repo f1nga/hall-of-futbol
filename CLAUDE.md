@@ -74,4 +74,4 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 
 - TypeScript is pinned to `~6.0`: `@astrojs/check` and `typescript-eslint` don't support TS 7 yet. Don't bump it.
 - `eslint-plugin-jsx-a11y` is intentionally absent: no ESLint 10 support yet.
-- The content store doesn't notice changes to files imported by `content.config.ts` (the schemas). After a schema change, delete `node_modules/.astro` and `.astro` before building, and restart any running dev server: they all share `.astro/data-store.json`.
+- The content store is only cleared when the text of `content.config.ts` changes, not the schema files it imports, so dev keeps serving entries parsed with the old schema. After changing any schema (`content.config.ts` or a file it imports), stop every running dev server (they share `.astro/data-store.json`) and start it again with `pnpm dev:fresh` (`astro dev --force`). Before a local build, delete `node_modules/.astro` too.

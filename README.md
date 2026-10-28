@@ -49,16 +49,17 @@ pnpm dev           # http://localhost:4321
 
 ### Scripts
 
-| Script              | What it does                                        |
-| ------------------- | --------------------------------------------------- |
-| `pnpm dev`          | Start the dev server                                |
-| `pnpm build`        | Build the static site into `dist/`                  |
-| `pnpm preview`      | Serve the production build locally                  |
-| `pnpm check`        | Type-check `.astro` and `.ts` files (`astro check`) |
-| `pnpm lint`         | Run ESLint (fails on any warning)                   |
-| `pnpm lint:fix`     | Run ESLint and apply automatic fixes                |
-| `pnpm format`       | Format everything with Prettier                     |
-| `pnpm format:check` | Check formatting without writing                    |
+| Script              | What it does                                                    |
+| ------------------- | --------------------------------------------------------------- |
+| `pnpm dev`          | Start the dev server                                            |
+| `pnpm dev:fresh`    | Dev server with a fresh content cache (after any schema change) |
+| `pnpm build`        | Build the static site into `dist/`                              |
+| `pnpm preview`      | Serve the production build locally                              |
+| `pnpm check`        | Type-check `.astro` and `.ts` files (`astro check`)             |
+| `pnpm lint`         | Run ESLint (fails on any warning)                               |
+| `pnpm lint:fix`     | Run ESLint and apply automatic fixes                            |
+| `pnpm format`       | Format everything with Prettier                                 |
+| `pnpm format:check` | Check formatting without writing                                |
 
 ### Environment
 
