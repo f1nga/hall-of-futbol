@@ -12,18 +12,18 @@ The archive holds 24 halls: Europe's club competitions (UEFA's continental cups 
 
 ## URLs
 
-Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region, and neither do continental club competitions: their confederation is a field, not a segment.
+Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region, and neither do continental club competitions (their confederation is a field, not a segment) or awards (they have no confederation).
 
-| Path                                               | Example                                          | Status      |
-| -------------------------------------------------- | ------------------------------------------------ | ----------- |
-| `/`                                                | Home                                             | ✅ Live     |
-| `/halls`                                           | Index of every hall                              | Coming soon |
-| `/club`                                            | Club competitions by confederation and country   | ✅ Live     |
-| `/national-teams`, `/awards`                       | Category indexes                                 | Coming soon |
-| `/club/{slug}`                                     | `/club/champions-league`                         | ✅ Live     |
-| `/club/{country}/{slug}`                           | `/club/spain/la-liga`                            | Coming soon |
-| `/national-teams/{slug}`                           | `/national-teams/world-cup`                      | Coming soon |
-| `/awards/{slug}`, `/awards/{confederation}/{slug}` | `/awards/ballon-dor`, `/awards/uefa/golden-shoe` | Coming soon |
+| Path                         | Example                                        | Status      |
+| ---------------------------- | ---------------------------------------------- | ----------- |
+| `/`                          | Home                                           | ✅ Live     |
+| `/halls`                     | Index of every hall                            | Coming soon |
+| `/club`                      | Club competitions by confederation and country | ✅ Live     |
+| `/national-teams`, `/awards` | Category indexes                               | Coming soon |
+| `/club/{slug}`               | `/club/champions-league`                       | ✅ Live     |
+| `/club/{country}/{slug}`     | `/club/spain/la-liga`                          | Coming soon |
+| `/national-teams/{slug}`     | `/national-teams/world-cup`                    | Coming soon |
+| `/awards/{slug}`             | `/awards/ballon-dor`, `/awards/golden-shoe`    | Coming soon |
 
 Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. Links to pages that don't exist yet resolve to the on-brand 404 page.
 
@@ -79,7 +79,7 @@ name: Copa América
 shortName: Copa América
 category: national-team # club | national-team | individual-award
 scope: continental # domestic | continental | worldwide
-confederation: CONMEBOL # required for continental halls
+confederation: CONMEBOL # required for continental competitions; awards have none
 type: tournament # league | cup | super-cup | league-cup | tournament | award
 gender: men
 since: 1916 # year the first season or edition started
@@ -95,7 +95,7 @@ featured: false
 order: 2 # position within its category
 ```
 
-Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental hall without a confederation.
+Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental competition without a confederation or an award with one.
 
 **Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet. What counts (editions, start years) follows the governing body's official records; former names and their dates need two independent reputable sources, both listed in `sources`. See `CLAUDE.md`.
 

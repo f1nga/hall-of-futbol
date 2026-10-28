@@ -30,6 +30,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 - Each hall (competition or award) is one YAML file in `src/content/halls/`, validated by the Zod schema in `src/content.config.ts`. Adding a hall = adding one file. If the schema rejects it, fix the data, don't loosen the schema.
 - URLs: `/{category}/{region?}/{slug}`. Region is the confederation for continental halls, the country for domestic ones, and absent for worldwide ones. A build check fails on duplicate hrefs.
 - Club competition halls go to `/club/<competition>`: the confederation is a field, not a URL segment (domestic club halls keep their country, e.g. `/club/spain/la-liga`).
+- Award halls go to `/awards/<award>` (e.g. `/awards/golden-shoe`, `/awards/ballon-dor`). Awards belong to their organisers, not to a confederation, so they have no `confederation` field; the schema rejects one.
 - `publication: coming-soon | live` controls the badges and links. Publishing a hall page means flipping it to `live`, not editing components.
 - `getHalls()` in `src/lib/halls/` is the only place that reads the collection. Components and pages use it, never `astro:content` directly.
 

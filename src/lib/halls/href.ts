@@ -5,15 +5,15 @@ type Placement = Pick<HallData, 'category' | 'scope' | 'confederation' | 'countr
 
 /**
  * Middle URL segment: the country for domestic halls, the confederation for
- * continental ones outside club competitions, none for worldwide halls.
- * Club competitions keep their confederation as a field, not a segment.
+ * continental national-team halls, none otherwise. Club competitions keep
+ * their confederation as a field, not a segment; awards have none.
  */
 export function regionSegment(hall: Placement): string | undefined {
   switch (hall.scope) {
     case 'domestic':
       return hall.country;
     case 'continental':
-      return hall.category === 'club' ? undefined : hall.confederation?.toLowerCase();
+      return hall.category === 'national-team' ? hall.confederation?.toLowerCase() : undefined;
     case 'worldwide':
       return undefined;
   }
