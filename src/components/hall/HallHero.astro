@@ -3,6 +3,7 @@
 import { categories } from '@/data/categories';
 import { hallPageCopy } from '@/data/hall-page';
 import { fillTemplate } from '@/lib/format/template';
+import { renamedIn } from '@/lib/halls';
 import type { Hall } from '@/types/hall';
 
 interface Props {
@@ -23,7 +24,7 @@ const history =
         firstEdition: hall.firstEdition,
         originalName: original.name,
         name: hall.name,
-        year: lastRename.until,
+        year: renamedIn(hall, lastRename),
       })
     : fillTemplate(hallPageCopy.history, { firstEdition: hall.firstEdition });
 ---
