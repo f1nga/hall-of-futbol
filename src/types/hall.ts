@@ -64,6 +64,10 @@ export type HallStatus = (typeof HALL_STATUSES)[number];
 export const PUBLICATIONS = ['coming-soon', 'live'] as const;
 export type Publication = (typeof PUBLICATIONS)[number];
 
+/** How a hall's page lists its champions: under a heading per decade, or in one run. */
+export const CHAMPION_GROUPINGS = ['decade', 'none'] as const;
+export type ChampionGrouping = (typeof CHAMPION_GROUPINGS)[number];
+
 /** A raw entry of the `halls` content collection (one YAML file). */
 export type HallEntry = CollectionEntry<'halls'>;
 
@@ -73,6 +77,9 @@ export type HallId = HallEntry['id'];
 export type HallData = HallEntry['data'];
 
 export type FormerName = HallData['formerNames'][number];
+
+/** A year an edition was due but not held, e.g. 1942 (Second World War). */
+export type NotHeld = HallData['notHeld'][number];
 
 /** A change of name, e.g. European Cup → UEFA Champions League from the 1993 final. */
 export interface HallRename {

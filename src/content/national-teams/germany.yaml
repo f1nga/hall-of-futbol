@@ -1,0 +1,10 @@
+name: Germany
+country: germany
+historicalNames:
+  - name: West Germany
+    from: 1950
+    to: 1990
+sources:
+  - https://inside.fifa.com/news/germany-v-switzerland-70-years-of-respect-above-rivalry
+  - https://en.wikipedia.org/wiki/West_Germany_national_football_team_results
+  - https://en.wikipedia.org/wiki/Germany_national_football_team

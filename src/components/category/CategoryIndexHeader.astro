@@ -1,0 +1,56 @@
+---
+/** A category index's title and intro, with jump links to its sections when there are several. */
+import { categoryIndexCopy } from '@/data/category-index';
+import { fillCount } from '@/lib/format/plural';
+import type { ScopeGroup } from '@/types/category';
+import type { CategoryIntroCopy } from '@/types/content';
+
+interface Props {
+  title: string;
+  intro: CategoryIntroCopy;
+  groups: readonly ScopeGroup[];
+}
+
+const { title, intro, groups } = Astro.props;
+---
+
+<header class="relative isolate overflow-hidden border-b border-gold-400/10">
+  <div class="absolute inset-0 -z-10 bg-floodlit-night" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-stars opacity-50 mask-b-from-30% mask-b-to-100%"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-page pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <p class="eyebrow flex items-center gap-3">
+      <span class="h-px w-8 bg-gold-400/60" aria-hidden="true"></span>
+      {intro.eyebrow}
+    </p>
+    <h1 class="mt-5 font-display text-display-lg font-medium text-balance text-ivory-50">
+      {title}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-mist-300 sm:text-lg">
+      {intro.description}
+    </p>
+
+    {groups.length > 1 && (
+      <nav aria-label={categoryIndexCopy.jumpNavLabel} class="mt-8">
+        <ul class="flex flex-wrap gap-2">
+          {groups.map((group) => (
+            <li>
+              <a
+                href={`#${group.scope}`}
+                class="inline-flex items-center gap-2 rounded-full border border-gold-400/25 px-4 py-2 text-sm text-ivory-100 transition-colors hover:border-gold-300/60 hover:text-gold-200"
+              >
+                {categoryIndexCopy.scopeTitles[group.scope]}
+                <span class="text-xs tracking-wide text-gold-400/80">
+                  {fillCount(categoryIndexCopy.hallCount, group.count)}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</header>

@@ -10,11 +10,12 @@ export const hallPageCopy = {
   history: 'First contested in {firstEdition}.',
   statsLabel: 'Key figures',
   stats: {
-    finals: 'Finals',
+    editions: 'Editions',
     champions: 'Different champions',
     mostTitles: 'Most titles',
     mostTitlesCount: '{count} titles',
     leadersSeparator: ' & ',
+    hostWins: 'Won by the hosts',
   },
   mostTitles: {
     id: 'most-titles',
@@ -27,5 +28,6 @@ export const hallPageCopy = {
     title: 'Every champion',
     decade: '{decade}s',
     rename: '{from} → {to}',
+    notHeld: 'Not held',
   },
 } as const satisfies HallPageCopy;

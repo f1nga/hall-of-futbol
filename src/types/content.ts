@@ -2,7 +2,7 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
-import type { HallScope } from '@/types/hall';
+import type { HallCategory, HallScope } from '@/types/hall';
 
 export interface Cta {
   label: string;
@@ -35,15 +35,19 @@ export interface HallTicketCopy {
   enter: string;
 }
 
-export interface ClubCrestCopy {
-  /** Alt text of a club crest; `{club}` placeholder. */
-  alt: string;
+export interface ParticipantBadgeCopy {
+  /** Alt text of a club crest; `{name}` placeholder. */
+  crestAlt: string;
+  /** Alt text of a national team's flag; `{name}` placeholder. */
+  flagAlt: string;
 }
 
 /** Labels on a champion's card. */
 export interface ChampionCardCopy {
   /** The final's result; `{runnerUp}` and `{score}` placeholders. */
   result: string;
+  /** The deciding match of a final round; same placeholders. */
+  resultFinalRound: string;
 }
 
 /** A hall's own page. Names, years and records come from the collections. */
@@ -55,20 +59,23 @@ export interface HallPageCopy {
   /** Accessible name of the key figures. */
   statsLabel: string;
   stats: {
-    finals: string;
+    /** Counts every edition played, with or without a final. */
+    editions: string;
     champions: string;
     mostTitles: string;
     /** Under the record holder; `{count}` placeholder. */
     mostTitlesCount: string;
-    /** Joins clubs sharing the record. */
+    /** Joins participants sharing the record. */
     leadersSeparator: string;
+    /** Editions won by a host; shown when every edition lists its hosts. */
+    hostWins: string;
   };
   mostTitles: {
     id: string;
     title: string;
-    /** Clubs with at least this many titles are listed. */
+    /** Participants with at least this many titles are listed. */
     minTitles: number;
-    /** Accessible count after each club; `{count}` placeholder. */
+    /** Accessible count after each participant; `{count}` placeholder. */
     count: string;
   };
   champions: {
@@ -78,18 +85,29 @@ export interface HallPageCopy {
     decade: string;
     /** Divider before the first final under a new name; `{from}` and `{to}`. */
     rename: string;
+    /** On the card of a year the hall was not held. */
+    notHeld: string;
   };
 }
 
 /** The club competitions index; its title is the category label. */
-export interface ClubIndexCopy {
+export interface CategoryIntroCopy {
   eyebrow: string;
   description: string;
-  /** Accessible name of the jump links to each region. */
+}
+
+/** Every category index; each page's title is its category label. */
+export interface CategoryIndexCopy {
+  intros: Readonly<Record<HallCategory, CategoryIntroCopy>>;
+  /** Accessible name of the jump links to each section. */
   jumpNavLabel: string;
-  /** Heading of each list of halls, by the halls' scope. */
-  scopeHeadings: Readonly<Record<HallScope, string>>;
-  /** Shown in regions whose listing is not complete yet. */
+  /** Sections in display order, one per scope. */
+  scopeOrder: readonly HallScope[];
+  /** Title of each section. */
+  scopeTitles: Readonly<Record<HallScope, string>>;
+  /** Above a section's title; `{count}` placeholder. */
+  hallCount: { one: string; other: string };
+  /** Shown under confederations whose listing is not complete yet. */
   comingSoonNote: string;
 }
 

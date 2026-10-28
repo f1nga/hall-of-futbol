@@ -4,9 +4,10 @@ import MobileNav from '@/components/navigation/MobileNav.astro';
 import NavComingSoon from '@/components/navigation/NavComingSoon.astro';
 import { categories } from '@/data/categories';
 import { allHallsLink } from '@/data/navigation';
+import { getHalls } from '@/lib/halls';
 import { buildMainNav } from '@/lib/navigation/main-nav';
 
-const nav = buildMainNav(categories, allHallsLink);
+const nav = buildMainNav(categories, await getHalls(), allHallsLink);
 const items = [...nav.categories, nav.allHalls];
 const currentPath = Astro.url.pathname;
 ---

@@ -1,0 +1,58 @@
+---
+/**
+ * A participant's badge: a club's crest from `public/crests/{id}.svg` or a
+ * national team's flag from `public/flags/{id}.svg`. Until that file exists,
+ * an original shield with the participant's initials stands in.
+ */
+import InitialsShield from '@/components/participants/InitialsShield.astro';
+import { participantBadgeCopy } from '@/data/participant-badge';
+import { fillTemplate } from '@/lib/format/template';
+import type { Participant } from '@/types/participant';
+
+interface Props {
+  participant: Participant;
+  /** Sizes the badge's box; the badge fits it and keeps its aspect ratio. */
+  class?: string;
+}
+
+const { participant, class: className } = Astro.props;
+const { badge, name } = participant;
+const alt = fillTemplate(
+  badge.kind === 'flag' ? participantBadgeCopy.flagAlt : participantBadgeCopy.crestAlt,
+  { name },
+);
+---
+
+{badge.kind === 'crest' && badge.src && (
+  <img
+    src={badge.src}
+    alt={alt}
+    width="72"
+    height="72"
+    loading="lazy"
+    decoding="async"
+    class:list={['block object-contain', className]}
+  />
+)}
+{/* Flags are 4:3: centred across the box, with an outline so light flags hold their edge */}
+{badge.kind === 'flag' && badge.src && (
+  <span class:list={['flex items-center justify-center', className]}>
+    <img
+      src={badge.src}
+      alt={alt}
+      width="72"
+      height="54"
+      loading="lazy"
+      decoding="async"
+      class="block aspect-4/3 w-full rounded-sm object-cover outline-1 -outline-offset-1 outline-ivory-50/25"
+    />
+  </span>
+)}
+{!badge.src && (
+  <InitialsShield
+    name={name}
+    alt={alt}
+    colors={badge.kind === 'crest' ? badge.colors : undefined}
+    class={className}
+  />
+)}

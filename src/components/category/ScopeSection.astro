@@ -1,0 +1,53 @@
+---
+/**
+ * One section of a category index: every hall of one scope. Countries sit
+ * side by side from `lg`; confederations and worldwide lists span the page.
+ */
+import RegionGroup from '@/components/category/RegionGroup.astro';
+import { categoryIndexCopy } from '@/data/category-index';
+import { fillCount } from '@/lib/format/plural';
+import type { ScopeGroup } from '@/types/category';
+
+interface Props {
+  group: ScopeGroup;
+}
+
+const { group } = Astro.props;
+const id = group.scope;
+const byCountry = group.regions.every((region) => region.kind === 'country');
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  class="border-b border-gold-400/10 py-16 last:border-b-0 sm:py-20"
+>
+  <div class="container-page">
+    <header>
+      <p class="eyebrow flex items-center gap-3">
+        <span class="h-px w-8 bg-gold-400/60" aria-hidden="true"></span>
+        {fillCount(categoryIndexCopy.hallCount, group.count)}
+      </p>
+      <h2
+        id={`${id}-heading`}
+        class="mt-4 font-display text-display-md font-medium text-balance text-ivory-50"
+      >
+        {categoryIndexCopy.scopeTitles[group.scope]}
+      </h2>
+    </header>
+
+    {byCountry ? (
+      <div class="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-2">
+        {group.regions.map((region) => (
+          <RegionGroup region={region} />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-10 flex flex-col gap-14">
+        {group.regions.map((region) => (
+          <RegionGroup region={region} columns={2} />
+        ))}
+      </div>
+    )}
+  </div>
+</section>

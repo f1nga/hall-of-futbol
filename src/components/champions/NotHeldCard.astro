@@ -1,0 +1,25 @@
+---
+/** A year a hall was due but not held: a dimmed card with no badge, sized like a champion's. */
+import { hallPageCopy } from '@/data/hall-page';
+import type { NotHeld } from '@/types/hall';
+
+interface Props {
+  gap: NotHeld;
+}
+
+const { gap } = Astro.props;
+---
+
+<article class="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-mist-500/25 bg-ink-900/40 px-3 py-4 text-center">
+  <div
+    class="size-18 shrink-0 rounded-xl border border-dashed border-mist-500/20"
+    aria-hidden="true"
+  ></div>
+  <div class="flex w-full flex-col items-center gap-1">
+    <p class="font-display text-3xl leading-none font-semibold text-mist-400 tabular-nums">
+      <time datetime={String(gap.year)}>{gap.year}</time>
+    </p>
+    <p class="text-sm leading-snug text-balance text-mist-400">{hallPageCopy.champions.notHeld}</p>
+    <p class="text-xs leading-4 text-balance text-mist-500">{gap.reason}</p>
+  </div>
+</article>

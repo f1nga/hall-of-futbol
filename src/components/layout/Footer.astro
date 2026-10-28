@@ -5,9 +5,10 @@ import { disclaimer, site } from '@/config/site';
 import { categories } from '@/data/categories';
 import { footerCopy } from '@/data/footer';
 import { allHallsLink, exploreLinks } from '@/data/navigation';
+import { getHalls } from '@/lib/halls';
 import { buildMainNav } from '@/lib/navigation/main-nav';
 
-const nav = buildMainNav(categories, allHallsLink);
+const nav = buildMainNav(categories, await getHalls(), allHallsLink);
 const hallLinks = [...nav.categories, nav.allHalls];
 
 const year = new Date().getFullYear();

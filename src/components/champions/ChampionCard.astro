@@ -1,9 +1,9 @@
 ---
 /**
- * One edition's champion: crest, year and club. Hover or focus lifts the card
+ * One edition's champion: badge, year and name. Hover or focus lifts the card
  * and reveals the final's result, which is always shown on small screens.
  */
-import ClubCrest from '@/components/clubs/ClubCrest.astro';
+import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
 import { championCardCopy } from '@/data/champion-card';
 import { fillTemplate } from '@/lib/format/template';
 import type { Edition } from '@/types/edition';
@@ -13,7 +13,9 @@ interface Props {
 }
 
 const { edition } = Astro.props;
-const result = fillTemplate(championCardCopy.result, {
+const template =
+  edition.decidedBy === 'final-round' ? championCardCopy.resultFinalRound : championCardCopy.result;
+const result = fillTemplate(template, {
   runnerUp: edition.runnerUp.name,
   score: edition.score,
 });
@@ -26,9 +28,9 @@ const result = fillTemplate(championCardCopy.result, {
     'hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-glow focus:-translate-y-1 focus:border-gold-400/50 focus:shadow-glow motion-reduce:translate-y-0',
   ]}
 >
-  <!-- Fixed box: tall or wide crests scale down inside it, never past it -->
+  <!-- Fixed box: tall or wide badges scale down inside it, never past it -->
   <div class="flex size-18 shrink-0 items-center justify-center overflow-hidden">
-    <ClubCrest club={edition.winner} class="size-full" />
+    <ParticipantBadge participant={edition.winner} class="size-full" />
   </div>
   <div class="flex w-full flex-col items-center gap-1">
     <p class="font-display text-3xl leading-none font-semibold text-ivory-50 tabular-nums">
