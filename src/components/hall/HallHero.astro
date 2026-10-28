@@ -1,0 +1,52 @@
+---
+/** A hall page's title, its one-line description and a line of history. */
+import { categories } from '@/data/categories';
+import { hallPageCopy } from '@/data/hall-page';
+import { fillTemplate } from '@/lib/format/template';
+import type { Hall } from '@/types/hall';
+
+interface Props {
+  hall: Hall;
+}
+
+const { hall } = Astro.props;
+const eyebrow = [categories[hall.category].singular, hall.confederation]
+  .filter(Boolean)
+  .join(' · ');
+
+const former = [...hall.formerNames].sort((a, b) => a.until - b.until);
+const original = former[0];
+const lastRename = former.at(-1);
+const history =
+  original && lastRename
+    ? fillTemplate(hallPageCopy.historyRenamed, {
+        firstEdition: hall.firstEdition,
+        originalName: original.name,
+        name: hall.name,
+        year: lastRename.until,
+      })
+    : fillTemplate(hallPageCopy.history, { firstEdition: hall.firstEdition });
+---
+
+<header class="relative isolate overflow-hidden border-b border-gold-400/10">
+  <div class="absolute inset-0 -z-10 bg-floodlit-night" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-stars opacity-50 mask-b-from-30% mask-b-to-100%"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-page pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <p class="eyebrow flex items-center gap-3">
+      <span class="h-px w-8 bg-gold-400/60" aria-hidden="true"></span>
+      {eyebrow}
+    </p>
+    <h1 class="mt-5 font-display text-display-lg font-medium text-balance text-ivory-50">
+      {hall.name}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-mist-300 sm:text-lg">
+      {hall.description}
+      <br />
+      {history}
+    </p>
+  </div>
+</header>

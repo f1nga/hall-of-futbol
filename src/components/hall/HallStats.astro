@@ -1,0 +1,45 @@
+---
+/** Key figures of a hall, all counted from its editions. */
+import { hallPageCopy } from '@/data/hall-page';
+import { titleLeaders } from '@/lib/editions';
+import { fillTemplate } from '@/lib/format/template';
+import type { Edition, TitleCount } from '@/types/edition';
+
+interface Props {
+  editions: readonly Edition[];
+  counts: readonly TitleCount[];
+}
+
+const { editions, counts } = Astro.props;
+const { stats } = hallPageCopy;
+const leaders = titleLeaders(counts);
+const record = leaders[0]?.titles ?? 0;
+
+const figures = [
+  { label: stats.finals, value: String(editions.length) },
+  { label: stats.champions, value: String(counts.length) },
+  {
+    label: stats.mostTitles,
+    value: leaders.map((leader) => leader.club.name).join(stats.leadersSeparator),
+    note: fillTemplate(stats.mostTitlesCount, { count: record }),
+  },
+];
+---
+
+<section aria-label={hallPageCopy.statsLabel} class="border-b border-gold-400/10 bg-ink-900/60">
+  <dl class="container-page grid gap-6 py-8 sm:grid-cols-3 sm:gap-8">
+    {figures.map((figure) => (
+      <div class="flex flex-col gap-1.5 border-l border-gold-400/25 pl-4">
+        <dt class="eyebrow">{figure.label}</dt>
+        <dd class="font-display text-display-md font-medium text-ivory-50 tabular-nums">
+          {figure.value}
+          {figure.note && (
+            <span class="mt-1 block font-sans text-sm font-normal text-mist-400">
+              {figure.note}
+            </span>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

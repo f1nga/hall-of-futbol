@@ -68,11 +68,16 @@ export const hallSchema = z
     const fail = (path: string, message: string) =>
       ctx.addIssue({ code: 'custom', path: [path], message });
 
+    const isAward = hall.category === 'individual-award';
+
     if (hall.scope === 'continental') {
-      if (!hall.confederation || hall.confederation === 'FIFA')
-        fail('confederation', 'Continental halls need a continental confederation');
+      if (!isAward && (!hall.confederation || hall.confederation === 'FIFA'))
+        fail('confederation', 'Continental competitions need a continental confederation');
       if (hall.country) fail('country', 'Only domestic halls have a country');
     }
+    // Awards are given by their organisers (France Football, ESM…), not by a confederation
+    if (isAward && hall.confederation)
+      fail('confederation', 'Individual awards have no confederation');
     if (hall.scope === 'domestic') {
       if (!hall.country) fail('country', 'Domestic halls need a country');
       if (hall.confederation)
@@ -86,7 +91,6 @@ export const hallSchema = z
     if (hall.category === 'national-team' && hall.scope === 'domestic')
       fail('scope', 'National-team halls cannot be domestic');
 
-    const isAward = hall.category === 'individual-award';
     if (isAward !== (hall.type === 'award'))
       fail('type', 'Individual awards, and only they, use type "award"');
     if (hall.focus && !isAward) fail('focus', 'Only individual awards have a focus');
