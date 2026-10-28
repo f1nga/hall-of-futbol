@@ -1,9 +1,11 @@
 ---
 /**
  * Every champion, oldest first, under a heading per decade when grouped by
- * decade. A divider marks the first final played under a new name.
+ * decade. Years the hall was not held keep their place, dimmed. A divider
+ * marks the first final played under a new name.
  */
 import ChampionCard from '@/components/champions/ChampionCard.astro';
+import NotHeldCard from '@/components/champions/NotHeldCard.astro';
 import { hallPageCopy } from '@/data/hall-page';
 import { fillTemplate } from '@/lib/format/template';
 import type { ChampionGroup } from '@/types/edition';
@@ -44,9 +46,13 @@ const headingId = `${champions.id}-heading`;
             </p>
           )}
           <ol class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
-            {run.editions.map((edition) => (
+            {run.slots.map((slot) => (
               <li>
-                <ChampionCard edition={edition} />
+                {slot.kind === 'edition' ? (
+                  <ChampionCard edition={slot.edition} />
+                ) : (
+                  <NotHeldCard gap={slot} />
+                )}
               </li>
             ))}
           </ol>

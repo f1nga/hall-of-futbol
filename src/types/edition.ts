@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 
-import type { HallRename } from '@/types/hall';
+import type { HallRename, NotHeld } from '@/types/hall';
 import type { Participant } from '@/types/participant';
 
 /** A raw entry of the `editions` content collection (one YAML file). */
@@ -20,14 +20,18 @@ export interface TitleCount {
   titles: number;
 }
 
-/** Consecutive editions under one name; `rename` marks the first under a new one. */
+/** One place in a hall's chronology: an edition, or a year it was not held. */
+export type ChampionSlot =
+  { kind: 'edition'; year: number; edition: Edition } | ({ kind: 'not-held' } & NotHeld);
+
+/** Consecutive slots under one name; `rename` marks the first under a new one. */
 export interface EditionRun {
   rename?: HallRename;
-  editions: readonly Edition[];
+  slots: readonly ChampionSlot[];
 }
 
 /**
- * Editions shown together: those whose final was played in one decade,
+ * Slots shown together: those whose final was played in one decade,
  * e.g. 1950, or every edition when the hall is not grouped by decade.
  */
 export interface ChampionGroup {

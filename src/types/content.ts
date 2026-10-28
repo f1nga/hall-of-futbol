@@ -80,6 +80,8 @@ export interface HallPageCopy {
     decade: string;
     /** Divider before the first final under a new name; `{from}` and `{to}`. */
     rename: string;
+    /** On the card of a year the hall was not held. */
+    notHeld: string;
   };
 }
 

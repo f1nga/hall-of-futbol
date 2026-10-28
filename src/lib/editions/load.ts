@@ -6,7 +6,7 @@ import type { Hall } from '@/types/hall';
 
 /** A hall's editions, oldest first. The only reader of the editions collection. */
 export async function getEditions(
-  hall: Pick<Hall, 'id' | 'category'>,
+  hall: Pick<Hall, 'id' | 'category' | 'notHeld'>,
 ): Promise<readonly Edition[]> {
   const [entries, resolve] = await Promise.all([
     getCollection('editions', (entry) => entry.data.hall.id === hall.id),
@@ -21,6 +21,11 @@ export async function getEditions(
       });
     }
   };
+
+  const notHeld = new Set(hall.notHeld.map((gap) => gap.year));
+  for (const { id, data } of entries)
+    if (notHeld.has(data.year))
+      throw new Error(`Edition "${id}" is in a year "${hall.id}" lists as not held`);
 
   return entries
     .map(({ id, data }) => ({

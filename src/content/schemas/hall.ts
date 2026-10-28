@@ -17,6 +17,12 @@ import { ICON_NAMES } from '@/types/icon';
 const kebabCase = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use kebab-case');
 const year = z.number().int().min(1850).max(2100);
 
+const notHeld = z.object({
+  year,
+  /** Why no edition was held, e.g. "Second World War". */
+  reason: z.string().min(1),
+});
+
 const formerName = z.object({
   name: z.string().min(1),
   /** Compact form, e.g. "European Cup". */
@@ -61,6 +67,8 @@ export const hallSchema = z
      * for halls held every few years (two or three per decade).
      */
     grouping: z.enum(CHAMPION_GROUPINGS).default('decade'),
+    /** Years an edition was due but not held; list the sources in `sources`. */
+    notHeld: z.array(notHeld).default([]),
     /** Overrides the category icon. */
     icon: z.enum(ICON_NAMES).optional(),
     /** Where the facts above were verified: the governing body first, then a cross-check. */
@@ -108,6 +116,12 @@ export const hallSchema = z
       fail('endYear', 'End year is before "since"');
     if (hall.firstAwardedYear < hall.since)
       fail('firstAwardedYear', 'First awarded year is before "since"');
+    const lastYear = hall.endYear ?? Infinity;
+    for (const gap of hall.notHeld)
+      if (gap.year < hall.since || gap.year > lastYear)
+        fail('notHeld', `${gap.year} is outside the hall's years`);
+    if (new Set(hall.notHeld.map((gap) => gap.year)).size !== hall.notHeld.length)
+      fail('notHeld', 'A year is listed twice');
     for (const former of hall.formerNames)
       if (former.until < hall.since) fail('formerNames', `"${former.name}" ends before "since"`);
   });

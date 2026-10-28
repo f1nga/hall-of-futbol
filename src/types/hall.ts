@@ -78,6 +78,9 @@ export type HallData = HallEntry['data'];
 
 export type FormerName = HallData['formerNames'][number];
 
+/** A year an edition was due but not held, e.g. 1942 (Second World War). */
+export type NotHeld = HallData['notHeld'][number];
+
 /** A change of name, e.g. European Cup → UEFA Champions League from the 1993 final. */
 export interface HallRename {
   from: string;

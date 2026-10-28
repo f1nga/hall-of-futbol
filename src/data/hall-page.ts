@@ -27,5 +27,6 @@ export const hallPageCopy = {
     title: 'Every champion',
     decade: '{decade}s',
     rename: '{from} → {to}',
+    notHeld: 'Not held',
   },
 } as const satisfies HallPageCopy;
