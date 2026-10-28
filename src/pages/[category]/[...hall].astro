@@ -1,0 +1,43 @@
+---
+/** A hall's page, generated for every hall whose `publication` is `live`. */
+import ChampionGrid from '@/components/champions/ChampionGrid.astro';
+import MostTitles from '@/components/champions/MostTitles.astro';
+import HallHero from '@/components/hall/HallHero.astro';
+import HallStats from '@/components/hall/HallStats.astro';
+import { categories } from '@/data/categories';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { decadeGroups, getEditions, titleCounts } from '@/lib/editions';
+import { getHalls, hallRenames } from '@/lib/halls';
+import type { Hall } from '@/types/hall';
+
+export async function getStaticPaths() {
+  const halls = (await getHalls()).filter((hall) => hall.publication === 'live');
+  return halls.map((hall) => {
+    const category = categories[hall.category].segment;
+    return {
+      params: { category, hall: hall.href.slice(category.length + 2) },
+      props: { hall },
+    };
+  });
+}
+
+interface Props {
+  hall: Hall;
+}
+
+const { hall } = Astro.props;
+const editions = await getEditions(hall.id);
+const counts = titleCounts(editions);
+const groups = decadeGroups(editions, hallRenames(hall));
+---
+
+<BaseLayout title={hall.name} description={hall.description}>
+  <HallHero hall={hall} />
+  {editions.length > 0 && (
+    <>
+      <HallStats editions={editions} counts={counts} />
+      <MostTitles counts={counts} />
+      <ChampionGrid groups={groups} />
+    </>
+  )}
+</BaseLayout>

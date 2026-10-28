@@ -74,6 +74,14 @@ export type HallData = HallEntry['data'];
 
 export type FormerName = HallData['formerNames'][number];
 
+/** A change of name, e.g. European Cup → UEFA Champions League from the 1993 final. */
+export interface HallRename {
+  from: string;
+  to: string;
+  /** First year in which the new name was in use. */
+  firstYear: number;
+}
+
 /** A hall ready to render: its data plus a resolved slug, href and icon. */
 export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
   id: HallId;

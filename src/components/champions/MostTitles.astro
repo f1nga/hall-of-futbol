@@ -1,0 +1,44 @@
+---
+/** The clubs with the most titles, in one row that scrolls sideways on small screens. */
+import ClubCrest from '@/components/clubs/ClubCrest.astro';
+import { hallPageCopy } from '@/data/hall-page';
+import { fillTemplate } from '@/lib/format/template';
+import type { TitleCount } from '@/types/edition';
+
+interface Props {
+  counts: readonly TitleCount[];
+}
+
+const { mostTitles } = hallPageCopy;
+const leaders = Astro.props.counts.filter((count) => count.titles >= mostTitles.minTitles);
+const headingId = `${mostTitles.id}-heading`;
+---
+
+{leaders.length > 0 && (
+  <section id={mostTitles.id} aria-labelledby={headingId} class="container-page pt-14 sm:pt-18">
+    <h2 id={headingId} class="font-display text-display-md font-medium text-ivory-50">
+      {mostTitles.title}
+    </h2>
+    <div
+      role="region"
+      aria-labelledby={headingId}
+      tabindex="0"
+      class="-mx-4 mt-6 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+    >
+      <ol class="flex w-max gap-3 sm:w-auto sm:flex-wrap">
+        {leaders.map((leader) => (
+          <li class="flex shrink-0 items-center gap-3 rounded-full border border-gold-400/20 bg-ink-850 py-2 pr-5 pl-2">
+            <ClubCrest club={leader.club} class="size-9" />
+            <span class="text-sm text-ivory-100">{leader.club.name}</span>
+            <span class="font-display text-xl leading-none font-semibold text-gold-300 tabular-nums">
+              <span aria-hidden="true">{leader.titles}</span>
+              <span class="sr-only">
+                {fillTemplate(mostTitles.count, { count: leader.titles })}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

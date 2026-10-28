@@ -46,6 +46,41 @@ export interface ChampionCardCopy {
   result: string;
 }
 
+/** A hall's own page. Names, years and records come from the collections. */
+export interface HallPageCopy {
+  /** History line of a renamed hall; `{firstEdition}`, `{originalName}`, `{name}`, `{year}`. */
+  historyRenamed: string;
+  /** History line of a hall that kept its name; `{firstEdition}`. */
+  history: string;
+  /** Accessible name of the key figures. */
+  statsLabel: string;
+  stats: {
+    finals: string;
+    champions: string;
+    mostTitles: string;
+    /** Under the record holder; `{count}` placeholder. */
+    mostTitlesCount: string;
+    /** Joins clubs sharing the record. */
+    leadersSeparator: string;
+  };
+  mostTitles: {
+    id: string;
+    title: string;
+    /** Clubs with at least this many titles are listed. */
+    minTitles: number;
+    /** Accessible count after each club; `{count}` placeholder. */
+    count: string;
+  };
+  champions: {
+    id: string;
+    title: string;
+    /** Decade heading; `{decade}` placeholder, e.g. "1950s". */
+    decade: string;
+    /** Divider before the first final under a new name; `{from}` and `{to}`. */
+    rename: string;
+  };
+}
+
 /** The club competitions index; its title is the category label. */
 export interface ClubIndexCopy {
   eyebrow: string;
