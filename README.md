@@ -20,7 +20,7 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | `/halls`                                           | Index of every hall                              | Coming soon |
 | `/club`                                            | Club competitions by confederation and country   | ✅ Live     |
 | `/national-teams`, `/awards`                       | Category indexes                                 | Coming soon |
-| `/club/{confederation}/{slug}`                     | `/club/uefa/champions-league`                    | Coming soon |
+| `/club/{confederation}/{slug}`                     | `/club/uefa/champions-league`                    | ✅ Live     |
 | `/club/{country}/{slug}`                           | `/club/spain/la-liga`                            | Coming soon |
 | `/national-teams/{slug}`                           | `/national-teams/world-cup`                      | Coming soon |
 | `/awards/{slug}`, `/awards/{confederation}/{slug}` | `/awards/ballon-dor`, `/awards/uefa/golden-shoe` | Coming soon |
@@ -103,12 +103,21 @@ Optional fields: `slug` (defaults to the file name and only needs to be unique w
 
 Each country is one file in `src/content/countries/` (`name` and `confederation`); its file name is the URL segment of its domestic halls. Confederation labels, order and publication live in `src/data/confederations.ts`. A confederation marked `coming-soon` shows a "more competitions" note on the index.
 
+### Clubs, editions and hall pages
+
+Each club is one file in `src/content/clubs/` (`name`, `country` and two `colors`). Its crest is `public/crests/{id}.svg` (original artwork only); until that file exists, an original shield in the club's colours with its initials is drawn instead. Each edition is one file in `src/content/editions/{hall}/{season}.yaml` (`hall`, `season`, `year`, `winner`, `runnerUp`, `score`, `venue`); finalists reference club ids, so a typo fails the build.
+
+Every hall with `publication: live` gets a page at its href (`src/pages/[category]/[...hall].astro`) with key figures, the clubs with the most titles and every champion by decade, all derived from its editions.
+
 ## Project structure
 
 ```text
 src/
 ├── components/
+│   ├── champions/    # ChampionCard, ChampionGrid, MostTitles (hall pages)
 │   ├── club/         # club index sections (header, confederation, country)
+│   ├── clubs/        # ClubCrest
+│   ├── hall/         # hall page header and key figures
 │   ├── halls/        # HallCard, HallGrid, HallTicketRow, HallTicketList (reusable)
 │   ├── home/         # home-only sections (Hero + stadium/, FeaturedHalls, Timeline, ClosingCta)
 │   ├── layout/       # Footer, Wordmark, SkipLink
@@ -116,13 +125,15 @@ src/
 │   └── ui/           # generic pieces (Button, Badge, Icon, SectionHeading, …)
 ├── config/site.ts    # site identity and disclaimer only
 ├── content/
+│   ├── clubs/        # one YAML file per club
 │   ├── countries/    # one YAML file per country
+│   ├── editions/     # one YAML file per edition, by hall
 │   ├── halls/        # one YAML file per hall
 │   └── schemas/      # Zod schemas for the collections
 ├── content.config.ts # collection definitions
 ├── data/             # data only: categories, confederations, navigation, page copy
 ├── layouts/          # BaseLayout (head, SEO meta, header/footer)
-├── lib/              # pure, typed helpers by domain (halls/, countries/, navigation/, format/, layout/)
+├── lib/              # pure, typed helpers by domain (halls/, editions/, clubs/, countries/, navigation/, format/, layout/)
 ├── pages/            # mirrors the URL structure
 ├── styles/global.css # Tailwind import and design tokens
 └── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
