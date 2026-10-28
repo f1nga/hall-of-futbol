@@ -1,22 +1,22 @@
 import type { CollectionEntry } from 'astro:content';
 
-import type { Club } from '@/types/club';
 import type { HallRename } from '@/types/hall';
+import type { Participant } from '@/types/participant';
 
 /** A raw entry of the `editions` content collection (one YAML file). */
 export type EditionEntry = CollectionEntry<'editions'>;
 
-/** An edition ready to render, with its finalists resolved to clubs. */
+/** An edition ready to render, with its finalists resolved to participants. */
 export interface Edition extends Readonly<
   Omit<EditionEntry['data'], 'hall' | 'winner' | 'runnerUp'>
 > {
   id: EditionEntry['id'];
-  winner: Club;
-  runnerUp: Club;
+  winner: Participant;
+  runnerUp: Participant;
 }
 
 export interface TitleCount {
-  club: Club;
+  participant: Participant;
   titles: number;
 }
 

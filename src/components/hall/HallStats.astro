@@ -20,7 +20,7 @@ const figures = [
   { label: stats.champions, value: String(counts.length) },
   {
     label: stats.mostTitles,
-    value: leaders.map((leader) => leader.club.name).join(stats.leadersSeparator),
+    value: leaders.map((leader) => leader.participant.name).join(stats.leadersSeparator),
     note: fillTemplate(stats.mostTitlesCount, { count: record }),
   },
 ];

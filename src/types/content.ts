@@ -35,9 +35,11 @@ export interface HallTicketCopy {
   enter: string;
 }
 
-export interface ClubCrestCopy {
-  /** Alt text of a club crest; `{club}` placeholder. */
-  alt: string;
+export interface ParticipantBadgeCopy {
+  /** Alt text of a club crest; `{name}` placeholder. */
+  crestAlt: string;
+  /** Alt text of a national team's flag; `{name}` placeholder. */
+  flagAlt: string;
 }
 
 /** Labels on a champion's card. */
@@ -60,15 +62,15 @@ export interface HallPageCopy {
     mostTitles: string;
     /** Under the record holder; `{count}` placeholder. */
     mostTitlesCount: string;
-    /** Joins clubs sharing the record. */
+    /** Joins participants sharing the record. */
     leadersSeparator: string;
   };
   mostTitles: {
     id: string;
     title: string;
-    /** Clubs with at least this many titles are listed. */
+    /** Participants with at least this many titles are listed. */
     minTitles: number;
-    /** Accessible count after each club; `{count}` placeholder. */
+    /** Accessible count after each participant; `{count}` placeholder. */
     count: string;
   };
   champions: {

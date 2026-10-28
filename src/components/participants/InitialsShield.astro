@@ -1,0 +1,46 @@
+---
+/**
+ * Original fallback for a missing crest or flag: a shield with the
+ * participant's initials, split in its two colours or in night tones.
+ */
+import { participantInitials } from '@/lib/participants';
+
+interface Props {
+  name: string;
+  alt: string;
+  /** Primary and secondary halves; night tones when left out. */
+  colors?: readonly [string, string];
+  class?: string;
+}
+
+const { name, alt, colors, class: className } = Astro.props;
+const initials = participantInitials(name);
+const shield = 'M20 1 38 6v16c0 12-8 20-18 25C10 42 2 34 2 22V6Z';
+---
+
+<svg viewBox="0 0 40 48" role="img" aria-label={alt} class:list={['block', className]}>
+  <path
+    d="M20 1 2 6v16c0 12 8 20 18 25Z"
+    fill={colors?.[0]}
+    class:list={{ 'fill-ink-700': !colors }}
+  />
+  <path
+    d="M20 1 38 6v16c0 12-8 20-18 25Z"
+    fill={colors?.[1]}
+    class:list={{ 'fill-ink-600': !colors }}
+  />
+  <path d={shield} fill="none" stroke-width="1.5" class="stroke-gold-400/60" />
+  <text
+    x="20"
+    y="24"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-size={initials.length > 2 ? 11 : 13}
+    stroke-width="3"
+    paint-order="stroke"
+    class="fill-ivory-50 stroke-ink-950 font-sans font-bold tracking-wide"
+    aria-hidden="true"
+  >
+    {initials}
+  </text>
+</svg>

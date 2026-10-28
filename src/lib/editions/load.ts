@@ -1,19 +1,25 @@
 import { getCollection } from 'astro:content';
 
-import { getClubs } from '@/lib/clubs';
+import { participantResolver } from '@/lib/editions/participants';
 import type { Edition } from '@/types/edition';
-import type { HallId } from '@/types/hall';
+import type { Hall } from '@/types/hall';
 
 /** A hall's editions, oldest first. The only reader of the editions collection. */
-export async function getEditions(hall: HallId): Promise<readonly Edition[]> {
-  const [entries, clubs] = await Promise.all([
-    getCollection('editions', (entry) => entry.data.hall.id === hall),
-    getClubs(),
+export async function getEditions(
+  hall: Pick<Hall, 'id' | 'category'>,
+): Promise<readonly Edition[]> {
+  const [entries, resolve] = await Promise.all([
+    getCollection('editions', (entry) => entry.data.hall.id === hall.id),
+    participantResolver(hall.category),
   ]);
-  const club = (id: string) => {
-    const found = clubs.get(id);
-    if (!found) throw new Error(`Unknown club "${id}" in the editions of "${hall}"`);
-    return found;
+  const finalist = (id: string, year: number) => {
+    try {
+      return resolve(id, year);
+    } catch (error) {
+      throw new Error(`In the editions of "${hall.id}": ${(error as Error).message}`, {
+        cause: error,
+      });
+    }
   };
 
   return entries
@@ -24,8 +30,8 @@ export async function getEditions(hall: HallId): Promise<readonly Edition[]> {
       score: data.score,
       venue: data.venue,
       neutralVenue: data.neutralVenue,
-      winner: club(data.winner.id),
-      runnerUp: club(data.runnerUp.id),
+      winner: finalist(data.winner, data.year),
+      runnerUp: finalist(data.runnerUp, data.year),
     }))
     .sort((a, b) => a.year - b.year);
 }
