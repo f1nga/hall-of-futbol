@@ -3,6 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 import type { HallRename, NotHeld } from '@/types/hall';
 import type { Participant } from '@/types/participant';
 
+/**
+ * How an edition was decided: a final, or the deciding match of a final
+ * round-robin group (the 1950 World Cup, as FIFA records it).
+ */
+export const EDITION_DECIDERS = ['final', 'final-round'] as const;
+export type EditionDecider = (typeof EDITION_DECIDERS)[number];
+
 /** A raw entry of the `editions` content collection (one YAML file). */
 export type EditionEntry = CollectionEntry<'editions'>;
 

@@ -46,6 +46,8 @@ export interface ParticipantBadgeCopy {
 export interface ChampionCardCopy {
   /** The final's result; `{runnerUp}` and `{score}` placeholders. */
   result: string;
+  /** The deciding match of a final round; same placeholders. */
+  resultFinalRound: string;
 }
 
 /** A hall's own page. Names, years and records come from the collections. */
@@ -57,6 +59,7 @@ export interface HallPageCopy {
   /** Accessible name of the key figures. */
   statsLabel: string;
   stats: {
+    /** Counts the editions decided by a final. */
     finals: string;
     champions: string;
     mostTitles: string;

@@ -35,6 +35,7 @@ export async function getEditions(
       score: data.score,
       venue: data.venue,
       neutralVenue: data.neutralVenue,
+      decidedBy: data.decidedBy,
       winner: finalist(data.winner, data.year),
       runnerUp: finalist(data.runnerUp, data.year),
     }))

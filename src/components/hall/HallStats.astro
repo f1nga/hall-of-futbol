@@ -16,7 +16,10 @@ const leaders = titleLeaders(counts);
 const record = leaders[0]?.titles ?? 0;
 
 const figures = [
-  { label: stats.finals, value: String(editions.length) },
+  {
+    label: stats.finals,
+    value: String(editions.filter((edition) => edition.decidedBy === 'final').length),
+  },
   { label: stats.champions, value: String(counts.length) },
   {
     label: stats.mostTitles,

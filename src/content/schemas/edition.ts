@@ -1,10 +1,13 @@
 import { reference } from 'astro:content';
 import { z } from 'astro/zod';
 
+import { EDITION_DECIDERS } from '@/types/edition';
+
 const participantId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a kebab-case id');
 
 /**
- * One edition of a hall, decided by a final. Files live in
+ * One edition of a hall, decided by a final or, when `decidedBy` says so,
+ * by the deciding match of a final round. Files live in
  * `src/content/editions/{hall}/{season}.yaml`, e.g. `champions-league/1955-56.yaml`
  * or `libertadores/1960.yaml`.
  */
@@ -19,6 +22,12 @@ export const editionSchema = z
      * Finalist ids: clubs in club halls, national teams in national-team
      * halls. `getEditions` resolves them against the hall's category.
      */
+    /**
+     * Set explicitly, never inferred from the score: "final-round" when there
+     * was no final and the title went to the top of a final group. The
+     * runner-up, score and venue are then those of the deciding match.
+     */
+    decidedBy: z.enum(EDITION_DECIDERS).default('final'),
     winner: participantId,
     runnerUp: participantId,
     /**
@@ -52,6 +61,8 @@ export const editionSchema = z
 
     const [legs = '', decider] = edition.score.split(';');
     const twoLegs = legs.includes(',');
+    if (edition.decidedBy === 'final-round' && (twoLegs || decider !== undefined))
+      fail('score', 'A final round is decided by one match');
     if (edition.neutralVenue && !twoLegs)
       fail('neutralVenue', 'Only two-legged finals can have a leg on neutral ground');
     const hostedFinal = !twoLegs || decider !== undefined || edition.neutralVenue;

@@ -13,7 +13,9 @@ interface Props {
 }
 
 const { edition } = Astro.props;
-const result = fillTemplate(championCardCopy.result, {
+const template =
+  edition.decidedBy === 'final-round' ? championCardCopy.resultFinalRound : championCardCopy.result;
+const result = fillTemplate(template, {
   runnerUp: edition.runnerUp.name,
   score: edition.score,
 });
