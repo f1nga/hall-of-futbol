@@ -1,0 +1,39 @@
+---
+/**
+ * One edition's champion: crest, year and club. Hover or focus lifts the card
+ * and reveals the final's result, which is always shown on small screens.
+ */
+import ClubCrest from '@/components/clubs/ClubCrest.astro';
+import { championCardCopy } from '@/data/champion-card';
+import { fillTemplate } from '@/lib/format/template';
+import type { Edition } from '@/types/edition';
+
+interface Props {
+  edition: Edition;
+}
+
+const { edition } = Astro.props;
+const result = fillTemplate(championCardCopy.result, {
+  runnerUp: edition.runnerUp.name,
+  score: edition.score,
+});
+---
+
+<article
+  tabindex="0"
+  class:list={[
+    'group flex h-full flex-col items-center rounded-2xl border border-gold-400/15 bg-linear-to-b from-ink-850 to-ink-900 px-3 pt-5 pb-4 text-center transition duration-300 ease-out-soft',
+    'hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-glow focus:-translate-y-1 focus:border-gold-400/50 focus:shadow-glow motion-reduce:translate-y-0',
+  ]}
+>
+  <div class="grid size-18 shrink-0 place-items-center">
+    <ClubCrest club={edition.winner} class="size-full" />
+  </div>
+  <p class="mt-4 font-display text-3xl leading-none font-semibold text-ivory-50 tabular-nums">
+    <time datetime={String(edition.year)}>{edition.year}</time>
+  </p>
+  <p class="mt-2 text-sm leading-snug text-balance text-mist-400">{edition.winner.name}</p>
+  <p class="mt-2 text-xs leading-snug text-balance text-mist-500 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus:opacity-100">
+    {result}
+  </p>
+</article>

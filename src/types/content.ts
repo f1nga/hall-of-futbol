@@ -35,6 +35,17 @@ export interface HallTicketCopy {
   enter: string;
 }
 
+export interface ClubCrestCopy {
+  /** Alt text of a club crest; `{club}` placeholder. */
+  alt: string;
+}
+
+/** Labels on a champion's card. */
+export interface ChampionCardCopy {
+  /** The final's result; `{runnerUp}` and `{score}` placeholders. */
+  result: string;
+}
+
 /** The club competitions index; its title is the category label. */
 export interface ClubIndexCopy {
   eyebrow: string;
