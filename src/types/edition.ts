@@ -15,9 +15,11 @@ export type EditionEntry = CollectionEntry<'editions'>;
 
 /** An edition ready to render, with its finalists resolved to participants. */
 export interface Edition extends Readonly<
-  Omit<EditionEntry['data'], 'hall' | 'winner' | 'runnerUp'>
+  Omit<EditionEntry['data'], 'hall' | 'winner' | 'runnerUp' | 'hosts'>
 > {
   id: EditionEntry['id'];
+  /** Slugs of the host countries. */
+  hosts: readonly string[];
   winner: Participant;
   runnerUp: Participant;
 }

@@ -67,6 +67,8 @@ export interface HallPageCopy {
     mostTitlesCount: string;
     /** Joins participants sharing the record. */
     leadersSeparator: string;
+    /** Editions won by a host; shown when every edition lists its hosts. */
+    hostWins: string;
   };
   mostTitles: {
     id: string;

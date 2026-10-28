@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 
+import { getCountries } from '@/lib/countries';
 import { participantResolver } from '@/lib/editions/participants';
 import type { Edition } from '@/types/edition';
 import type { Hall } from '@/types/hall';
@@ -8,10 +9,16 @@ import type { Hall } from '@/types/hall';
 export async function getEditions(
   hall: Pick<Hall, 'id' | 'category' | 'notHeld'>,
 ): Promise<readonly Edition[]> {
-  const [entries, resolve] = await Promise.all([
+  const [entries, resolve, countries] = await Promise.all([
     getCollection('editions', (entry) => entry.data.hall.id === hall.id),
     participantResolver(hall.category),
+    getCountries(),
   ]);
+  const known = new Set(countries.map((country) => country.slug));
+  const host = (edition: string, id: string) => {
+    if (!known.has(id)) throw new Error(`Edition "${edition}" names an unknown host "${id}"`);
+    return id;
+  };
   const finalist = (id: string, year: number) => {
     try {
       return resolve(id, year);
@@ -36,6 +43,7 @@ export async function getEditions(
       venue: data.venue,
       neutralVenue: data.neutralVenue,
       decidedBy: data.decidedBy,
+      hosts: data.hosts.map((country) => host(id, country.id)),
       winner: finalist(data.winner, data.year),
       runnerUp: finalist(data.runnerUp, data.year),
     }))

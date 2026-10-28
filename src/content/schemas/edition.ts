@@ -43,6 +43,8 @@ export const editionSchema = z
     venue: z.string().min(1).optional(),
     /** A leg of a two-legged final was played on neutral ground, e.g. Madrid in 2018. */
     neutralVenue: z.boolean().default(false),
+    /** Countries that hosted the tournament, e.g. South Korea and Japan in 2002. */
+    hosts: z.array(reference('countries')).default([]),
   })
   .superRefine((edition, ctx) => {
     const fail = (path: string, message: string) =>

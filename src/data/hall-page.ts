@@ -15,6 +15,7 @@ export const hallPageCopy = {
     mostTitles: 'Most titles',
     mostTitlesCount: '{count} titles',
     leadersSeparator: ' & ',
+    hostWins: 'Won by the hosts',
   },
   mostTitles: {
     id: 'most-titles',
