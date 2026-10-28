@@ -1,15 +1,15 @@
 ---
 /**
- * Every champion, oldest first, under a heading per decade. A divider marks
- * the first final played under a new name.
+ * Every champion, oldest first, under a heading per decade when grouped by
+ * decade. A divider marks the first final played under a new name.
  */
 import ChampionCard from '@/components/champions/ChampionCard.astro';
 import { hallPageCopy } from '@/data/hall-page';
 import { fillTemplate } from '@/lib/format/template';
-import type { DecadeGroup } from '@/types/edition';
+import type { ChampionGroup } from '@/types/edition';
 
 interface Props {
-  groups: readonly DecadeGroup[];
+  groups: readonly ChampionGroup[];
 }
 
 const { groups } = Astro.props;
@@ -28,10 +28,12 @@ const headingId = `${champions.id}-heading`;
 
   {groups.map((group) => (
     <div class="mt-10">
-      <h3 class="eyebrow flex items-center gap-3 text-mist-400">
-        {fillTemplate(champions.decade, { decade: group.decade })}
-        <span class="h-px flex-1 bg-gold-400/15" aria-hidden="true" />
-      </h3>
+      {group.decade !== undefined && (
+        <h3 class="eyebrow flex items-center gap-3 text-mist-400">
+          {fillTemplate(champions.decade, { decade: group.decade })}
+          <span class="h-px flex-1 bg-gold-400/15" aria-hidden="true" />
+        </h3>
+      )}
       {group.runs.map((run) => (
         <>
           {run.rename && (

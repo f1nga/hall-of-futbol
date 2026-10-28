@@ -64,6 +64,10 @@ export type HallStatus = (typeof HALL_STATUSES)[number];
 export const PUBLICATIONS = ['coming-soon', 'live'] as const;
 export type Publication = (typeof PUBLICATIONS)[number];
 
+/** How a hall's page lists its champions: under a heading per decade, or in one run. */
+export const CHAMPION_GROUPINGS = ['decade', 'none'] as const;
+export type ChampionGrouping = (typeof CHAMPION_GROUPINGS)[number];
+
 /** A raw entry of the `halls` content collection (one YAML file). */
 export type HallEntry = CollectionEntry<'halls'>;
 

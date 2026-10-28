@@ -26,8 +26,11 @@ export interface EditionRun {
   editions: readonly Edition[];
 }
 
-/** Editions whose final was played in one decade, e.g. 1950. */
-export interface DecadeGroup {
-  decade: number;
+/**
+ * Editions shown together: those whose final was played in one decade,
+ * e.g. 1950, or every edition when the hall is not grouped by decade.
+ */
+export interface ChampionGroup {
+  decade?: number;
   runs: readonly EditionRun[];
 }

@@ -6,7 +6,7 @@ import HallHero from '@/components/hall/HallHero.astro';
 import HallStats from '@/components/hall/HallStats.astro';
 import { categories } from '@/data/categories';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { decadeGroups, getEditions, titleCounts } from '@/lib/editions';
+import { championGroups, getEditions, titleCounts } from '@/lib/editions';
 import { getHalls, hallRenames } from '@/lib/halls';
 import type { Hall } from '@/types/hall';
 
@@ -28,7 +28,7 @@ interface Props {
 const { hall } = Astro.props;
 const editions = await getEditions(hall);
 const counts = titleCounts(editions);
-const groups = decadeGroups(editions, hallRenames(hall));
+const groups = championGroups(editions, hallRenames(hall), hall.grouping);
 ---
 
 <BaseLayout title={hall.name} description={hall.description}>

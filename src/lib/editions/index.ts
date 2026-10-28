@@ -1,3 +1,3 @@
-export { decadeGroups } from '@/lib/editions/decades';
+export { championGroups } from '@/lib/editions/groups';
 export { getEditions } from '@/lib/editions/load';
 export { titleCounts, titleLeaders } from '@/lib/editions/titles';

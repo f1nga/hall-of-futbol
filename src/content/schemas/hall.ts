@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 
 import {
   AWARD_FOCUSES,
+  CHAMPION_GROUPINGS,
   CONFEDERATIONS,
   GENDERS,
   HALL_CATEGORIES,
@@ -55,6 +56,11 @@ export const hallSchema = z
     description: z.string().min(1),
     /** Timeline text for the first final or award. */
     firstAwardedNote: z.string().min(1).optional(),
+    /**
+     * How the page lists champions: by decade, or in one chronological grid
+     * for halls held every few years (two or three per decade).
+     */
+    grouping: z.enum(CHAMPION_GROUPINGS).default('decade'),
     /** Overrides the category icon. */
     icon: z.enum(ICON_NAMES).optional(),
     /** Where the facts above were verified: the governing body first, then a cross-check. */
