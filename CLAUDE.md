@@ -21,18 +21,25 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 - The code mirrors the site: each area of the site has its own component folder, and `src/pages/` mirrors the URL structure.
 - Organize by domain (`components/halls/`, `components/navigation/`…). Only truly generic pieces go in `components/ui/`. The same applies to `lib/` and `types/`.
 - Small files with one responsibility. If a file mixes concerns or grows beyond ~150 lines, split it.
-- One content file per entity (competition, and later edition, player, club). Never one huge data file.
+- One content file per entity (competition, edition, club, player…). Never one huge data file.
 - Adding a competition or a section means adding files, not editing many existing ones. Nothing may assume a fixed number of halls or categories.
 - Before creating a file, follow the pattern of similar existing ones. If none fits, propose one.
 
 ## Halls
 
 - Each hall (competition or award) is one YAML file in `src/content/halls/`, validated by the Zod schema in `src/content.config.ts`. Adding a hall = adding one file. If the schema rejects it, fix the data, don't loosen the schema.
-- URLs: `/{category}/{region?}/{slug}`. Region is the confederation for continental halls, the country for domestic ones, and absent for worldwide ones. A build check fails on duplicate hrefs.
+- URLs: `/{category}/{region?}/{slug}`. Region is the confederation only for continental national-team halls, the country for domestic ones, and absent for everything else (continental club competitions, worldwide halls, awards). A build check fails on duplicate hrefs.
 - Club competition halls go to `/club/<competition>`: the confederation is a field, not a URL segment (domestic club halls keep their country, e.g. `/club/spain/la-liga`).
 - Award halls go to `/awards/<award>` (e.g. `/awards/golden-shoe`, `/awards/ballon-dor`). Awards belong to their organisers, not to a confederation, so they have no `confederation` field; the schema rejects one.
 - `publication: coming-soon | live` controls the badges and links. Publishing a hall page means flipping it to `live`, not editing components.
 - `getHalls()` in `src/lib/halls/` is the only place that reads the collection. Components and pages use it, never `astro:content` directly.
+
+## Clubs & editions
+
+- `clubs` is one collection shared by every competition: one file per club in `src/content/clubs/`, never duplicated per hall.
+- Editions live in `src/content/editions/<hall>/<season>.yaml` and reference their hall and finalists by id.
+- One getter per collection (`getHalls`, `getCountries`, `getClubs`, `getEditions`), each the only reader of its collection and the place for its integrity asserts (unique hrefs, known countries, known clubs).
+- `ClubCrest`, `ChampionCard`, `ChampionGrid` and `MostTitles` are reusable for any hall whose champions are listed by year; don't build hall-specific copies.
 
 ## Conventions
 
@@ -48,9 +55,10 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 - **Never invent football data** (winners, records, stats, dates). If a fact isn't verified, leave it out.
 - **What counts follows the governing body.** Editions, titles and start years follow the official records of the competition's governing body (UEFA, RFEF, The FA, FIGC, DFB, FFF/LFP…). Never fold predecessors or disputed editions into `since` or `formerNames`; a predecessor can become its own hall.
 - **Names and history need two sources.** Former names, their dates and historical context need two independent reputable sources that agree (e.g. Wikipedia and RSSSF). List both in the hall's `sources`. If sources conflict, ask instead of choosing.
-- **No official logos, emblems, trophy photos or player images.** Only original SVGs.
+- **Club crests:** official crest SVGs live in `public/crests/{clubId}.svg` (added manually by the owner; never download or generate them). Missing crests fall back to `ClubCrest`'s initials shield. No trophy photos or player images.
 - **Accessibility:** one `<h1>` per page, logical headings, visible focus states, AA contrast, no horizontal scroll at 360px, respect `prefers-reduced-motion`.
 - **Git:** small Conventional Commits with scope, one concern per commit, every commit builds.
+- **Keep this file current:** when a task introduces a new convention or changes one, update CLAUDE.md in the same branch.
 
 ## Gotchas
 
