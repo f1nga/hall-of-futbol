@@ -29,10 +29,10 @@ const shield = 'M20 1 38 6v16c0 12-8 20-18 25C10 42 2 34 2 22V6Z';
     height="72"
     loading="lazy"
     decoding="async"
-    class:list={['object-contain', className]}
+    class:list={['block object-contain', className]}
   />
 ) : (
-  <svg viewBox="0 0 40 48" role="img" aria-label={alt} class:list={[className]}>
+  <svg viewBox="0 0 40 48" role="img" aria-label={alt} class:list={['block', className]}>
     <path d="M20 1 2 6v16c0 12 8 20 18 25Z" fill={primary} />
     <path d="M20 1 38 6v16c0 12-8 20-18 25Z" fill={secondary} />
     <path d={shield} fill="none" stroke-width="1.5" class="stroke-gold-400/60" />

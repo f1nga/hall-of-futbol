@@ -22,18 +22,22 @@ const result = fillTemplate(championCardCopy.result, {
 <article
   tabindex="0"
   class:list={[
-    'group flex h-full flex-col items-center rounded-2xl border border-gold-400/15 bg-linear-to-b from-ink-850 to-ink-900 px-3 pt-5 pb-4 text-center transition duration-300 ease-out-soft',
+    'group flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-gold-400/15 bg-linear-to-b from-ink-850 to-ink-900 px-3 py-4 text-center transition duration-300 ease-out-soft',
     'hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-glow focus:-translate-y-1 focus:border-gold-400/50 focus:shadow-glow motion-reduce:translate-y-0',
   ]}
 >
-  <div class="grid size-18 shrink-0 place-items-center">
+  <!-- Fixed box: tall or wide crests scale down inside it, never past it -->
+  <div class="flex size-18 shrink-0 items-center justify-center overflow-hidden">
     <ClubCrest club={edition.winner} class="size-full" />
   </div>
-  <p class="mt-4 font-display text-3xl leading-none font-semibold text-ivory-50 tabular-nums">
-    <time datetime={String(edition.year)}>{edition.year}</time>
-  </p>
-  <p class="mt-2 text-sm leading-snug text-balance text-mist-400">{edition.winner.name}</p>
-  <p class="mt-2 text-xs leading-snug text-balance text-mist-500 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus:opacity-100">
-    {result}
-  </p>
+  <div class="flex w-full flex-col items-center gap-1">
+    <p class="font-display text-3xl leading-none font-semibold text-ivory-50 tabular-nums">
+      <time datetime={String(edition.year)}>{edition.year}</time>
+    </p>
+    <p class="text-sm leading-snug text-balance text-mist-400">{edition.winner.name}</p>
+    <!-- Always shown on small screens; from sm up it holds one line and fades in on hover or focus -->
+    <p class="w-full text-xs leading-4 text-balance text-mist-500 transition duration-300 ease-out-soft sm:translate-y-1 sm:truncate sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus:translate-y-0 sm:group-focus:opacity-100">
+      {result}
+    </p>
+  </div>
 </article>
