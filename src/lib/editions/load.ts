@@ -23,6 +23,7 @@ export async function getEditions(hall: HallId): Promise<readonly Edition[]> {
       year: data.year,
       score: data.score,
       venue: data.venue,
+      neutralVenue: data.neutralVenue,
       winner: club(data.winner.id),
       runnerUp: club(data.runnerUp.id),
     }))

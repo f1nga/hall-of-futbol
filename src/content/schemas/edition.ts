@@ -21,8 +21,13 @@ export const editionSchema = z
      * match follows a semicolon: "1–1 a.e.t.; replay 4–0", "2–1, 2–3; playoff 3–0".
      */
     score: z.string().min(1),
-    /** City that hosted the final; for two-legged finals, only that of a deciding match. */
+    /**
+     * City that hosted the final. For two-legged finals, only that of a
+     * deciding match or of a leg moved to neutral ground (`neutralVenue`).
+     */
     venue: z.string().min(1).optional(),
+    /** A leg of a two-legged final was played on neutral ground, e.g. Madrid in 2018. */
+    neutralVenue: z.boolean().default(false),
   })
   .superRefine((edition, ctx) => {
     const fail = (path: string, message: string) =>
@@ -40,8 +45,12 @@ export const editionSchema = z
     if (edition.winner.id === edition.runnerUp.id) fail('runnerUp', 'Runner-up is the winner');
 
     const [legs = '', decider] = edition.score.split(';');
-    const hostedFinal = !legs.includes(',') || decider !== undefined;
+    const twoLegs = legs.includes(',');
+    if (edition.neutralVenue && !twoLegs)
+      fail('neutralVenue', 'Only two-legged finals can have a leg on neutral ground');
+    const hostedFinal = !twoLegs || decider !== undefined || edition.neutralVenue;
     if (hostedFinal && !edition.venue)
-      fail('venue', 'Single-match finals and deciders need a venue');
-    if (!hostedFinal && edition.venue) fail('venue', 'Two-legged finals have no single venue');
+      fail('venue', 'Single-match finals, deciders and neutral legs need a venue');
+    if (!hostedFinal && edition.venue)
+      fail('venue', 'Two-legged finals only have a venue for a decider or a neutral leg');
   });
