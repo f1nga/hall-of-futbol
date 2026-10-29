@@ -1,0 +1,18 @@
+---
+/** One section of a category index grouped by tier: the halls of one tier, two columns from `md`. */
+import IndexSection from '@/components/category/IndexSection.astro';
+import HallTicketList from '@/components/halls/HallTicketList.astro';
+import type { TierGroup } from '@/types/category';
+
+interface Props {
+  group: TierGroup;
+  /** The section's title, e.g. "Major awards". */
+  title: string;
+}
+
+const { group, title } = Astro.props;
+---
+
+<IndexSection id={group.tier} title={title} count={group.count}>
+  <HallTicketList halls={group.halls} columns={2} class="mt-10" />
+</IndexSection>

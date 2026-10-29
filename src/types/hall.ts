@@ -27,8 +27,12 @@ export type HallType = (typeof HALL_TYPES)[number];
 /** Display name of each hall type, e.g. "Super cup". */
 export type HallTypeLabels = Readonly<Record<HallType, string>>;
 
-/** Standing of a competition among its peers, e.g. Champions League vs Europa League. */
-export const HALL_TIERS = ['main', 'secondary'] as const;
+/**
+ * Editorial importance of a hall among those of its category, e.g. the
+ * Champions League (major) vs the Europa League (other). A judgement, not
+ * derived from data.
+ */
+export const HALL_TIERS = ['major', 'other'] as const;
 export type HallTier = (typeof HALL_TIERS)[number];
 
 /** What an individual award recognises. */
@@ -88,6 +92,13 @@ export interface HallRename {
   /** First year in which the new name was in use. */
   firstYear: number;
 }
+
+/** How a hall's name changed over its history, for its page's history line. */
+export type HallHistory =
+  | { kind: 'unchanged' }
+  | { kind: 'renamed'; originalName: string; year: number }
+  /** Back to its name after an interim one, e.g. FIFA Ballon d'Or from 2010 to 2015. */
+  | { kind: 'interlude'; interim: string; from: number; to: number };
 
 /** A hall ready to render: its data plus a resolved slug, href and icon. */
 export interface Hall extends Omit<HallData, 'slug' | 'icon'> {

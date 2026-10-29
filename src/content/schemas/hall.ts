@@ -108,7 +108,8 @@ export const hallSchema = z
     if (isAward !== (hall.type === 'award'))
       fail('type', 'Individual awards, and only they, use type "award"');
     if (hall.focus && !isAward) fail('focus', 'Only individual awards have a focus');
-    if (hall.tier && isAward) fail('tier', 'Individual awards have no tier');
+    // The awards index groups by tier, so every award needs one
+    if (isAward && !hall.tier) fail('tier', 'Individual awards need a tier');
 
     if ((hall.status === 'defunct') !== (hall.endYear !== undefined))
       fail('endYear', 'Defunct halls, and only they, have an end year');

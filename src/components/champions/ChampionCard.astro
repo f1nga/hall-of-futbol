@@ -6,10 +6,10 @@
 import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
 import { championCardCopy } from '@/data/champion-card';
 import { fillTemplate } from '@/lib/format/template';
-import type { Edition } from '@/types/edition';
+import type { MatchEdition } from '@/types/edition';
 
 interface Props {
-  edition: Edition;
+  edition: MatchEdition;
 }
 
 const { edition } = Astro.props;

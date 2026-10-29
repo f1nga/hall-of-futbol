@@ -1,38 +1,41 @@
 ---
 /**
- * Every champion, oldest first, under a heading per decade when grouped by
- * decade. Years the hall was not held keep their place, dimmed. A divider
- * marks the first final played under a new name.
+ * Every champion or award winner, oldest first, under a heading per decade
+ * when grouped by decade. Years the hall was not held keep their place,
+ * dimmed. A divider marks the first edition under a new name.
  */
+import AwardCard from '@/components/champions/AwardCard.astro';
 import ChampionCard from '@/components/champions/ChampionCard.astro';
 import NotHeldCard from '@/components/champions/NotHeldCard.astro';
 import { hallPageCopy } from '@/data/hall-page';
 import { fillTemplate } from '@/lib/format/template';
-import type { ChampionGroup } from '@/types/edition';
+import type { ChampionGroup, EditionKind } from '@/types/edition';
 
 interface Props {
   groups: readonly ChampionGroup[];
+  kind: EditionKind;
 }
 
-const { groups } = Astro.props;
-const { champions } = hallPageCopy;
-const headingId = `${champions.id}-heading`;
+const { groups, kind } = Astro.props;
+const { chronology } = hallPageCopy;
+const wording = hallPageCopy.wording[kind];
+const headingId = `${wording.list.id}-heading`;
 ---
 
 <section
-  id={champions.id}
+  id={wording.list.id}
   aria-labelledby={headingId}
   class="container-page pt-14 pb-(--spacing-section) sm:pt-18"
 >
   <h2 id={headingId} class="font-display text-display-md font-medium text-ivory-50">
-    {champions.title}
+    {wording.list.title}
   </h2>
 
   {groups.map((group) => (
     <div class="mt-10">
       {group.decade !== undefined && (
         <h3 class="eyebrow flex items-center gap-3 text-mist-400">
-          {fillTemplate(champions.decade, { decade: group.decade })}
+          {fillTemplate(chronology.decade, { decade: group.decade })}
           <span class="h-px flex-1 bg-gold-400/15" aria-hidden="true" />
         </h3>
       )}
@@ -41,17 +44,23 @@ const headingId = `${champions.id}-heading`;
           {run.rename && (
             <p class="mt-8 flex items-center gap-4 text-center text-xs font-medium tracking-wide text-gold-300">
               <span class="rule-gold flex-1" aria-hidden="true" />
-              {fillTemplate(champions.rename, { from: run.rename.from, to: run.rename.to })}
+              {fillTemplate(chronology.rename, { from: run.rename.from, to: run.rename.to })}
               <span class="rule-gold flex-1" aria-hidden="true" />
             </p>
           )}
           <ol class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
             {run.slots.map((slot) => (
               <li>
-                {slot.kind === 'edition' ? (
-                  <ChampionCard edition={slot.edition} />
+                {slot.kind === 'not-held' ? (
+                  <NotHeldCard
+                    gap={slot}
+                    label={kind === 'award' ? slot.season : String(slot.year)}
+                    text={wording.notHeld}
+                  />
+                ) : slot.edition.kind === 'award' ? (
+                  <AwardCard edition={slot.edition} />
                 ) : (
-                  <NotHeldCard gap={slot} />
+                  <ChampionCard edition={slot.edition} />
                 )}
               </li>
             ))}

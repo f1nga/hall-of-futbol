@@ -1,0 +1,17 @@
+---
+/** An award winner's club: a small crest (or initials shield) and the name, cut with "…". */
+import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
+import type { Participant } from '@/types/participant';
+
+interface Props {
+  club: Participant;
+  class?: string;
+}
+
+const { club, class: className } = Astro.props;
+---
+
+<p class:list={['flex min-w-0 items-center gap-1.5 text-xs leading-4 text-mist-500', className]}>
+  <ParticipantBadge participant={club} class="size-4 shrink-0" />
+  <span class="truncate">{club.name}</span>
+</p>

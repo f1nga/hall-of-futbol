@@ -6,12 +6,14 @@
  */
 import CategoryIndexHeader from '@/components/category/CategoryIndexHeader.astro';
 import ScopeSection from '@/components/category/ScopeSection.astro';
+import TierSection from '@/components/category/TierSection.astro';
 import { categories } from '@/data/categories';
 import { categoryIndexCopy } from '@/data/category-index';
 import { confederations } from '@/data/confederations';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCountries } from '@/lib/countries';
-import { getHalls, groupByScope, liveCategories } from '@/lib/halls';
+import { getHalls, groupByScope, groupByTier, liveCategories } from '@/lib/halls';
+import type { IndexSectionLink } from '@/types/category';
 import type { Hall, HallCategory } from '@/types/hall';
 
 export async function getStaticPaths() {
@@ -30,15 +32,33 @@ interface Props {
 const { category, halls } = Astro.props;
 const meta = categories[category];
 const intro = categoryIndexCopy.intros[category];
-const groups = groupByScope(halls, categoryIndexCopy.scopeOrder, {
-  countries: await getCountries(),
-  confederations,
-});
+// Each category is divided by scope or by tier, as its copy says
+const grouping = categoryIndexCopy.grouping[category];
+const tierGroups = grouping.by === 'tier' ? groupByTier(halls) : [];
+const scopeGroups =
+  grouping.by === 'scope'
+    ? groupByScope(halls, categoryIndexCopy.scopeOrder, {
+        countries: await getCountries(),
+        confederations,
+      })
+    : [];
+const links: IndexSectionLink[] =
+  grouping.by === 'tier'
+    ? tierGroups.map((group) => ({
+        id: group.tier,
+        title: grouping.titles[group.tier],
+        count: group.count,
+      }))
+    : scopeGroups.map((group) => ({
+        id: group.scope,
+        title: categoryIndexCopy.scopeTitles[group.scope],
+        count: group.count,
+      }));
 ---
 
 <BaseLayout title={meta.label} description={intro.description}>
-  <CategoryIndexHeader title={meta.label} intro={intro} groups={groups} />
-  {groups.map((group) => (
-    <ScopeSection group={group} />
-  ))}
+  <CategoryIndexHeader title={meta.label} intro={intro} links={links} />
+  {grouping.by === 'tier'
+    ? tierGroups.map((group) => <TierSection group={group} title={grouping.titles[group.tier]} />)
+    : scopeGroups.map((group) => <ScopeSection group={group} />)}
 </BaseLayout>

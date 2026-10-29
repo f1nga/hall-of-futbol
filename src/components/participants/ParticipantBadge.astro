@@ -1,8 +1,9 @@
 ---
 /**
  * A participant's badge: a club's crest from `public/crests/{id}.svg` or a
- * national team's flag from `public/flags/{id}.svg`. Until that file exists,
- * an original shield with the participant's initials stands in.
+ * national team's flag from `public/flags/{id}.svg`; a player carries their
+ * nation's flag. Until that file exists, an original shield with the
+ * initials of the badge's owner stands in.
  */
 import InitialsShield from '@/components/participants/InitialsShield.astro';
 import { participantBadgeCopy } from '@/data/participant-badge';
@@ -16,7 +17,8 @@ interface Props {
 }
 
 const { participant, class: className } = Astro.props;
-const { badge, name } = participant;
+const { badge } = participant;
+const name = badge.owner ?? participant.name;
 const alt = fillTemplate(
   badge.kind === 'flag' ? participantBadgeCopy.flagAlt : participantBadgeCopy.crestAlt,
   { name },

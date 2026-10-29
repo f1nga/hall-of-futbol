@@ -6,6 +6,7 @@ import { countrySchema } from '@/content/schemas/country';
 import { editionSchema } from '@/content/schemas/edition';
 import { hallSchema } from '@/content/schemas/hall';
 import { nationalTeamSchema } from '@/content/schemas/national-team';
+import { playerSchema } from '@/content/schemas/player';
 
 const halls = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/halls' }),
@@ -27,9 +28,14 @@ const nationalTeams = defineCollection({
   schema: nationalTeamSchema,
 });
 
+const players = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/players' }),
+  schema: playerSchema,
+});
+
 const editions = defineCollection({
   loader: glob({ pattern: '*/*.yaml', base: './src/content/editions' }),
   schema: editionSchema,
 });
 
-export const collections = { halls, countries, clubs, nationalTeams, editions };
+export const collections = { halls, countries, clubs, nationalTeams, players, editions };
