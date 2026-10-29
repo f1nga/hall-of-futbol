@@ -164,6 +164,8 @@ National-team flags in `public/flags/` are the 4:3 SVGs of [flag-icons](https://
 >
 > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+The flags of the Soviet Union and of the SFR Yugoslavia (1946–1992), which `flag-icons` does not have, come from Wikimedia Commons ("Flag of the Soviet Union.svg" and "Flag of Yugoslavia (1946-1992).svg"). Both are in the public domain; they were adapted to 4:3 and optimised with SVGO.
+
 ## Conventions
 
 The short version lives in [`CLAUDE.md`](CLAUDE.md). Key points:
