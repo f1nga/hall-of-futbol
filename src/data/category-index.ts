@@ -22,6 +22,16 @@ export const categoryIndexCopy = {
         'Every individual honour in the archive, from the game’s worldwide awards to those of each continent.',
     },
   },
+  grouping: {
+    club: { by: 'scope' },
+    'national-team': { by: 'scope' },
+    'individual-award': { by: 'tier', titles: { major: 'Major awards', other: 'Other awards' } },
+  },
+  ticketSubtitle: {
+    club: 'type',
+    'national-team': 'type',
+    'individual-award': 'scope',
+  },
   jumpNavLabel: 'Sections',
   scopeOrder: ['worldwide', 'continental', 'domestic'],
   scopeTitles: {

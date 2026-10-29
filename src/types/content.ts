@@ -3,7 +3,7 @@
  * `satisfies` one of these.
  */
 import type { EditionKind } from '@/types/edition';
-import type { HallCategory, HallScope } from '@/types/hall';
+import type { HallCategory, HallScope, HallTier } from '@/types/hall';
 
 export interface Cta {
   label: string;
@@ -107,6 +107,17 @@ export interface HallPageCopy {
   wording: Readonly<Record<EditionKind, HallWordingCopy>>;
 }
 
+/** How a category's index is divided into sections. */
+export type IndexGrouping =
+  | { by: 'scope' }
+  | {
+      by: 'tier';
+      /** Title of each section, e.g. "Major awards". */ titles: Readonly<Record<HallTier, string>>;
+    };
+
+/** What a hall's ticket says under its name: its type, or its scope when the grouping hides it. */
+export type TicketSubtitle = 'type' | 'scope';
+
 /** The club competitions index; its title is the category label. */
 export interface CategoryIntroCopy {
   eyebrow: string;
@@ -116,6 +127,10 @@ export interface CategoryIntroCopy {
 /** Every category index; each page's title is its category label. */
 export interface CategoryIndexCopy {
   intros: Readonly<Record<HallCategory, CategoryIntroCopy>>;
+  /** How each category's index is divided: by scope, or by tier with its own titles. */
+  grouping: Readonly<Record<HallCategory, IndexGrouping>>;
+  /** Under each hall's name in the index; tier-grouped categories show the scope. */
+  ticketSubtitle: Readonly<Record<HallCategory, TicketSubtitle>>;
   /** Accessible name of the jump links to each section. */
   jumpNavLabel: string;
   /** Sections in display order, one per scope. */
