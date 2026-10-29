@@ -19,11 +19,11 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | `/`                        | Home                                               | ✅ Live     |
 | `/halls`                   | Index of every hall                                | Coming soon |
 | `/club`, `/national-teams` | Category indexes: worldwide, continental, domestic | ✅ Live     |
-| `/awards`                  | Category index                                     | Coming soon |
+| `/awards`                  | Category index                                     | ✅ Live     |
 | `/club/{slug}`             | `/club/champions-league`                           | ✅ Live     |
 | `/club/{country}/{slug}`   | `/club/spain/la-liga`                              | Coming soon |
 | `/national-teams/{slug}`   | `/national-teams/world-cup`                        | ✅ Live     |
-| `/awards/{slug}`           | `/awards/ballon-dor`, `/awards/golden-shoe`        | Coming soon |
+| `/awards/{slug}`           | `/awards/ballon-dor`, `/awards/golden-shoe`        | ✅ Live     |
 
 Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. A category gets its index (`src/pages/[category]/index.astro`), and loses its "Coming soon" badge in the navigation, once it has a live hall. Links to pages that don't exist yet resolve to the on-brand 404 page.
 
@@ -104,13 +104,15 @@ Optional fields: `slug` (defaults to the file name and only needs to be unique w
 
 Each country is one file in `src/content/countries/` (`name` and `confederation`); its file name is the URL segment of its domestic halls. Confederation labels, order and publication live in `src/data/confederations.ts`. A confederation marked `coming-soon` shows a "more competitions" note on the index.
 
-### Clubs, national teams, editions and hall pages
+### Clubs, national teams, players, editions and hall pages
 
 Each club is one file in `src/content/clubs/` (`name`, `country` and two `colors`). Its crest is `public/crests/{id}.svg` (original artwork only); until that file exists, an original shield in the club's colours with its initials is drawn instead.
 
 Each national team is one file in `src/content/national-teams/` (`name`, `country` and optional `historicalNames` with `sources`), e.g. Germany played as West Germany from 1950 to 1990. Its flag is `public/flags/{id}.svg` (see Credits), with the same initials shield as fallback.
 
 Each edition is one file in `src/content/editions/{hall}/{season}.yaml` (`hall`, `season`, `year`, `winner`, `runnerUp`, `score`, `venue`, plus optional `hosts`, `neutralVenue` and `decidedBy: final-round`). Finalists are club ids in club halls and national-team ids in national-team halls; the wrong kind or a typo fails the build.
+
+Each player is one file in `src/content/players/` with only a `name`, the common name of their English Wikipedia article. Award editions have no final: they list `winners` instead, each with a `player`, the `club` of the moment and the `nation` the sources give for that edition (plus `goals`, and `points` where the award ranks by them). A shared award lists several winners.
 
 Every hall with `publication: live` gets a page at its href (`src/pages/[category]/[...hall].astro`) with key figures, the participants with the most titles and every champion, by decade or (with `grouping: none`) in one grid, with the hall's `notHeld` years in place. All of it is derived from its editions.
 
@@ -119,7 +121,7 @@ Every hall with `publication: live` gets a page at its href (`src/pages/[categor
 ```text
 src/
 ├── components/
-│   ├── champions/    # ChampionCard, ChampionGrid, MostTitles (hall pages)
+│   ├── champions/    # ChampionCard, AwardCard, ChampionGrid, MostTitles (hall pages)
 │   ├── category/     # category index sections (header, scope, region)
 │   ├── hall/         # hall page header and key figures
 │   ├── halls/        # HallCard, HallGrid, HallTicketRow, HallTicketList (reusable)
@@ -135,11 +137,12 @@ src/
 │   ├── editions/     # one YAML file per edition, by hall
 │   ├── halls/        # one YAML file per hall
 │   ├── national-teams/ # one YAML file per national team
+│   ├── players/      # one YAML file per player
 │   └── schemas/      # Zod schemas for the collections
 ├── content.config.ts # collection definitions
 ├── data/             # data only: categories, confederations, navigation, page copy
 ├── layouts/          # BaseLayout (head, SEO meta, header/footer)
-├── lib/              # pure, typed helpers by domain (halls/, editions/, clubs/, national-teams/, participants/, countries/, navigation/, format/, layout/)
+├── lib/              # pure, typed helpers by domain (halls/, editions/, clubs/, national-teams/, players/, participants/, countries/, navigation/, format/, layout/)
 ├── pages/            # mirrors the URL structure
 ├── styles/global.css # Tailwind import and design tokens
 └── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
