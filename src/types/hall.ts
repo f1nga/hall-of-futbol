@@ -89,6 +89,13 @@ export interface HallRename {
   firstYear: number;
 }
 
+/** How a hall's name changed over its history, for its page's history line. */
+export type HallHistory =
+  | { kind: 'unchanged' }
+  | { kind: 'renamed'; originalName: string; year: number }
+  /** Back to its name after an interim one, e.g. FIFA Ballon d'Or from 2010 to 2015. */
+  | { kind: 'interlude'; interim: string; from: number; to: number };
+
 /** A hall ready to render: its data plus a resolved slug, href and icon. */
 export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
   id: HallId;
