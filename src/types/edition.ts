@@ -17,16 +17,41 @@ export type EditionKind = (typeof EDITION_KINDS)[number];
 /** A raw entry of the `editions` content collection (one YAML file). */
 export type EditionEntry = CollectionEntry<'editions'>;
 
-/** An edition ready to render, with its finalists resolved to participants. */
-export interface Edition extends Readonly<
-  Omit<EditionEntry['data'], 'hall' | 'winner' | 'runnerUp' | 'hosts'>
+type EditionData = EditionEntry['data'];
+export type AwardEditionData = Extract<EditionData, { winners: unknown }>;
+export type MatchEditionData = Exclude<EditionData, AwardEditionData>;
+
+/** An edition decided by a final, with its finalists resolved to participants. */
+export interface MatchEdition extends Readonly<
+  Omit<MatchEditionData, 'hall' | 'winner' | 'runnerUp' | 'hosts'>
 > {
+  kind: 'match';
   id: EditionEntry['id'];
   /** Slugs of the host countries. */
   hosts: readonly string[];
   winner: Participant;
   runnerUp: Participant;
 }
+
+/** One winner of an award edition, with player, club and nation resolved. */
+export interface AwardWinner {
+  /** Under the flag of `nation`. */
+  player: Participant;
+  club: Participant;
+  /** As named in that edition's year, e.g. West Germany in 1970. */
+  nation: Participant;
+  goals?: number;
+  points?: number;
+}
+
+/** An edition of an individual award: one winner, or several when it was shared. */
+export interface AwardEdition extends Readonly<Omit<AwardEditionData, 'hall' | 'winners'>> {
+  kind: 'award';
+  id: EditionEntry['id'];
+  winners: readonly AwardWinner[];
+}
+
+export type Edition = MatchEdition | AwardEdition;
 
 export interface TitleCount {
   participant: Participant;
@@ -44,7 +69,7 @@ export interface EditionRun {
 }
 
 /**
- * Slots shown together: those whose final was played in one decade,
+ * Slots shown together: those whose final or award fell in one decade,
  * e.g. 1950, or every edition when the hall is not grouped by decade.
  */
 export interface ChampionGroup {

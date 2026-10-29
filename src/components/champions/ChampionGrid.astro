@@ -51,7 +51,7 @@ const headingId = `${wording.list.id}-heading`;
             {run.slots.map((slot) => (
               <li>
                 {slot.kind === 'edition' ? (
-                  <ChampionCard edition={slot.edition} />
+                  slot.edition.kind === 'match' && <ChampionCard edition={slot.edition} />
                 ) : (
                   <NotHeldCard gap={slot} label={String(slot.year)} text={wording.notHeld} />
                 )}
