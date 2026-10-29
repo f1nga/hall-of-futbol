@@ -19,7 +19,7 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | `/`                        | Home                                               | ✅ Live     |
 | `/halls`                   | Index of every hall                                | Coming soon |
 | `/club`, `/national-teams` | Category indexes: worldwide, continental, domestic | ✅ Live     |
-| `/awards`                  | Category index                                     | ✅ Live     |
+| `/awards`                  | Category index: major and other awards             | ✅ Live     |
 | `/club/{slug}`             | `/club/champions-league`                           | ✅ Live     |
 | `/club/{country}/{slug}`   | `/club/spain/la-liga`                              | Coming soon |
 | `/national-teams/{slug}`   | `/national-teams/world-cup`                        | ✅ Live     |
@@ -96,7 +96,7 @@ featured: false
 order: 2 # position within its category
 ```
 
-Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier`, `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental competition without a confederation or an award with one.
+Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier` (`major` or `other`, the hall's editorial importance; required on awards, whose index is grouped by it), `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental competition without a confederation or an award with one.
 
 **Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet. What counts (editions, start years) follows the governing body's official records; former names and their dates need two independent reputable sources, both listed in `sources`. See `CLAUDE.md`.
 
