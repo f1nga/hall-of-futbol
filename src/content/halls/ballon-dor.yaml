@@ -3,6 +3,7 @@ shortName: Ballon d’Or
 category: individual-award
 scope: worldwide
 type: award
+tier: major
 focus: overall
 gender: men
 since: 1956
