@@ -1,0 +1,28 @@
+name: UEFA Men’s Player of the Year
+shortName: UEFA Player of the Year
+category: individual-award
+scope: continental
+type: award
+tier: major
+focus: overall
+gender: men
+since: 2010
+firstEdition: '2010–11'
+firstAwardedYear: 2011
+status: defunct
+endYear: 2023
+formerNames:
+  - name: UEFA Best Player in Europe
+    shortName: Best Player in Europe
+    until: 2016
+description: UEFA’s award for the best player of the season in Europe, given from 2011 to 2023.
+icon: ball
+sources:
+  - https://www.uefa.com/news-media/news/0252-0cdc3994eacb-83185ef30800-1000--history-and-procedure/
+  - https://www.uefa.com/uefachampionsleague/news/0262-1081df1ad49c-10605b589d53-1000--robert-lewandowski-wins-uefa-men-s-player-of-the-year-award/
+  - https://www.uefa.com/uefachampionsleague/news/0284-18de529caef8-f362cf4716f7-1000--erling-haaland-wins-uefa-men-s-player-of-the-year-award/
+  - https://www.reuters.com/sports/soccer/uefa-co-organise-ballon-dor-2024-2023-11-03/
+  - https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award
+publication: coming-soon
+featured: false
+order: 3
