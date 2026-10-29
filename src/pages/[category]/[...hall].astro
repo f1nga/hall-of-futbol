@@ -35,11 +35,7 @@ const { hall } = Astro.props;
 const editions = await getEditions(hall);
 const kind = editionKind(hall.category);
 const counts = titleCounts(editions);
-const groups = championGroups(
-  championSlots(editions, hall.notHeld),
-  hallRenames(hall),
-  hall.grouping,
-);
+const groups = championGroups(championSlots(editions, hall), hallRenames(hall), hall.grouping);
 ---
 
 <BaseLayout title={hall.name} description={hall.description}>

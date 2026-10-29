@@ -51,14 +51,16 @@ const headingId = `${wording.list.id}-heading`;
           <ol class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
             {run.slots.map((slot) => (
               <li>
-                {slot.kind === 'edition' ? (
-                  slot.edition.kind === 'award' ? (
-                    <AwardCard edition={slot.edition} />
-                  ) : (
-                    <ChampionCard edition={slot.edition} />
-                  )
+                {slot.kind === 'not-held' ? (
+                  <NotHeldCard
+                    gap={slot}
+                    label={kind === 'award' ? slot.season : String(slot.year)}
+                    text={wording.notHeld}
+                  />
+                ) : slot.edition.kind === 'award' ? (
+                  <AwardCard edition={slot.edition} />
                 ) : (
-                  <NotHeldCard gap={slot} label={String(slot.year)} text={wording.notHeld} />
+                  <ChampionCard edition={slot.edition} />
                 )}
               </li>
             ))}

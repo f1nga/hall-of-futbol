@@ -58,9 +58,11 @@ export interface TitleCount {
   titles: number;
 }
 
+/** A year a hall was not held, with the season it would have been. */
+export type NotHeldSlot = { kind: 'not-held'; season: string } & NotHeld;
+
 /** One place in a hall's chronology: an edition, or a year it was not held. */
-export type ChampionSlot =
-  { kind: 'edition'; year: number; edition: Edition } | ({ kind: 'not-held' } & NotHeld);
+export type ChampionSlot = { kind: 'edition'; year: number; edition: Edition } | NotHeldSlot;
 
 /** Consecutive slots under one name; `rename` marks the first under a new one. */
 export interface EditionRun {
