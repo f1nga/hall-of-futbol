@@ -27,8 +27,12 @@ export type HallType = (typeof HALL_TYPES)[number];
 /** Display name of each hall type, e.g. "Super cup". */
 export type HallTypeLabels = Readonly<Record<HallType, string>>;
 
-/** Standing of a competition among its peers, e.g. Champions League vs Europa League. */
-export const HALL_TIERS = ['main', 'secondary'] as const;
+/**
+ * Editorial importance of a hall among those of its category, e.g. the
+ * Champions League (major) vs the Europa League (other). A judgement, not
+ * derived from data.
+ */
+export const HALL_TIERS = ['major', 'other'] as const;
 export type HallTier = (typeof HALL_TIERS)[number];
 
 /** What an individual award recognises. */
