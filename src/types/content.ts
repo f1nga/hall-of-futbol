@@ -51,6 +51,16 @@ export interface ChampionCardCopy {
   resultFinalRound: string;
 }
 
+/** Figures on an award winner's card, e.g. "36 goals · 72 pts". */
+export interface AwardCardCopy {
+  /** `{count}` placeholder. */
+  goals: { one: string; other: string };
+  /** `{points}` placeholder. */
+  points: string;
+  /** Between goals and points. */
+  separator: string;
+}
+
 /** The words of a hall's page that depend on whether it lists finals or awards. */
 export interface HallWordingCopy {
   /** History line of a hall that kept its name; `{firstEdition}`. */

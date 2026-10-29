@@ -1,0 +1,68 @@
+---
+/**
+ * One award edition: the winner's flag, the season, the player and, under
+ * them, their club. A shared award lists every winner in one card, compact.
+ * When the award has figures (goals, points), hover or focus lifts the card
+ * and reveals them; they are always shown on small screens.
+ */
+import AwardWinnerRow from '@/components/champions/AwardWinnerRow.astro';
+import ClubLine from '@/components/champions/ClubLine.astro';
+import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
+import { awardCardCopy } from '@/data/award-card';
+import { figuresLine } from '@/lib/editions';
+import type { AwardEdition } from '@/types/edition';
+
+interface Props {
+  edition: AwardEdition;
+}
+
+const { edition } = Astro.props;
+const [first, ...others] = edition.winners;
+// A shared award is a tie: its winners have the same figures
+const figures = first && figuresLine(first, awardCardCopy);
+---
+
+<article
+  tabindex={figures ? 0 : undefined}
+  class:list={[
+    'group flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-gold-400/15 bg-linear-to-b from-ink-850 to-ink-900 px-3 py-4 text-center transition duration-300 ease-out-soft',
+    figures &&
+      'hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-glow focus:-translate-y-1 focus:border-gold-400/50 focus:shadow-glow motion-reduce:translate-y-0',
+  ]}
+>
+  {others.length === 0 && first && (
+    <div class="flex h-12 w-16 shrink-0 items-center justify-center">
+      <ParticipantBadge participant={first.nation} class="size-full" />
+    </div>
+  )}
+  <div class="flex w-full min-w-0 flex-col items-center gap-1">
+    <p
+      class:list={[
+        'font-display leading-none font-semibold whitespace-nowrap text-ivory-50 tabular-nums',
+        edition.season.length > 4 ? 'text-2xl' : 'text-3xl',
+      ]}
+    >
+      <time datetime={String(edition.year)}>{edition.season}</time>
+    </p>
+    {others.length === 0 && first ? (
+      <>
+        <p class="w-full truncate text-sm leading-snug text-mist-300">{first.player.name}</p>
+        <ClubLine club={first.club} class="max-w-full justify-center" />
+      </>
+    ) : (
+      <ul class="mt-2 flex w-full flex-col gap-2.5">
+        {edition.winners.map((winner) => (
+          <li>
+            <AwardWinnerRow winner={winner} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {/* Always shown on small screens; from sm up it holds one line and fades in on hover or focus */}
+    {figures && (
+      <p class="mt-1 w-full text-xs leading-4 text-balance text-mist-500 transition duration-300 ease-out-soft sm:translate-y-1 sm:truncate sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus:translate-y-0 sm:group-focus:opacity-100">
+        {figures}
+      </p>
+    )}
+  </div>
+</article>

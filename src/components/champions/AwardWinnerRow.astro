@@ -1,0 +1,22 @@
+---
+/** One winner of a shared award, compact: flag beside the player's name, club below. */
+import ClubLine from '@/components/champions/ClubLine.astro';
+import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
+import type { AwardWinner } from '@/types/edition';
+
+interface Props {
+  winner: AwardWinner;
+}
+
+const { winner } = Astro.props;
+---
+
+<div class="flex min-w-0 items-center gap-2 text-left">
+  <span class="flex h-6 w-8 shrink-0 items-center justify-center">
+    <ParticipantBadge participant={winner.nation} class="size-full" />
+  </span>
+  <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <p class="truncate text-sm leading-snug text-mist-300">{winner.player.name}</p>
+    <ClubLine club={winner.club} />
+  </div>
+</div>
