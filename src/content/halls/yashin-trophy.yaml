@@ -1,0 +1,20 @@
+name: Yashin Trophy
+shortName: Yashin Trophy
+category: individual-award
+scope: worldwide
+type: award
+tier: other
+focus: goalkeeper
+gender: men
+since: 2019
+firstEdition: '2019'
+firstAwardedYear: 2019
+status: active
+description: France Football’s award for the best goalkeeper in the world, named after Lev Yashin.
+sources:
+  - https://www.francefootball.fr/news/Trophee-yachine-drogba-identite-on-vous-detaille-les-nouveautes-du-ballon-d-or-france-football/1060665
+  - https://www.reuters.com/article/sports/france-football-creates-keeper-award-named-after-yashin-idUSKBN1W41MD/
+  - https://en.wikipedia.org/wiki/Yashin_Trophy
+publication: coming-soon
+featured: false
+order: 7

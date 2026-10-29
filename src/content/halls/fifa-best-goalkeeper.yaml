@@ -1,0 +1,20 @@
+name: The Best FIFA Men’s Goalkeeper
+shortName: The Best Goalkeeper
+category: individual-award
+scope: worldwide
+type: award
+tier: other
+focus: goalkeeper
+gender: men
+since: 2017
+firstEdition: '2017'
+firstAwardedYear: 2017
+status: active
+description: FIFA’s award for the men’s goalkeeper of the year, first given in 2017.
+sources:
+  - https://inside.fifa.com/media-releases/cristiano-ronaldo-and-lieke-martens-cap-dream-season-at-the-best-fifa--2916955
+  - https://inside.fifa.com/news/the-best-the-holders
+  - https://en.wikipedia.org/wiki/The_Best_FIFA_Goalkeeper
+publication: coming-soon
+featured: false
+order: 8

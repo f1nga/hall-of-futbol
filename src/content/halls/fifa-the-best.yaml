@@ -1,0 +1,27 @@
+name: The Best FIFA Men’s Player
+shortName: The Best
+category: individual-award
+scope: worldwide
+type: award
+tier: major
+focus: overall
+gender: men
+since: 1991
+firstEdition: '1991'
+firstAwardedYear: 1991
+status: active
+formerNames:
+  - name: FIFA World Player of the Year
+    until: 2009
+  - name: FIFA Ballon d’Or
+    until: 2015
+description: FIFA’s award for the men’s player of the year, first given in 1991 as the FIFA World Player of the Year.
+icon: ball
+sources:
+  - https://inside.fifa.com/news/from-world-player-of-the-year-to-the-best-30-years-of-history
+  - https://inside.fifa.com/en/news/the-best-fifa-mens-player-in-stats
+  - https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player
+  - https://www.rsssf.org/miscellaneous/fifa-awards.html
+publication: coming-soon
+featured: false
+order: 2

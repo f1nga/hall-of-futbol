@@ -1,0 +1,19 @@
+name: FIFA Puskás Award
+shortName: Puskás Award
+category: individual-award
+scope: worldwide
+type: award
+tier: other
+gender: men
+since: 2009
+firstEdition: '2009'
+firstAwardedYear: 2009
+status: active
+description: FIFA’s award for the most beautiful goal of the year, named after Ferenc Puskás.
+sources:
+  - https://web.archive.org/web/20091224123407/http:/www.fifa.com/classicfootball/awards/gala/news/newsid=1151399.html
+  - https://www.fifa.com/en/the-best-fifa-football-awards/articles/best-fifa-football-awards-winners-men-women-puskas
+  - https://en.wikipedia.org/wiki/FIFA_Pusk%C3%A1s_Award
+publication: coming-soon
+featured: false
+order: 9

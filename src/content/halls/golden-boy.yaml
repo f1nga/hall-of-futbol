@@ -1,0 +1,20 @@
+name: Golden Boy
+shortName: Golden Boy
+category: individual-award
+scope: continental
+type: award
+tier: other
+focus: young-player
+gender: men
+since: 2003
+firstEdition: '2003'
+firstAwardedYear: 2003
+status: active
+description: Tuttosport’s award for the best player under 21 in Europe’s top leagues.
+sources:
+  - https://www.europeangoldenboy.com/history/
+  - https://www.tuttosport.com/news/calcio/golden-boy/2018/12/17-51193116/golden_boy_inizi_van_der_vaart_e_arriv_messi_
+  - https://en.wikipedia.org/wiki/Golden_Boy_(award)
+publication: coming-soon
+featured: false
+order: 5

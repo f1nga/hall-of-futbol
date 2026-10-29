@@ -1,0 +1,20 @@
+name: Kopa Trophy
+shortName: Kopa Trophy
+category: individual-award
+scope: worldwide
+type: award
+tier: other
+focus: young-player
+gender: men
+since: 2018
+firstEdition: '2018'
+firstAwardedYear: 2018
+status: active
+description: France Football’s award for the best player under 21 in the world, named after Raymond Kopa.
+sources:
+  - https://www.francefootball.fr/news/Le-trophee-kopa-nouveau-prix-de-la-famille-ballon-d-or-qui-recompensera-le-meilleur-jeune-de-moins-de-21-ans/943137
+  - https://www.francefootball.fr/news/Kylian-mbappe-est-le-vainqueur-du-premier-trophee-kopa/964949
+  - https://en.wikipedia.org/wiki/Kopa_Trophy
+publication: coming-soon
+featured: false
+order: 6
