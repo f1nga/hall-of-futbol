@@ -2,6 +2,7 @@
  * Shapes of the editorial copy in `src/data/`. Every exported data object
  * `satisfies` one of these.
  */
+import type { EditionKind } from '@/types/edition';
 import type { HallCategory, HallScope } from '@/types/hall';
 
 export interface Cta {
@@ -50,21 +51,33 @@ export interface ChampionCardCopy {
   resultFinalRound: string;
 }
 
-/** A hall's own page. Names, years and records come from the collections. */
-export interface HallPageCopy {
-  /** History line of a renamed hall; `{firstEdition}`, `{originalName}`, `{name}`, `{year}`. */
-  historyRenamed: string;
+/** The words of a hall's page that depend on whether it lists finals or awards. */
+export interface HallWordingCopy {
   /** History line of a hall that kept its name; `{firstEdition}`. */
   history: string;
+  /** History line of a renamed hall; `{firstEdition}`, `{originalName}`, `{name}`, `{year}`. */
+  historyRenamed: string;
+  /** History line of a hall that went back to its name; `{firstEdition}`, `{interim}`, `{from}`, `{to}`. */
+  historyInterlude: string;
+  /** Key figure: how many different participants won it. */
+  winners: string;
+  /** Key figure and section title of the record holders. */
+  mostTitles: string;
+  /** Under the record holder and after each listed participant; `{count}` placeholder. */
+  titlesCount: string;
+  /** The section listing every edition. */
+  list: { id: string; title: string };
+  /** On the card of a year with no edition. */
+  notHeld: string;
+}
+
+/** A hall's own page. Names, years and records come from the collections. */
+export interface HallPageCopy {
   /** Accessible name of the key figures. */
   statsLabel: string;
   stats: {
     /** Counts every edition played, with or without a final. */
     editions: string;
-    champions: string;
-    mostTitles: string;
-    /** Under the record holder; `{count}` placeholder. */
-    mostTitlesCount: string;
     /** Joins participants sharing the record. */
     leadersSeparator: string;
     /** Editions won by a host; shown when every edition lists its hosts. */
@@ -72,22 +85,16 @@ export interface HallPageCopy {
   };
   mostTitles: {
     id: string;
-    title: string;
     /** Participants with at least this many titles are listed. */
     minTitles: number;
-    /** Accessible count after each participant; `{count}` placeholder. */
-    count: string;
   };
-  champions: {
-    id: string;
-    title: string;
+  chronology: {
     /** Decade heading; `{decade}` placeholder, e.g. "1950s". */
     decade: string;
-    /** Divider before the first final under a new name; `{from}` and `{to}`. */
+    /** Divider before the first edition under a new name; `{from}` and `{to}`. */
     rename: string;
-    /** On the card of a year the hall was not held. */
-    notHeld: string;
   };
+  wording: Readonly<Record<EditionKind, HallWordingCopy>>;
 }
 
 /** The club competitions index; its title is the category label. */

@@ -10,6 +10,10 @@ import type { Participant } from '@/types/participant';
 export const EDITION_DECIDERS = ['final', 'final-round'] as const;
 export type EditionDecider = (typeof EDITION_DECIDERS)[number];
 
+/** A final between two finalists (club and national-team halls) or an award to winners. */
+export const EDITION_KINDS = ['match', 'award'] as const;
+export type EditionKind = (typeof EDITION_KINDS)[number];
+
 /** A raw entry of the `editions` content collection (one YAML file). */
 export type EditionEntry = CollectionEntry<'editions'>;
 

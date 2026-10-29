@@ -3,21 +3,24 @@
 import ParticipantBadge from '@/components/participants/ParticipantBadge.astro';
 import { hallPageCopy } from '@/data/hall-page';
 import { fillTemplate } from '@/lib/format/template';
-import type { TitleCount } from '@/types/edition';
+import type { EditionKind, TitleCount } from '@/types/edition';
 
 interface Props {
   counts: readonly TitleCount[];
+  kind: EditionKind;
 }
 
+const { counts, kind } = Astro.props;
 const { mostTitles } = hallPageCopy;
-const leaders = Astro.props.counts.filter((count) => count.titles >= mostTitles.minTitles);
+const wording = hallPageCopy.wording[kind];
+const leaders = counts.filter((count) => count.titles >= mostTitles.minTitles);
 const headingId = `${mostTitles.id}-heading`;
 ---
 
 {leaders.length > 0 && (
   <section id={mostTitles.id} aria-labelledby={headingId} class="container-page pt-14 sm:pt-18">
     <h2 id={headingId} class="font-display text-display-md font-medium text-ivory-50">
-      {mostTitles.title}
+      {wording.mostTitles}
     </h2>
     <div
       role="region"
@@ -33,7 +36,7 @@ const headingId = `${mostTitles.id}-heading`;
             <span class="font-display text-xl leading-none font-semibold text-gold-300 tabular-nums">
               <span aria-hidden="true">{leader.titles}</span>
               <span class="sr-only">
-                {fillTemplate(mostTitles.count, { count: leader.titles })}
+                {fillTemplate(wording.titlesCount, { count: leader.titles })}
               </span>
             </span>
           </li>

@@ -3,26 +3,28 @@
 import { hallPageCopy } from '@/data/hall-page';
 import { hostWins, titleLeaders } from '@/lib/editions';
 import { fillTemplate } from '@/lib/format/template';
-import type { Edition, TitleCount } from '@/types/edition';
+import type { Edition, EditionKind, TitleCount } from '@/types/edition';
 
 interface Props {
   editions: readonly Edition[];
   counts: readonly TitleCount[];
+  kind: EditionKind;
 }
 
-const { editions, counts } = Astro.props;
+const { editions, counts, kind } = Astro.props;
 const { stats } = hallPageCopy;
+const wording = hallPageCopy.wording[kind];
 const leaders = titleLeaders(counts);
 const record = leaders[0]?.titles ?? 0;
 const wonByHosts = hostWins(editions);
 
 const figures = [
   { label: stats.editions, value: String(editions.length) },
-  { label: stats.champions, value: String(counts.length) },
+  { label: wording.winners, value: String(counts.length) },
   {
-    label: stats.mostTitles,
+    label: wording.mostTitles,
     value: leaders.map((leader) => leader.participant.name).join(stats.leadersSeparator),
-    note: fillTemplate(stats.mostTitlesCount, { count: record }),
+    note: fillTemplate(wording.titlesCount, { count: record }),
   },
   ...(wonByHosts === undefined ? [] : [{ label: stats.hostWins, value: String(wonByHosts) }]),
 ];

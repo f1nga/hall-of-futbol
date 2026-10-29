@@ -2,8 +2,9 @@
 /** A hall page's title, its one-line description and a line of history. */
 import { categories } from '@/data/categories';
 import { hallPageCopy } from '@/data/hall-page';
+import { editionKind } from '@/lib/editions';
 import { fillTemplate } from '@/lib/format/template';
-import { renamedIn } from '@/lib/halls';
+import { hallHistory } from '@/lib/halls';
 import type { Hall } from '@/types/hall';
 
 interface Props {
@@ -15,18 +16,20 @@ const eyebrow = [categories[hall.category].singular, hall.confederation]
   .filter(Boolean)
   .join(' · ');
 
-const former = [...hall.formerNames].sort((a, b) => a.until - b.until);
-const original = former[0];
-const lastRename = former.at(-1);
+const wording = hallPageCopy.wording[editionKind(hall.category)];
+const changes = hallHistory(hall);
+const { firstEdition } = hall;
 const history =
-  original && lastRename
-    ? fillTemplate(hallPageCopy.historyRenamed, {
-        firstEdition: hall.firstEdition,
-        originalName: original.name,
+  changes.kind === 'renamed'
+    ? fillTemplate(wording.historyRenamed, {
+        firstEdition,
+        originalName: changes.originalName,
         name: hall.name,
-        year: renamedIn(hall, lastRename),
+        year: changes.year,
       })
-    : fillTemplate(hallPageCopy.history, { firstEdition: hall.firstEdition });
+    : changes.kind === 'interlude'
+      ? fillTemplate(wording.historyInterlude, { firstEdition, ...changes })
+      : fillTemplate(wording.history, { firstEdition });
 ---
 
 <header class="relative isolate overflow-hidden border-b border-gold-400/10">
