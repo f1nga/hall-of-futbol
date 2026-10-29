@@ -1,6 +1,6 @@
 import type { ConfederationMap, ConfederationMeta } from '@/types/confederation';
 import type { Country } from '@/types/country';
-import type { Confederation, Hall, HallCategory, HallScope } from '@/types/hall';
+import type { Confederation, Hall, HallCategory, HallScope, HallTier } from '@/types/hall';
 import type { IconName } from '@/types/icon';
 
 export interface CategoryMeta {
@@ -57,4 +57,19 @@ export interface ScopeGroup {
   /** Halls across all its regions. */
   count: number;
   regions: readonly RegionGroup[];
+}
+
+/** One section of a category index grouped by tier: the halls of one tier. */
+export interface TierGroup {
+  tier: HallTier;
+  count: number;
+  halls: readonly Hall[];
+}
+
+/** A section of any category index, as its jump link names it. */
+export interface IndexSectionLink {
+  /** Anchor id of the section. */
+  id: string;
+  title: string;
+  count: number;
 }
