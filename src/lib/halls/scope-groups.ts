@@ -23,8 +23,8 @@ const byType = (a: Hall, b: Hall) =>
 /**
  * A scope's halls by region, the same data that builds their URLs:
  * continental halls by confederation, domestic halls by country (by
- * confederation, then name), worldwide halls in one list. A continental
- * hall without a confederation (an award) goes in a list of its own first.
+ * confederation, then name), worldwide halls in one list. Fails the build
+ * on a continental hall without a confederation, which would go unlisted.
  */
 function regionsOf(scope: HallScope, halls: readonly Hall[], inputs: CategoryRegionInputs) {
   const { countries, confederations } = inputs;
@@ -35,15 +35,15 @@ function regionsOf(scope: HallScope, halls: readonly Hall[], inputs: CategoryReg
       regions = [{ kind: 'none', halls: [...halls].sort(byOrder) }];
       break;
     case 'continental':
-      regions = [
-        { kind: 'none', halls: halls.filter((hall) => !hall.confederation).sort(byOrder) },
-        ...order.map((confederation) => ({
-          kind: 'confederation' as const,
-          confederation,
-          meta: confederations[confederation],
-          halls: halls.filter((hall) => hall.confederation === confederation).sort(byOrder),
-        })),
-      ];
+      for (const hall of halls)
+        if (!hall.confederation)
+          throw new Error(`Continental hall "${hall.id}" has no confederation to be listed under`);
+      regions = order.map((confederation) => ({
+        kind: 'confederation' as const,
+        confederation,
+        meta: confederations[confederation],
+        halls: halls.filter((hall) => hall.confederation === confederation).sort(byOrder),
+      }));
       break;
     case 'domestic': {
       const rank = (country: Country) => order.indexOf(country.confederation);
