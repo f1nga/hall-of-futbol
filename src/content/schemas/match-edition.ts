@@ -57,13 +57,15 @@ export const matchEditionSchema = z
     if (edition.decidedBy === 'round-robin') {
       if (edition.score !== undefined) fail('score', 'Round-robin editions have no score');
       if (edition.venue !== undefined) fail('venue', 'Round-robin editions have no venue');
-      if (edition.neutralVenue)
-        fail('neutralVenue', 'Round-robin editions have no neutral leg');
+      if (edition.neutralVenue) fail('neutralVenue', 'Round-robin editions have no neutral leg');
       return;
     }
 
     const score = edition.score;
-    if (score === undefined) fail('score', 'This edition needs a score');
+    if (!score) {
+      fail('score', 'This edition needs a score');
+      return;
+    }
 
     const [legs = '', decider] = score.split(';');
     const twoLegs = legs.includes(',');
