@@ -5,6 +5,24 @@ scope: continental
 confederation: OFC
 type: tournament
 gender: men
-publication: coming-soon
+since: 1973
+firstEdition: '1973'
+firstAwardedYear: 1973
+status: active
+formerNames:
+  - name: Oceania Cup
+    until: 1995
+description: Oceania’s championship for national teams, first played in New Zealand.
+firstAwardedNote: Five teams meet in Auckland for the inaugural Oceania Cup.
+grouping: none
+notHeld:
+  - year: 2020
+    reason: COVID-19 pandemic in Oceania
+sources:
+  - https://www.rsssf.org/tableso/oceania-cup.html
+  - https://en.wikipedia.org/wiki/OFC_Nations_Cup
+  - https://www.oceaniafootball.com/ofc-mens-nations-cup-1973/
+  - https://www.oceaniafootball.com/ofc-nations-cup-2020-cancelled/
+publication: live
 featured: false
 order: 10
