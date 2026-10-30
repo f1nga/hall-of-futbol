@@ -5,6 +5,23 @@ scope: worldwide
 confederation: FIFA
 type: tournament
 gender: men
-publication: coming-soon
+since: 1992
+firstEdition: '1992'
+firstAwardedYear: 1992
+status: defunct
+endYear: 2017
+formerNames:
+  - name: King Fahd Cup
+    until: 1996
+description: >-
+  A worldwide tournament for continental champions and the reigning World Cup
+  holders, held between 1992 and 2017 as a prelude to the next World Cup.
+firstAwardedNote: Four teams meet in Saudi Arabia for the inaugural King Fahd Cup.
+grouping: none
+sources:
+  - https://www.rsssf.org/tablesi/intconcup.html
+  - https://en.wikipedia.org/wiki/FIFA_Confederations_Cup
+  - https://en.wikipedia.org/wiki/List_of_FIFA_Confederations_Cup_finals
+publication: live
 featured: false
 order: 2
