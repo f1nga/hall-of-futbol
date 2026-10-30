@@ -5,6 +5,18 @@ scope: continental
 confederation: AFC
 type: tournament
 gender: men
-publication: coming-soon
+since: 1956
+firstEdition: '1956'
+firstAwardedYear: 1956
+status: active
+description: Asia’s championship for national teams, first played in Hong Kong.
+firstAwardedNote: Four teams meet in Hong Kong for the inaugural tournament.
+grouping: none
+sources:
+  - https://www.rsssf.org/tablesa/asiachamp.html
+  - https://en.wikipedia.org/wiki/AFC_Asian_Cup
+  - https://en.wikipedia.org/wiki/List_of_AFC_Asian_Cup_finals
+  - https://www.the-afc.com/en/national/afc_asian_cup.html
+publication: live
 featured: false
 order: 8
