@@ -1,0 +1,10 @@
+name: Copa América
+shortName: Copa América
+category: national-team
+scope: continental
+confederation: CONMEBOL
+type: tournament
+gender: men
+publication: coming-soon
+featured: false
+order: 5

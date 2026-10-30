@@ -1,0 +1,10 @@
+name: AFC Asian Cup
+shortName: Asian Cup
+category: national-team
+scope: continental
+confederation: AFC
+type: tournament
+gender: men
+publication: coming-soon
+featured: false
+order: 8
