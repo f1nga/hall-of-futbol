@@ -148,7 +148,7 @@ src/
 └── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
 ```
 
-Path aliases (see `tsconfig.json`): `@/components/*`, `@/config/*`, `@/content/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/styles/*`, `@/types/*`, `@/assets/*`.
+Path aliases (see `tsconfig.json`): `@/components/*`, `@/config/*`, `@/content/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/styles/*`, `@/types/*`.
 
 ## Credits
 
