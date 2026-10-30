@@ -21,7 +21,7 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
-# CLAUDE.md
+# Hall of Fútbol
 
 Hall of Fútbol: a static Astro site, a reference archive of football honours (club competitions, national-team competitions and individual awards). No backend, no database, no UI framework. Site language: English. The archive will grow to dozens of competitions, so everything is built to scale.
 
@@ -29,12 +29,13 @@ Hall of Fútbol: a static Astro site, a reference archive of football honours (c
 
 pnpm (pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
 
-    pnpm dev            # dev server :4321 (agents: prefer `pnpm astro dev --background`, see AGENTS.md)
+    pnpm dev            # dev server :4321 (agents: prefer `pnpm astro dev --background`, see Development above)
     pnpm build
     pnpm check          # astro check
     pnpm lint           # eslint, --max-warnings 0
     pnpm format         # prettier --write (also sorts Tailwind classes)
     pnpm format:check
+    pnpm crests:missing <hall>   # champions of a hall that lack a crest or flag
 
 While working, run `pnpm format` and `pnpm check` before each commit. Run the full suite (`check`, `lint`, `format:check`, `build`) once at the end, before pushing; it must pass with zero errors and warnings (same as CI). Don't take browser screenshots.
 `SITE_URL` sets the canonical origin at build time; without it a placeholder is used.
@@ -62,6 +63,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 - `getHalls()` in `src/lib/halls/` is the only place that reads the collection. Components and pages use it, never `astro:content` directly.
 - `grouping: decade | none` (default `decade`) sets how the page lists champions; use `none` for halls held every few years (the World Cup), which get one chronological grid.
 - Years an edition was due but not held go in the hall's `notHeld` (`year` and `reason`, with sources in `sources`); they show as a dimmed "Not held" card ("Not awarded" in award halls, under the season). Never add an edition for them.
+- `notHeld` is only for a year that belonged to a regular cycle. A competition with no regular calendar (Finalissima) or one that has ended (Confederations Cup 2021) gets no entry: the facts go in `description`, `status` and `endYear`. When a hall changes name, `until` is the year before the first year with the new name (Euro: `until: 1967`, the divider shows before 1968).
 - A name that came back is a former name equal to the current one: the Ballon d'Or lists `Ballon d’Or` until 2009 and `FIFA Ballon d’Or` until 2015, so both changes get a divider.
 - Hall page wording depends on the edition kind (`editionKind`): finals say "Champions", "Most titles", "Not held"; awards say "Winners", "Most wins", "Not awarded". It lives in `hallPageCopy.wording`, never in components.
 
@@ -109,7 +111,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
   - `east-germany.svg`: pending (GDR flag; not in `flag-icons`).
 - **Accessibility:** one `<h1>` per page, logical headings, visible focus states, AA contrast, no horizontal scroll at 360px, respect `prefers-reduced-motion`.
 - **Git:** small Conventional Commits with scope, one concern per commit, every commit builds. Keep code and data apart, and split large data (dozens of files) into several commits, e.g. by era.
-- **Keep this file current:** when a task introduces a new convention or changes one, update CLAUDE.md in the same branch.
+- **Keep this file current:** when a task introduces a new convention or changes one, update AGENTS.md in the same branch.
 
 ## Gotchas
 
