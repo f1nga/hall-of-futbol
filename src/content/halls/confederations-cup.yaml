@@ -1,0 +1,10 @@
+name: FIFA Confederations Cup
+shortName: Confederations Cup
+category: national-team
+scope: worldwide
+confederation: FIFA
+type: tournament
+gender: men
+publication: coming-soon
+featured: false
+order: 2

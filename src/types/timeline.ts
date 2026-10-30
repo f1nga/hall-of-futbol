@@ -1,7 +1,7 @@
-import type { Hall } from '@/types/hall';
+import type { DocumentedHall } from '@/types/hall';
 
 export interface TimelineEntry {
-  hall: Hall;
+  hall: DocumentedHall;
   title: string;
   note: string;
 }

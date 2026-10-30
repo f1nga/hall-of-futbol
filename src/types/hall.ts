@@ -30,7 +30,7 @@ export type HallTypeLabels = Readonly<Record<HallType, string>>;
 /**
  * Editorial importance of a hall among those of its category, e.g. the
  * Champions League (major) vs the Europa League (other). A judgement, not
- * derived from data.
+ * derived from data. Defaults to `major`.
  */
 export const HALL_TIERS = ['major', 'other'] as const;
 export type HallTier = (typeof HALL_TIERS)[number];
@@ -100,6 +100,21 @@ export type HallHistory =
   /** Back to its name after an interim one, e.g. FIFA Ballon d'Or from 2010 to 2015. */
   | { kind: 'interlude'; interim: string; from: number; to: number };
 
+/**
+ * The historical facts of a hall. A `live` hall must carry all of them; a
+ * `coming-soon` one may be only a name in the index, so they are optional
+ * until it is published.
+ */
+export const HALL_FACT_KEYS = [
+  'since',
+  'firstEdition',
+  'firstAwardedYear',
+  'status',
+  'description',
+  'sources',
+] as const;
+export type HallFactKey = (typeof HALL_FACT_KEYS)[number];
+
 /** A hall ready to render: its data plus a resolved slug, href and icon. */
 export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
   id: HallId;
@@ -107,3 +122,6 @@ export interface Hall extends Omit<HallData, 'slug' | 'icon'> {
   href: `/${string}`;
   icon: IconName;
 }
+
+/** A hall with its facts filled in: every `live` hall, and those coming soon that already have them. */
+export type DocumentedHall = Hall & Required<Pick<Hall, HallFactKey>>;

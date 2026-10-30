@@ -1,0 +1,10 @@
+name: UEFA European Championship
+shortName: Euro
+category: national-team
+scope: continental
+confederation: UEFA
+type: tournament
+gender: men
+publication: coming-soon
+featured: false
+order: 6

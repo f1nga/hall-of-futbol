@@ -9,7 +9,13 @@ import { nationalTeamSchema } from '@/content/schemas/national-team';
 import { playerSchema } from '@/content/schemas/player';
 
 const halls = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/halls' }),
+  // The id is the file name. By default a `slug` field would replace it, and two halls
+  // sharing a slug would overwrite each other with only a warning instead of failing the build
+  loader: glob({
+    pattern: '*.yaml',
+    base: './src/content/halls',
+    generateId: ({ entry }) => entry.replace(/\.yaml$/, ''),
+  }),
   schema: hallSchema,
 });
 

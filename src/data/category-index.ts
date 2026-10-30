@@ -23,8 +23,9 @@ export const categoryIndexCopy = {
     },
   },
   grouping: {
-    club: { by: 'scope' },
-    'national-team': { by: 'scope' },
+    club: { by: 'scope', flatScopes: [] },
+    // One hall per confederation: a subgroup of one says nothing, so it is a tag instead
+    'national-team': { by: 'scope', flatScopes: ['continental'], otherTitle: 'Other trophies' },
     'individual-award': { by: 'tier', titles: { major: 'Major awards', other: 'Other awards' } },
   },
   ticketSubtitle: {

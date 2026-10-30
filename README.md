@@ -12,7 +12,7 @@ The archive holds 24 halls: Europe's club competitions (UEFA's continental cups 
 
 ## URLs
 
-Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confederation for continental halls and the country for domestic ones. Worldwide halls have no region, and neither do continental club competitions (their confederation is a field, not a segment) or awards (they have no confederation).
+Halls are addressed as `/{category}/{region?}/{slug}`. The region is the country, and only for domestic halls. Every other hall has none: worldwide and continental halls of any category, and awards. A hall's confederation is a field, never a URL segment.
 
 | Path                       | Example                                            | Status      |
 | -------------------------- | -------------------------------------------------- | ----------- |
@@ -25,7 +25,7 @@ Halls are addressed as `/{category}/{region?}/{slug}`. The region is the confede
 | `/national-teams/{slug}`   | `/national-teams/world-cup`                        | ✅ Live     |
 | `/awards/{slug}`           | `/awards/ballon-dor`, `/awards/golden-shoe`        | ✅ Live     |
 
-Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL. A category gets its index (`src/pages/[category]/index.astro`), and loses its "Coming soon" badge in the navigation, once it has a live hall. Links to pages that don't exist yet resolve to the on-brand 404 page.
+Hrefs are generated from each hall's data (`src/lib/halls/href.ts`), and the build fails if two halls resolve to the same URL (that is, if two halls of a category share a slug). A category gets its index (`src/pages/[category]/index.astro`), and loses its "Coming soon" badge in the navigation, once it has a live hall. Links to pages that don't exist yet resolve to the on-brand 404 page.
 
 ## Stack
 
@@ -96,7 +96,7 @@ featured: false
 order: 2 # position within its category
 ```
 
-Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier` (`major` or `other`, the hall's editorial importance; required on awards, whose index is grouped by it), `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental competition without a confederation or an award with one.
+Optional fields: `slug` (defaults to the file name and only needs to be unique within its URL parent; a hall's entry id is always its file name, which is what editions use in their `hall` field and folder name), `country` (required for domestic halls: the id of a file in `src/content/countries/`, whose confederation the hall inherits), `tier` (`major` by default, or `other`: the hall's editorial importance, which groups the awards index and fills the "Other trophies" section of a category that has one), `focus` (awards only), `endYear`, `formerNames`, `firstAwardedNote` (timeline text) and `icon` (overrides the category icon). A hall that is only a name in its category index (`publication: coming-soon`) needs just the structural fields (names, category, scope, confederation, type, gender, publication, featured and order); `since`, `firstEdition`, `firstAwardedYear`, `status`, `description` and `sources` become required when it goes `live`. The schema in `src/content/schemas/hall.ts` rejects inconsistent combinations, such as a continental competition without a confederation or an award with one.
 
 **Only add verified facts.** If a year or name can't be confirmed, leave the field out or don't add the hall yet. What counts (editions, start years) follows the governing body's official records; former names and their dates need two independent reputable sources, both listed in `sources`. See `CLAUDE.md`.
 

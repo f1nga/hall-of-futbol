@@ -26,11 +26,17 @@ const byType = (a: Hall, b: Hall) =>
  * confederation, then name), worldwide halls in one list. Fails the build
  * on a continental hall without a confederation, which would go unlisted.
  */
-function regionsOf(scope: HallScope, halls: readonly Hall[], inputs: CategoryRegionInputs) {
+function regionsOf(
+  scope: HallScope,
+  halls: readonly Hall[],
+  inputs: CategoryRegionInputs,
+  flat: boolean,
+) {
   const { countries, confederations } = inputs;
   const order = orderedConfederations(confederations);
   let regions: RegionGroup[];
-  switch (scope) {
+  // A flat scope is one list in the halls' own order, whatever its regions
+  switch (flat ? 'worldwide' : scope) {
     case 'worldwide':
       regions = [{ kind: 'none', halls: [...halls].sort(byOrder) }];
       break;
@@ -60,16 +66,21 @@ function regionsOf(scope: HallScope, halls: readonly Hall[], inputs: CategoryReg
   return regions.filter((region) => region.halls.length > 0);
 }
 
-/** A category's halls in one section per scope, in the given order; empty ones are left out. */
+/**
+ * A category's halls in one section per scope, in the given order; empty
+ * ones are left out. Scopes in `flatScopes` are one list, not split by region.
+ */
 export function groupByScope(
   halls: readonly Hall[],
   scopeOrder: readonly HallScope[],
   inputs: CategoryRegionInputs,
+  flatScopes: readonly HallScope[] = [],
 ): ScopeGroup[] {
   return scopeOrder
     .map((scope) => {
       const own = halls.filter((hall) => hall.scope === scope);
-      return { scope, count: own.length, regions: regionsOf(scope, own, inputs) };
+      const regions = regionsOf(scope, own, inputs, flatScopes.includes(scope));
+      return { scope, count: own.length, regions };
     })
     .filter((group) => group.regions.length > 0);
 }

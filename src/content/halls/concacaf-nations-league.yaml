@@ -1,0 +1,11 @@
+name: CONCACAF Nations League
+shortName: CONCACAF Nations League
+category: national-team
+scope: continental
+confederation: CONCACAF
+type: tournament
+tier: other
+gender: men
+publication: coming-soon
+featured: false
+order: 12

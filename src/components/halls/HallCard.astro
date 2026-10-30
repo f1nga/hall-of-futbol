@@ -7,10 +7,10 @@ import TicketStub from '@/components/halls/TicketStub.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hallTicketCopy } from '@/data/hall-ticket';
-import type { Hall } from '@/types/hall';
+import type { DocumentedHall } from '@/types/hall';
 
 interface Props {
-  hall: Hall;
+  hall: DocumentedHall;
   class?: string;
 }
 

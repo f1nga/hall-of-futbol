@@ -1,0 +1,10 @@
+name: CONCACAF Gold Cup
+shortName: Gold Cup
+category: national-team
+scope: continental
+confederation: CONCACAF
+type: tournament
+gender: men
+publication: coming-soon
+featured: false
+order: 9

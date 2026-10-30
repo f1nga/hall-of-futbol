@@ -73,3 +73,7 @@ export interface IndexSectionLink {
   title: string;
   count: number;
 }
+
+/** A section of a category index, ready to render: by scope, or a flat list of one tier. */
+export type IndexSectionData = IndexSectionLink &
+  ({ kind: 'scope'; group: ScopeGroup } | { kind: 'tier'; group: TierGroup });

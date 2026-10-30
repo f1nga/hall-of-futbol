@@ -1,10 +1,10 @@
 ---
 import HallCard from '@/components/halls/HallCard.astro';
 import { balancedSpan } from '@/lib/layout/balanced-grid';
-import type { Hall } from '@/types/hall';
+import type { DocumentedHall } from '@/types/hall';
 
 interface Props {
-  halls: readonly Hall[];
+  halls: readonly DocumentedHall[];
   class?: string;
 }
 

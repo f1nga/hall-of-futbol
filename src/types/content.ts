@@ -109,10 +109,23 @@ export interface HallPageCopy {
 
 /** How a category's index is divided into sections. */
 export type IndexGrouping =
-  | { by: 'scope' }
+  | {
+      by: 'scope';
+      /**
+       * Scopes listed as one flat list instead of by region (confederation or
+       * country). Each hall then carries its confederation as a tag.
+       */
+      flatScopes: readonly HallScope[];
+      /**
+       * Title of a closing section with the halls of tier `other`, as a flat
+       * list. Without it they stay in their scope's section.
+       */
+      otherTitle?: string;
+    }
   | {
       by: 'tier';
-      /** Title of each section, e.g. "Major awards". */ titles: Readonly<Record<HallTier, string>>;
+      /** Title of each section, e.g. "Major awards". */
+      titles: Readonly<Record<HallTier, string>>;
     };
 
 /** What a hall's ticket says under its name: its type, or its scope when the grouping hides it. */
