@@ -4,10 +4,11 @@ import type { HallRename, NotHeld } from '@/types/hall';
 import type { Participant } from '@/types/participant';
 
 /**
- * How an edition was decided: a final, or the deciding match of a final
- * round-robin group (the 1950 World Cup, as FIFA records it).
+ * How an edition was decided: a final; the deciding match of a final
+ * round-robin group (the 1950 World Cup, as FIFA records it); or a final
+ * round-robin with no decider (early AFC Asian Cup editions).
  */
-export const EDITION_DECIDERS = ['final', 'final-round'] as const;
+export const EDITION_DECIDERS = ['final', 'final-round', 'round-robin'] as const;
 export type EditionDecider = (typeof EDITION_DECIDERS)[number];
 
 /** A final between two finalists (club and national-team halls) or an award to winners. */
