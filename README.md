@@ -6,7 +6,7 @@
 
 Hall of Fútbol is an informational reference archive of football's greatest honours: club competitions (domestic, continental and worldwide), national-team tournaments and individual awards. It is a hall of fame for the sport. There are no live scores, match results or player statistics.
 
-The archive holds 24 halls: Europe's club competitions (UEFA's continental cups plus the league, cup and super cup of England, France, Germany, Italy and Spain), the Copa Libertadores, the FIFA World Cup, the Ballon d'Or and the European Golden Shoe. It is built to grow to dozens more without code changes.
+Each category index lists its halls, with those that don't have a page yet marked "Coming soon". The archive is built to grow to dozens more without code changes.
 
 > Independent fan project. Not affiliated with FIFA, any confederation, league, club or award organiser.
 
@@ -106,7 +106,7 @@ Each country is one file in `src/content/countries/` (`name` and `confederation`
 
 ### Clubs, national teams, players, editions and hall pages
 
-Each club is one file in `src/content/clubs/` (`name`, `country` and two `colors`). Its crest is `public/crests/{id}.svg` (original artwork only); until that file exists, an original shield in the club's colours with its initials is drawn instead.
+Each club is one file in `src/content/clubs/` (`name`, `country` and two `colors`). Its crest is `public/crests/{id}.svg` (the official crest, added manually by the owner); until that file exists, an original shield in the club's colours with its initials is drawn instead.
 
 Each national team is one file in `src/content/national-teams/` (`name`, `country` and optional `historicalNames` with `sources`), e.g. Germany played as West Germany from 1950 to 1990. Its flag is `public/flags/{id}.svg` (see Credits), with the same initials shield as fallback.
 
@@ -148,7 +148,7 @@ src/
 └── types/            # domain and copy types (taxonomy tuples live in types/hall.ts)
 ```
 
-Path aliases (see `tsconfig.json`): `@/components/*`, `@/config/*`, `@/content/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/styles/*`, `@/types/*`, `@/assets/*`.
+Path aliases (see `tsconfig.json`): `@/components/*`, `@/config/*`, `@/content/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/styles/*`, `@/types/*`.
 
 ## Credits
 
@@ -173,6 +173,6 @@ The short version lives in [`CLAUDE.md`](CLAUDE.md). Key points:
 - **Nothing assumes a fixed number of halls or categories.** Counts, labels and lists are derived from the collection.
 - **Content stays out of markup.** Copy lives in `src/data/`, halls in `src/content/`, and transformations (sorting, grouping, counting) in `src/lib/`. Every exported data object `satisfies` a named type from `src/types/`.
 - **Design tokens** (colours, fonts, type scale, spacing, effects) live in the `@theme` block of `src/styles/global.css`. The concept is _a stadium at night_: navy sky, floodlit gold and mowed pitch-green turf.
-- **Original artwork only.** Never use official logos, competition emblems, trophy photos or player images.
+- **Images.** Club crests are the official SVGs, added manually by the owner; flags come from `flag-icons` or public-domain Wikimedia Commons files (see Credits). No competition emblems, trophy photos or player images.
 - **Accessibility:** semantic landmarks, one `<h1>` per page, visible focus states, AA contrast, `prefers-reduced-motion` respected, no horizontal scroll at 360px.
 - **Git:** small [Conventional Commits](https://www.conventionalcommits.org), one concern each, every commit builds. CI must be green before merging.
