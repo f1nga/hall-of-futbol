@@ -18,6 +18,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "crests:missing": "node --experimental-strip-types scripts/missing-crests.ts",
     "astro": "astro"
   },
   "dependencies": {
