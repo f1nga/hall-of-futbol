@@ -2,6 +2,7 @@ name: Olympic Football Tournament
 shortName: Olympic Football
 category: national-team
 scope: worldwide
+confederation: FIFA
 type: tournament
 gender: men
 publication: coming-soon
