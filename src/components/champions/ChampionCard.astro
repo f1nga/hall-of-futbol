@@ -14,11 +14,18 @@ interface Props {
 
 const { edition } = Astro.props;
 const template =
-  edition.decidedBy === 'final-round' ? championCardCopy.resultFinalRound : championCardCopy.result;
-const result = fillTemplate(template, {
-  runnerUp: edition.runnerUp.name,
-  score: edition.score,
-});
+  edition.decidedBy === 'final-round'
+    ? championCardCopy.resultFinalRound
+    : edition.decidedBy === 'round-robin'
+      ? championCardCopy.resultRoundRobin
+      : championCardCopy.result;
+const result =
+  edition.decidedBy === 'round-robin'
+    ? fillTemplate(template, { runnerUp: edition.runnerUp.name })
+    : fillTemplate(template, {
+        runnerUp: edition.runnerUp.name,
+        score: edition.score ?? '',
+      });
 ---
 
 <article

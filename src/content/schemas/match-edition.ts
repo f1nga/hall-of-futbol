@@ -19,6 +19,8 @@ export const matchEditionSchema = z
      * Set explicitly, never inferred from the score: "final-round" when there
      * was no final and the title went to the top of a final group. The
      * runner-up, score and venue are then those of the deciding match.
+     * "round-robin" when a final league table decided the title with no
+     * decider; then omit score and venue and set runner-up to second place.
      */
     decidedBy: z.enum(EDITION_DECIDERS).default('final'),
     /**
@@ -32,10 +34,11 @@ export const matchEditionSchema = z
      * "1–1 a.e.t. (4–3 pen.)". Two legs, in order: "1–0, 1–1". A deciding
      * match follows a semicolon: "1–1 a.e.t.; replay 4–0", "2–1, 2–3; playoff 3–0".
      */
-    score: z.string().min(1),
+    score: z.string().min(1).optional(),
     /**
      * City that hosted the final. For two-legged finals, only that of a
      * deciding match or of a leg moved to neutral ground (`neutralVenue`).
+     * Omit for `round-robin` editions.
      */
     venue: z.string().min(1).optional(),
     /** A leg of a two-legged final was played on neutral ground, e.g. Madrid in 2018. */
@@ -51,7 +54,20 @@ export const matchEditionSchema = z
 
     if (edition.winner === edition.runnerUp) fail('runnerUp', 'Runner-up is the winner');
 
-    const [legs = '', decider] = edition.score.split(';');
+    if (edition.decidedBy === 'round-robin') {
+      if (edition.score !== undefined) fail('score', 'Round-robin editions have no score');
+      if (edition.venue !== undefined) fail('venue', 'Round-robin editions have no venue');
+      if (edition.neutralVenue) fail('neutralVenue', 'Round-robin editions have no neutral leg');
+      return;
+    }
+
+    const score = edition.score;
+    if (!score) {
+      fail('score', 'This edition needs a score');
+      return;
+    }
+
+    const [legs = '', decider] = score.split(';');
     const twoLegs = legs.includes(',');
     if (edition.decidedBy === 'final-round' && (twoLegs || decider !== undefined))
       fail('score', 'A final round is decided by one match');

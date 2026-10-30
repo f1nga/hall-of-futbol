@@ -1,0 +1,9 @@
+name: Myanmar
+country: myanmar
+historicalNames:
+  - name: Burma
+    from: 1948
+    to: 1989
+sources:
+  - https://en.wikipedia.org/wiki/Myanmar_national_football_team
+  - https://www.rsssf.org/tablesm/myanmar-intl.html

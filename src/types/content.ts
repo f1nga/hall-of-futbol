@@ -49,6 +49,8 @@ export interface ChampionCardCopy {
   result: string;
   /** The deciding match of a final round; same placeholders. */
   resultFinalRound: string;
+  /** A final round-robin with no decider; `{runnerUp}` only. */
+  resultRoundRobin: string;
 }
 
 /** Figures on an award winner's card, e.g. "36 goals · 72 pts". */
