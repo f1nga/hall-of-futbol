@@ -6,6 +6,7 @@ import {
   CONFEDERATIONS,
   GENDERS,
   HALL_CATEGORIES,
+  HALL_FACT_KEYS,
   HALL_SCOPES,
   HALL_STATUSES,
   HALL_TIERS,
@@ -44,22 +45,22 @@ export const hallSchema = z
     category: z.enum(HALL_CATEGORIES),
     scope: z.enum(HALL_SCOPES),
     type: z.enum(HALL_TYPES),
-    tier: z.enum(HALL_TIERS).optional(),
+    tier: z.enum(HALL_TIERS).default('major'),
     focus: z.enum(AWARD_FOCUSES).optional(),
     confederation: z.enum(CONFEDERATIONS).optional(),
     /** Country file id for domestic halls, e.g. "england". */
     country: kebabCase.optional(),
     gender: z.enum(GENDERS),
-    /** Year the first season or edition started. */
-    since: year,
+    /** Year the first season or edition started. Facts are optional until the hall is live. */
+    since: year.optional(),
     /** Display form of the first edition, e.g. "1955–56". */
-    firstEdition: z.string().min(1),
+    firstEdition: z.string().min(1).optional(),
     /** Year of the first final or first award. */
-    firstAwardedYear: year,
-    status: z.enum(HALL_STATUSES),
+    firstAwardedYear: year.optional(),
+    status: z.enum(HALL_STATUSES).optional(),
     endYear: year.optional(),
     formerNames: z.array(formerName).default([]),
-    description: z.string().min(1),
+    description: z.string().min(1).optional(),
     /** Timeline text for the first final or award. */
     firstAwardedNote: z.string().min(1).optional(),
     /**
@@ -72,7 +73,7 @@ export const hallSchema = z
     /** Overrides the category icon. */
     icon: z.enum(ICON_NAMES).optional(),
     /** Where the facts above were verified: the governing body first, then a cross-check. */
-    sources: z.array(z.url()).min(1),
+    sources: z.array(z.url()).min(1).optional(),
     publication: z.enum(PUBLICATIONS),
     featured: z.boolean(),
     /** Position within its category. */
@@ -108,21 +109,30 @@ export const hallSchema = z
     if (isAward !== (hall.type === 'award'))
       fail('type', 'Individual awards, and only they, use type "award"');
     if (hall.focus && !isAward) fail('focus', 'Only individual awards have a focus');
-    // The awards index groups by tier, so every award needs one
-    if (isAward && !hall.tier) fail('tier', 'Individual awards need a tier');
+    // Facts are optional while a hall is only a name in the index, never once it has a page
+    if (hall.publication === 'live')
+      for (const key of HALL_FACT_KEYS)
+        if (hall[key] === undefined) fail(key, `Live halls need "${key}"`);
 
-    if ((hall.status === 'defunct') !== (hall.endYear !== undefined))
+    if (hall.status !== undefined && (hall.status === 'defunct') !== (hall.endYear !== undefined))
       fail('endYear', 'Defunct halls, and only they, have an end year');
-    if (hall.endYear !== undefined && hall.endYear < hall.since)
-      fail('endYear', 'End year is before "since"');
-    if (hall.firstAwardedYear < hall.since)
-      fail('firstAwardedYear', 'First awarded year is before "since"');
-    const lastYear = hall.endYear ?? Infinity;
-    for (const gap of hall.notHeld)
-      if (gap.year < hall.since || gap.year > lastYear)
-        fail('notHeld', `${gap.year} is outside the hall's years`);
+    if (hall.status === undefined && hall.endYear !== undefined)
+      fail('endYear', 'An end year needs a status');
+    const { since, firstAwardedYear } = hall;
+    if (since !== undefined) {
+      if (hall.endYear !== undefined && hall.endYear < since)
+        fail('endYear', 'End year is before "since"');
+      if (firstAwardedYear !== undefined && firstAwardedYear < since)
+        fail('firstAwardedYear', 'First awarded year is before "since"');
+      const lastYear = hall.endYear ?? Infinity;
+      for (const gap of hall.notHeld)
+        if (gap.year < since || gap.year > lastYear)
+          fail('notHeld', `${gap.year} is outside the hall's years`);
+      for (const former of hall.formerNames)
+        if (former.until < since) fail('formerNames', `"${former.name}" ends before "since"`);
+    } else if (hall.notHeld.length > 0 || hall.formerNames.length > 0) {
+      fail('since', 'Not-held years and former names need "since"');
+    }
     if (new Set(hall.notHeld.map((gap) => gap.year)).size !== hall.notHeld.length)
       fail('notHeld', 'A year is listed twice');
-    for (const former of hall.formerNames)
-      if (former.until < hall.since) fail('formerNames', `"${former.name}" ends before "since"`);
   });

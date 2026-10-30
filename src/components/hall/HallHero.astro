@@ -5,10 +5,10 @@ import { hallPageCopy } from '@/data/hall-page';
 import { editionKind } from '@/lib/editions';
 import { fillTemplate } from '@/lib/format/template';
 import { hallHistory } from '@/lib/halls';
-import type { Hall } from '@/types/hall';
+import type { DocumentedHall } from '@/types/hall';
 
 interface Props {
-  hall: Hall;
+  hall: DocumentedHall;
 }
 
 const { hall } = Astro.props;

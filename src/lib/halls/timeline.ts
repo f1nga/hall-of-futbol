@@ -2,11 +2,14 @@ import { fillTemplate } from '@/lib/format/template';
 import { byFirstAwarded } from '@/lib/halls/collections';
 import { shortNameAt } from '@/lib/halls/normalise';
 import type { TimelineCopy } from '@/types/content';
-import type { Hall } from '@/types/hall';
+import type { DocumentedHall } from '@/types/hall';
 import type { TimelineEntry, TimelineGroup } from '@/types/timeline';
 
 /** One group per `firstAwardedYear`, oldest first. */
-export function timelineGroups(halls: readonly Hall[], copy: TimelineCopy): TimelineGroup[] {
+export function timelineGroups(
+  halls: readonly DocumentedHall[],
+  copy: TimelineCopy,
+): TimelineGroup[] {
   const groups: TimelineGroup[] = [];
   for (const hall of byFirstAwarded(halls)) {
     const year = hall.firstAwardedYear;

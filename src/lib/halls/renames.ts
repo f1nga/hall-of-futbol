@@ -1,4 +1,4 @@
-import type { FormerName, Hall, HallHistory, HallRename } from '@/types/hall';
+import type { DocumentedHall, FormerName, Hall, HallHistory, HallRename } from '@/types/hall';
 
 /** Every change of name, oldest first, from the hall's former names. */
 export function hallRenames(hall: Pick<Hall, 'name' | 'formerNames'>): HallRename[] {
@@ -19,7 +19,7 @@ export function hallRenames(hall: Pick<Hall, 'name' | 'formerNames'>): HallRenam
  * Champions League in 1992; Copa de Campeones de América → Libertadores in 1965).
  */
 export function renamedIn(
-  hall: Pick<Hall, 'since' | 'firstAwardedYear'>,
+  hall: Pick<DocumentedHall, 'since' | 'firstAwardedYear'>,
   former: Pick<FormerName, 'until'>,
 ): number {
   return former.until + 1 - (hall.firstAwardedYear - hall.since);
@@ -31,7 +31,7 @@ export function renamedIn(
  * 2010 to 2015).
  */
 export function hallHistory(
-  hall: Pick<Hall, 'name' | 'formerNames' | 'since' | 'firstAwardedYear'>,
+  hall: Pick<DocumentedHall, 'name' | 'formerNames' | 'since' | 'firstAwardedYear'>,
 ): HallHistory {
   const former = [...hall.formerNames].sort((a, b) => a.until - b.until);
   const original = former[0];

@@ -13,12 +13,11 @@ import {
   getEditions,
   titleCounts,
 } from '@/lib/editions';
-import { getHalls, hallRenames } from '@/lib/halls';
-import type { Hall } from '@/types/hall';
+import { getHalls, hallRenames, liveHalls } from '@/lib/halls';
+import type { DocumentedHall } from '@/types/hall';
 
 export async function getStaticPaths() {
-  const halls = (await getHalls()).filter((hall) => hall.publication === 'live');
-  return halls.map((hall) => {
+  return liveHalls(await getHalls()).map((hall) => {
     const category = categories[hall.category].segment;
     return {
       params: { category, hall: hall.href.slice(category.length + 2) },
@@ -28,7 +27,7 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  hall: Hall;
+  hall: DocumentedHall;
 }
 
 const { hall } = Astro.props;

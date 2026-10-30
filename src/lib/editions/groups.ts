@@ -1,11 +1,11 @@
 import { seasonOf } from '@/lib/editions/season';
 import type { ChampionGroup, ChampionSlot, Edition } from '@/types/edition';
-import type { ChampionGrouping, Hall, HallRename } from '@/types/hall';
+import type { ChampionGrouping, DocumentedHall, HallRename } from '@/types/hall';
 
 /** Editions and the years a hall was not held, merged oldest first. */
 export function championSlots(
   editions: readonly Edition[],
-  hall: Pick<Hall, 'notHeld' | 'since' | 'firstAwardedYear'>,
+  hall: Pick<DocumentedHall, 'notHeld' | 'since' | 'firstAwardedYear'>,
 ): ChampionSlot[] {
   return [
     ...editions.map((edition) => ({ kind: 'edition' as const, year: edition.year, edition })),

@@ -2,7 +2,9 @@ export {
   byFirstAwarded,
   featuredHalls,
   groupByCategory,
+  isDocumented,
   liveCategories,
+  liveHalls,
   orderedCategories,
   sortHalls,
 } from '@/lib/halls/collections';

@@ -1,5 +1,11 @@
 import type { CategoryGroup, CategoryMap } from '@/types/category';
-import { HALL_CATEGORIES, type Hall, type HallCategory } from '@/types/hall';
+import {
+  type DocumentedHall,
+  HALL_CATEGORIES,
+  HALL_FACT_KEYS,
+  type Hall,
+  type HallCategory,
+} from '@/types/hall';
 
 /** Categories in display order. */
 export function orderedCategories(categories: CategoryMap): HallCategory[] {
@@ -16,8 +22,25 @@ export function sortHalls(halls: readonly Hall[], categories: CategoryMap): Hall
   );
 }
 
-export function featuredHalls(halls: readonly Hall[]): Hall[] {
-  return halls.filter((hall) => hall.featured);
+/** Whether the hall has every historical fact, as a published hall must. */
+export function isDocumented(hall: Hall): hall is DocumentedHall {
+  return HALL_FACT_KEYS.every((key) => hall[key] !== undefined);
+}
+
+/** Featured halls are shown with their description and first year, so they need their facts. */
+export function featuredHalls(halls: readonly Hall[]): DocumentedHall[] {
+  return halls.filter((hall) => hall.featured).map(requireDocumented);
+}
+
+/** The halls that get a page of their own. */
+export function liveHalls(halls: readonly Hall[]): DocumentedHall[] {
+  return halls.filter((hall) => hall.publication === 'live').map(requireDocumented);
+}
+
+function requireDocumented(hall: Hall): DocumentedHall {
+  if (!isDocumented(hall))
+    throw new Error(`Hall "${hall.id}" is published or featured but lacks its historical facts`);
+  return hall;
 }
 
 /** Non-empty categories in display order, each with its halls. */
@@ -35,6 +58,6 @@ export function liveCategories(halls: readonly Hall[], categories: CategoryMap):
 }
 
 /** Oldest first by the year of the first final or award; ties keep their order. */
-export function byFirstAwarded(halls: readonly Hall[]): Hall[] {
+export function byFirstAwarded(halls: readonly DocumentedHall[]): DocumentedHall[] {
   return [...halls].sort((a, b) => a.firstAwardedYear - b.firstAwardedYear);
 }
