@@ -106,7 +106,7 @@ Each country is one file in `src/content/countries/` (`name` and `confederation`
 
 ### Clubs, national teams, players, editions and hall pages
 
-Each club is one file in `src/content/clubs/` (`name`, `country` and two `colors`). Its crest is `public/crests/{id}.svg` (the official crest, added manually by the owner); until that file exists, an original shield in the club's colours with its initials is drawn instead.
+Each club is one file in `src/content/clubs/` (`name`, `country`: the id of the country file it plays in today, and two `colors`). Its crest is `public/crests/{id}.svg` (the official crest, added manually by the owner); until that file exists, an original shield in the club's colours with its initials is drawn instead.
 
 Each national team is one file in `src/content/national-teams/` (`name`, `country` and optional `historicalNames` with `sources`), e.g. Germany played as West Germany from 1950 to 1990. Its flag is `public/flags/{id}.svg` (see Credits), with the same initials shield as fallback.
 

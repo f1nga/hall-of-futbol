@@ -67,7 +67,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 
 ## Clubs, national teams & editions
 
-- `clubs` is one collection shared by every competition: one file per club in `src/content/clubs/`, never duplicated per hall.
+- `clubs` is one collection shared by every competition: one file per club in `src/content/clubs/`, never duplicated per hall. Its `country` is a reference to `countries`: the association it plays in today, not the state it played in then (Red Star Belgrade is `serbia`, Dynamo Kyiv `ukraine`). Scotland, England, Wales and Northern Ireland are separate countries; AS Monaco is `france`, whose federation and league it plays in.
 - `nationalTeams` is the same for national teams: one file per team in `src/content/national-teams/` with its `country` (a reference to `countries`) and `historicalNames` (`{ name, from, to }`, two sources in `sources`). A team is not a country: England is a team but not a state. One team per FIFA record (Germany includes West Germany); its name for an edition comes from `historicalNames` by year, never written by hand. Historical states (Czechoslovakia, Soviet Union, Yugoslavia) are teams and countries of their own. Teams are named as their English Wikipedia article (Czech Republic, Turkey).
 - Club halls' finalists are club ids, national-team halls' finalists are team ids. `getEditions(hall)` resolves them against the collection for the hall's category and fails on the wrong kind.
 - Components receive a `Participant` (name and badge, `src/types/participant.ts`) and never know whether it is a club, a team or a player. Don't build parallel components for national teams or players.
