@@ -1,0 +1,11 @@
+name: UEFA Nations League
+shortName: UEFA Nations League
+category: national-team
+scope: continental
+confederation: UEFA
+type: tournament
+tier: other
+gender: men
+publication: coming-soon
+featured: false
+order: 11
