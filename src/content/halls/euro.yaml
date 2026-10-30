@@ -5,6 +5,23 @@ scope: continental
 confederation: UEFA
 type: tournament
 gender: men
-publication: coming-soon
+since: 1960
+firstEdition: '1960'
+firstAwardedYear: 1960
+status: active
+formerNames:
+  - name: European Nations’ Cup
+    until: 1967
+description: Europe’s championship for national teams, first played in France.
+firstAwardedNote: Four teams meet in France for the inaugural tournament.
+grouping: none
+sources:
+  - https://www.uefa.com/uefaeuro/history/news/0253-0d7b1eac0533-5b8b5b161e64-1000--1968-championship-class/
+  - https://www.uefa.com/uefaeuro/history/news/025a-0eb0ecf360cc-a9532565e049-1000--euro-1960-all-you-need-to-know/
+  - https://www.uefa.com/uefaeuro/history/news/0253-0d81b722c218-d891664d67c9-1000--euro-2020-all-you-need-to-know/
+  - https://www.rsssf.org/tablese/eurochamp.html
+  - https://en.wikipedia.org/wiki/UEFA_European_Championship
+  - https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals
+publication: live
 featured: false
 order: 6

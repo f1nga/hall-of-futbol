@@ -12,6 +12,7 @@ pnpm (pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
     pnpm lint           # eslint, --max-warnings 0
     pnpm format         # prettier --write (also sorts Tailwind classes)
     pnpm format:check
+    pnpm crests:missing [hall] # champions with no file in public/crests or public/flags, from the editions
 
 While working, run `pnpm format` and `pnpm check` before each commit. Run the full suite (`check`, `lint`, `format:check`, `build`) once at the end, before pushing; it must pass with zero errors and warnings (same as CI). Don't take browser screenshots.
 `SITE_URL` sets the canonical origin at build time; without it a placeholder is used.
@@ -79,7 +80,7 @@ While working, run `pnpm format` and `pnpm check` before each commit. Run the fu
 - **Never invent football data** (winners, records, stats, dates). If a fact isn't verified, leave it out.
 - **What counts follows the governing body.** Editions, titles and start years follow the official records of the competition's governing body (UEFA, RFEF, The FA, FIGC, DFB, FFF/LFP…). Never fold predecessors or disputed editions into `since` or `formerNames`; a predecessor can become its own hall.
 - **Names and history need two sources.** Former names, their dates and historical context need two independent reputable sources that agree (e.g. Wikipedia and RSSSF). List both in the hall's `sources`. If sources conflict, ask instead of choosing.
-- **Club crests:** official crest SVGs live in `public/crests/{clubId}.svg` (added manually by the owner; never download or generate them). Missing crests fall back to `ParticipantBadge`'s initials shield. No trophy photos or player images.
+- **Club crests:** official crest SVGs live in `public/crests/{clubId}.svg` (added manually by the owner; never download or generate them). Missing crests fall back to `ParticipantBadge`'s initials shield. No trophy photos or player images. `pnpm crests:missing [hall]` lists champions that have no file, read from the editions: `public/crests` for a club hall, `public/flags` for a national-team hall and for the nation of an award winner.
 - **Flags:** unlike crests, Claude may add national-team flags. They are public domain: copy the 4:3 SVGs of `flag-icons` (MIT, credited in the README) to `public/flags/{teamId}.svg`, only for teams that are shown. Use the flag the team plays under today (England is `gb-eng`, Germany the current tricolour). A defunct team whose flag lives on unchanged takes it (Czechoslovakia uses `cz`). A flag that `flag-icons` lacks comes from Wikimedia Commons, only if its file page says public domain, adapted to 4:3 (viewBox `0 0 640 480`: the field fills the canvas, the emblem keeps its proportions, never cut or stretched) and run through SVGO; never draw one. Note the source of each one here:
   - `soviet-union.svg`: Commons "Flag of the Soviet Union.svg" (not copyrightable: state symbol, art. 1259 of the Russian Civil Code).
   - `yugoslavia.svg`: Commons "Flag of Yugoslavia (1946-1992).svg", the file known as "Flag of SFR Yugoslavia" (public domain, simple geometry). It is the flag of the SFR Yugoslavia (1946–1992); a winner from the FR Yugoslavia (1992–2003) needs a different flag.
