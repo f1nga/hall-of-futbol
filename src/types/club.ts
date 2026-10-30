@@ -6,7 +6,8 @@ export type ClubEntry = CollectionEntry<'clubs'>;
 /** Derived from the collection: the entry's file name. */
 export type ClubId = ClubEntry['id'];
 
-/** A club ready to render: its data plus its id. */
-export interface Club extends Readonly<ClubEntry['data']> {
+/** A club ready to render: its data, its id and its country's slug. */
+export interface Club extends Readonly<Omit<ClubEntry['data'], 'country'>> {
   id: ClubId;
+  country: string;
 }
