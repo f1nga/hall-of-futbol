@@ -4,6 +4,23 @@ category: national-team
 scope: worldwide
 type: tournament
 gender: men
-publication: coming-soon
+since: 1985
+firstEdition: '1985'
+firstAwardedYear: 1985
+status: active
+formerNames:
+  - name: Artemio Franchi Cup
+    until: 2021
+description: >-
+  A one-off match between the reigning European Championship and Copa América
+  winners, organised jointly by UEFA and CONMEBOL.
+firstAwardedNote: Euro 1984 winners France meet 1983 Copa América champions Uruguay in Paris.
+grouping: none
+sources:
+  - https://www.rsssf.org/tablesa/artfranfin.html
+  - https://www.rsssf.org/tablesf/finalissima.html
+  - https://en.wikipedia.org/wiki/Finalissima
+  - https://www.uefa.com/finalissima/news/02a0-1f77cae6dc71-ae12f907ba16-1000--finalissima-history-the-previous-three-editions/
+publication: live
 featured: false
 order: 3
