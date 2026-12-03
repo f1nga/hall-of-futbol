@@ -12,14 +12,17 @@ firstAwardedYear: 2011
 status: defunct
 endYear: 2023
 formerNames:
-  - name: UEFA Best Player in Europe
+  - name: UEFA Best Player in Europe Award
     shortName: Best Player in Europe
     until: 2016
-description: UEFA’s award for the best player of the season in Europe, given from 2011 to 2023.
+description: UEFA honoured the best player at a European club each season from 2011 to 2023, regardless of nationality. The award ended when UEFA partnered with Groupe Amaury to co-organise the Ballon d’Or from 2024.
+firstAwardedNote: Barcelona’s Lionel Messi wins the inaugural award in Monaco.
 icon: ball
 sources:
   - https://www.uefa.com/news-media/news/0252-0cdc3994eacb-83185ef30800-1000--history-and-procedure/
+  - https://www.uefa.com/news-media/news/01f4-0e795fedd8f7-e512920e3881-1000--messi-wins-uefa-best-player-in-europe-award-2010-11/
   - https://www.uefa.com/uefachampionsleague/news/0262-1081df1ad49c-10605b589d53-1000--robert-lewandowski-wins-uefa-men-s-player-of-the-year-award/
+  - https://www.uefa.com/uefachampionsleague/news/0250-0c5117e92c89-63778ff646c0-1000--uefa-player-and-coach-awards/
   - https://www.uefa.com/uefachampionsleague/news/0284-18de529caef8-f362cf4716f7-1000--erling-haaland-wins-uefa-men-s-player-of-the-year-award/
   - https://www.reuters.com/sports/soccer/uefa-co-organise-ballon-dor-2024-2023-11-03/
   - https://en.wikipedia.org/wiki/UEFA_Men%27s_Player_of_the_Year_Award
