@@ -6,6 +6,22 @@ confederation: UEFA
 type: tournament
 tier: other
 gender: men
-publication: coming-soon
+since: 2018
+firstEdition: 2018–19
+firstAwardedYear: 2019
+status: active
+description: >-
+  A biennial league competition for Europe’s national teams, played in tiers
+  with promotion and relegation, whose top-tier group winners meet in the
+  Finals.
+firstAwardedNote: Portugal host the first Finals and win the title in Porto.
+grouping: none
+sources:
+  - https://www.uefa.com/uefanationsleague/news/0297-1d5ccb0b6747-d10a8fc4eb86-1000--portugal-meet-the-nations-league-winners/
+  - https://www.rsssf.org/tablesu/uefanl.html
+  - https://rsssf.org/tables/2019uefanl.html
+  - https://en.wikipedia.org/wiki/UEFA_Nations_League
+  - https://en.wikipedia.org/wiki/List_of_UEFA_Nations_League_finals
+publication: live
 featured: false
 order: 11
