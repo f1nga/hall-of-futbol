@@ -51,12 +51,12 @@ When editing `astro.config.*`:
 Example:
 
 ```ts
-import { defineConfig } from 'astro/config'
-import react from '@astrojs/react'
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 
 export default defineConfig({
   integrations: [react()],
-})
+});
 ```
 
 ### 4. Handle framework components with restraint
@@ -87,7 +87,7 @@ Do not stop at package installation. Check for:
 For Tailwind v4, the minimum setup is often just:
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 ```
 
 and importing that stylesheet from a shared layout or entrypoint.
