@@ -5,6 +5,20 @@ scope: continental
 confederation: CAF
 type: tournament
 gender: men
-publication: coming-soon
+since: 1957
+firstEdition: '1957'
+firstAwardedYear: 1957
+status: active
+description: Africa’s championship for national teams, first played in Sudan.
+firstAwardedNote: Three teams meet in Sudan for the inaugural tournament.
+grouping: none
+sources:
+  - https://www.cafonline.com/competitions/caf-competitions/
+  - https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-informative-facts/
+  - https://www.cafonline.com/inside-caf/news/caf-media-statement-on-the-court-of-arbitration-for-sport-cas-award-in-the-matter-concerning-the-totalenergies-caf-africa-cup-of-nations-morocco-2025-final/
+  - https://www.rsssf.org/tablesa/afrchamp.html
+  - https://en.wikipedia.org/wiki/Africa_Cup_of_Nations
+  - https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals
+publication: live
 featured: false
 order: 7
