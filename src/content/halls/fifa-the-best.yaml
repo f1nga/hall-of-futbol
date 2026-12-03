@@ -15,13 +15,16 @@ formerNames:
     until: 2009
   - name: FIFA Ballon d’Or
     until: 2015
-description: FIFA’s award for the men’s player of the year, first given in 1991 as the FIFA World Player of the Year.
+description: FIFA’s award for the men’s player of the year. From 2010 to 2015 it was awarded jointly with France Football as the FIFA Ballon d’Or, then FIFA introduced The Best in 2016.
+firstAwardedNote: Lothar Matthäus of Inter Milan wins the inaugural FIFA World Player of the Year award.
 icon: ball
 sources:
   - https://inside.fifa.com/news/from-world-player-of-the-year-to-the-best-30-years-of-history
   - https://inside.fifa.com/en/news/the-best-fifa-mens-player-in-stats
+  - https://www.fifa.com/en/the-best-fifa-football-awards/2025/articles/all-award-winners-history
   - https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player
   - https://www.rsssf.org/miscellaneous/fifa-awards.html
+  - https://www1.folha.uol.com.br/fsp/1995/1/30/esporte/16.html
 publication: coming-soon
 featured: false
 order: 2
