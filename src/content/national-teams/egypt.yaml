@@ -1,0 +1,10 @@
+name: Egypt
+country: egypt
+historicalNames:
+  - name: United Arab Republic
+    from: 1958
+    to: 1970
+sources:
+  - https://www.rsssf.org/tables/59a.html
+  - https://en.wikipedia.org/wiki/Egypt_national_football_team
+  - https://en.wikipedia.org/wiki/List_of_men's_national_association_football_teams
