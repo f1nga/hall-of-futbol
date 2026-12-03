@@ -5,6 +5,23 @@ scope: continental
 confederation: CONMEBOL
 type: tournament
 gender: men
-publication: coming-soon
+since: 1916
+firstEdition: '1916'
+firstAwardedYear: 1916
+status: active
+formerNames:
+  - name: South American Championship
+    until: 1974
+description: South America’s championship for national teams, first played in Argentina.
+firstAwardedNote: Four teams meet in Argentina for the inaugural tournament.
+grouping: none
+sources:
+  - https://copaamerica.com/en/news/all-of-the-conmebol-copa-america-champions
+  - https://www.rsssf.org/tabless/sachamp.html
+  - https://www.rsssf.org/tabless/sachampfull.html
+  - https://www.rsssf.org/tablesc/copa-america.html
+  - https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica
+  - https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals
+publication: live
 featured: false
 order: 5
