@@ -5,6 +5,24 @@ scope: continental
 confederation: CONCACAF
 type: tournament
 gender: men
-publication: coming-soon
+since: 1963
+firstEdition: '1963'
+firstAwardedYear: 1963
+status: active
+formerNames:
+  - name: CONCACAF Championship
+    until: 1990
+description: The championship for the national teams of North America, Central America and the Caribbean, first played in El Salvador.
+firstAwardedNote: Nine teams meet in El Salvador for the inaugural tournament.
+grouping: none
+sources:
+  - https://www.concacaf.com/competitions/gold-cup/news/a-look-at-concacaf-history-the-growth-of-the-gold-cup
+  - https://www.concacaf.com/competitions/gold-cup/news/winning-a-staple-of-mexico-s-gold-cup-history
+  - https://www.rsssf.org/tablesc/cccf-concacaf.html
+  - https://www.rsssf.org/tablesg/goldcupall.html
+  - https://en.wikipedia.org/wiki/CONCACAF_Championship
+  - https://en.wikipedia.org/wiki/CONCACAF_Gold_Cup
+  - https://en.wikipedia.org/wiki/List_of_CONCACAF_Gold_Cup_finals
+publication: live
 featured: false
 order: 9
