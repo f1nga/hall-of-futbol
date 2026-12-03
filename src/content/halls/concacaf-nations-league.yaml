@@ -6,6 +6,22 @@ confederation: CONCACAF
 type: tournament
 tier: other
 gender: men
-publication: coming-soon
+since: 2019
+firstEdition: 2019–20
+firstAwardedYear: 2020
+status: active
+description: >-
+  A league competition for the national teams of North America, Central America
+  and the Caribbean, played in tiers with promotion and relegation, whose
+  top-tier group winners meet in the Finals.
+firstAwardedNote: The first Finals, postponed to June 2021 by the pandemic, are held in Denver.
+grouping: none
+sources:
+  - https://www.concacaf.com/competitions/nations-league/news/u-s-edge-mexico-in-thrilling-style-to-win-first-cnlf
+  - https://www.concacaf.com/competitions/nations-league/news/jimenez-shines-again-to-deliver-mexico-s-first-cnl-trophy
+  - https://rsssf.org/tables/2020concanl.html
+  - https://en.wikipedia.org/wiki/CONCACAF_Nations_League
+  - https://en.wikipedia.org/wiki/2021_CONCACAF_Nations_League_Finals
+publication: live
 featured: false
 order: 12
