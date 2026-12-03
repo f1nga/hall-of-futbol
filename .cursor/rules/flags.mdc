@@ -1,0 +1,18 @@
+---
+description: National-team flag SVG rules for public/flags
+globs: public/flags/**/*.svg
+alwaysApply: false
+---
+
+# Flags
+
+Canonical policy: [AGENTS.md](AGENTS.md) § Flags. Credits: [README.md](README.md) § Credits.
+
+## Rules
+
+1. Only for teams that appear (champions / award nations). Path: `public/flags/{teamId}.svg`.
+2. Prefer [flag-icons](https://github.com/lipis/flag-icons) 4:3 SVGs (MIT). Map team → code (England `gb-eng`, Czechoslovakia → `cz` if unchanged).
+3. Use the flag the team plays under **today** (Germany = current tricolour).
+4. If missing from flag-icons: Wikimedia Commons **only** when the file page is public domain → adapt to viewBox `0 0 640 480` (field fills canvas; emblem proportions kept) → SVGO. Never draw a flag.
+5. Log each Commons-sourced flag in AGENTS.md § Flags (see `soviet-union`, `yugoslavia`).
+6. Club crests are out of scope here (`public/crests/` — owner only).

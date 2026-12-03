@@ -1,0 +1,34 @@
+---
+description: Club, national-team, player, and country YAML conventions
+globs: src/content/{clubs,national-teams,players,countries}/*.yaml
+alwaysApply: false
+---
+
+# Shared entity YAML
+
+Canonical policy: [AGENTS.md](AGENTS.md). One file per entity; ids are file names.
+
+## Clubs
+
+- Fields: `name`, `country` (association **today**), `colors` (two hex).
+- Disambiguate across countries: `nacional-uruguay`, not bare `nacional`.
+- Crests: owner adds `public/crests/{id}.svg` manually — agents never download/generate. Report gaps via `pnpm crests:missing <hall>`.
+- Example: [src/content/clubs/real-madrid.yaml](src/content/clubs/real-madrid.yaml)
+
+## National teams
+
+- Fields: `name`, `country`, optional `historicalNames` + two `sources`.
+- One FIFA record per team (Germany includes West Germany via `historicalNames`, not a second team).
+- Names follow English Wikipedia article titles.
+- Example: [src/content/national-teams/germany.yaml](src/content/national-teams/germany.yaml)
+
+## Players (awards)
+
+- Only `name` (Wikipedia common name with diacritics, no disambiguation).
+- Id = ASCII slug of the name; clash → suffix (`ronaldo-nazario` / `cristiano-ronaldo`). `getPlayers` fails on other ids.
+- Schema: [src/content/schemas/player.ts](src/content/schemas/player.ts)
+
+## Countries
+
+- `name` + `confederation`. Domestic hall URLs use the country id.
+- Schema: [src/content/schemas/country.ts](src/content/schemas/country.ts)

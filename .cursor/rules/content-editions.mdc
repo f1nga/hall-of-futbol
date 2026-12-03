@@ -1,0 +1,36 @@
+---
+description: Edition YAML conventions for Hall of Fútbol
+globs: src/content/editions/**/*.yaml
+alwaysApply: false
+---
+
+# Edition YAML
+
+Canonical policy: [AGENTS.md](AGENTS.md) §§ Clubs / Players. Schemas: [match-edition.ts](src/content/schemas/match-edition.ts), [award-edition.ts](src/content/schemas/award-edition.ts).
+
+## Before editing
+
+1. Mirror an existing edition in the **same** hall folder.
+2. Path: `src/content/editions/<hall-id>/<season-file>.yaml` (`1955-56.yaml` → season `1955–56`; `2010.yaml` → `'2010'`).
+3. Never invent winners, scores, venues, or hosts. No edition in a `notHeld` year.
+
+## Match halls (club / national-team)
+
+- Finalists: club ids vs national-team ids matching the hall category.
+- `score` from the winner’s side; `venue` rules and `neutralVenue` per AGENTS.
+- `decidedBy: final-round` or `round-robin` only when that is how the title was decided (set explicitly).
+
+## Award halls
+
+- `winners[]` with `player`, `club`, `nation` (no final). Goalscoring awards need `goals` / `points` per AGENTS.
+
+## After a batch
+
+`pnpm format` and `pnpm check`. Split large eras into separate commits.
+
+## Examples
+
+- Final: [src/content/editions/world-cup/2010.yaml](src/content/editions/world-cup/2010.yaml)
+- Round-robin: [src/content/editions/asian-cup/1956.yaml](src/content/editions/asian-cup/1956.yaml)
+- Two-year club: [src/content/editions/champions-league/2024-25.yaml](src/content/editions/champions-league/2024-25.yaml)
+- Award: [src/content/editions/ballon-dor/2024.yaml](src/content/editions/ballon-dor/2024.yaml)

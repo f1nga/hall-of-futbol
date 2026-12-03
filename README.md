@@ -168,7 +168,7 @@ The flags of the Soviet Union and of the SFR Yugoslavia (1946–1992), which `fl
 
 ## Conventions
 
-The short version lives in [`CLAUDE.md`](CLAUDE.md). Key points:
+The short version lives in [`CLAUDE.md`](CLAUDE.md) (full agent playbook: [`AGENTS.md`](AGENTS.md)). Cursor content workflows: `.cursor/skills/` (`add-hall`, `add-editions-era`, `add-national-flag`); YAML/flag reminders: `.cursor/rules/`. Key points:
 
 - **Nothing assumes a fixed number of halls or categories.** Counts, labels and lists are derived from the collection.
 - **Content stays out of markup.** Copy lives in `src/data/`, halls in `src/content/`, and transformations (sorting, grouping, counting) in `src/lib/`. Every exported data object `satisfies` a named type from `src/types/`.

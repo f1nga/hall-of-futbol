@@ -1,0 +1,32 @@
+---
+description: Hall YAML conventions for Hall of Fútbol
+globs: src/content/halls/*.yaml
+alwaysApply: false
+---
+
+# Hall YAML
+
+Canonical policy: [AGENTS.md](AGENTS.md). Schema: [src/content/schemas/hall.ts](src/content/schemas/hall.ts).
+
+## Before editing
+
+1. Copy the nearest similar hall (same category/scope), not a blank invent.
+2. File name = collection id (editions use this in `hall:` and `editions/<id>/`).
+3. Never invent facts. Former names / dates need two sources in `sources`.
+
+## Checklists
+
+**`coming-soon` (index card only):** name, shortName, category, scope, confederation or country, type, gender, publication, featured, order. Facts optional.
+
+**`live`:** also since, firstEdition, firstAwardedYear, status, description, sources (required by schema).
+
+- Domestic → `country:` (countries collection). Continental club/national-team → `confederation:`. Awards → no confederation.
+- `tier: other` only as an editorial choice (see AGENTS).
+- `notHeld` = skipped regular-cycle years only; never invent an edition for them.
+- URL: confederation is never a path segment ([src/lib/halls/href.ts](src/lib/halls/href.ts)).
+
+## Examples
+
+- Live national-team: [src/content/halls/asian-cup.yaml](src/content/halls/asian-cup.yaml)
+- Coming-soon domestic: [src/content/halls/la-liga.yaml](src/content/halls/la-liga.yaml)
+- Award: [src/content/halls/ballon-dor.yaml](src/content/halls/ballon-dor.yaml)

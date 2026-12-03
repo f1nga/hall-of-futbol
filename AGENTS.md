@@ -25,6 +25,10 @@ Consult these guides before working on related tasks:
 
 Hall of Fútbol: a static Astro site, a reference archive of football honours (club competitions, national-team competitions and individual awards). No backend, no database, no UI framework. Site language: English. The archive will grow to dozens of competitions, so everything is built to scale.
 
+## Cursor agent tooling
+
+Policy stays in this file. File-scoped reminders live in `.cursor/rules/`; multi-step content playbooks in `.cursor/skills/` (`add-hall`, `add-editions-era`, `add-national-flag`). Do not duplicate this document into always-on rules.
+
 ## Commands
 
 pnpm (pinned via `packageManager`), Node 24 LTS (`.nvmrc`).
